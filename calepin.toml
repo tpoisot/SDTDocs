@@ -1,14 +1,11 @@
 title = "Species Distribution Toolkit"
 description = "Work with species distribution in Julia"
 # base-url = "https://example.com"
-# Try the bundled themes:
-# theme = "calepin"
-# theme = "academic"
 theme = "calepin"
 
 output-dir = "_public"
 
-pdf = false
+pdf = true
 typ = false
 llms = false
 minify = true
@@ -16,12 +13,6 @@ default-language = "en"
 
 favicon = "assets/favicon.ico"
 logo = "assets/logo.svg"
-
-# Uncomment to generate static search if Pagefind is available.
-# search = "pagefind"
-
-# Uncomment to generate web feeds after setting base-url.
-# feeds = true
 
 [languages.en]
 label = "English"
@@ -33,6 +24,10 @@ include = ["assets/**"]
 [pages]
 include = ["posts/*.typ"]
 exclude = [".pages/*.typ"]
+
+[[menus.main]]
+target = "index.typ"
+label = "Home"
 
 [[menus.main]]
 target = "about.typ"
@@ -54,16 +49,7 @@ target = "https://vincentarelbundock.github.io/calepin"
 label = "Made with Calepin"
 
 [sidebar]
-fold = false
-
-[[sidebar.section]]
-title = "Start"
-
-  [[sidebar.section.item]]
-  target = "index.typ"
-
-  [[sidebar.section.item]]
-  target = "about.typ"
+fold = true
 
 [[sidebar.section]]
 title = "Manual"

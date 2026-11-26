@@ -1,4 +1,5 @@
-.calepin/*
-_public/*
-.calepin-entry.*
 Manifest.toml
+.calepin/*
+.calepin-entry.*
+_public/*
+**/.calepin/*

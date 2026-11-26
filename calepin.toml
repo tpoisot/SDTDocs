@@ -4,7 +4,7 @@ description = "Work with species distribution in Julia"
 # Try the bundled themes:
 # theme = "calepin"
 # theme = "academic"
-theme = "themes/sdt"
+theme = "calepin"
 
 output-dir = "_public"
 

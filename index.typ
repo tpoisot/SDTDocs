@@ -22,9 +22,9 @@
 
 #title()
 
-SpeciesDistributionToolkit.jl is a collection of packages for species distribution modeling and biodiversity research, for the Julia programming language. It is built and maintained by the Laboratoire d'Écologie Prédictive et Interprétable pour la Crise de la Biodiversité (ÉPIC Biodiversity).
+`SpeciesDistributionToolkit.jl` (_SDT_ for short) is a collection of packages for species distribution modeling and biodiversity research, for the #link("https://julialang.org/")[Julia] programming language. It is built and maintained by the Laboratoire d'Écologie Prédictive et Interprétable pour la Crise de la Biodiversité (#link("https://epic-biodiversity.org/")[ÉPIC Biodiversity]).
 
-This package is now used in pipelines in BON in a Box, GEOBON's project to automate the calculation and representation of the post-2020 GBF indicators. See the BON in a Box tool page.
+This package is now used in #link("https://boninabox.geobon.org/index")[pipelines in BON in a Box], #link("https://geobon.org/")[GEOBON]'s project to automate the calculation and representation of the #link("https://www.cbd.int/gbf")[post-2020 GBF indicators]. See the #link("https://boninabox.geobon.org/tool-detail?id=236")[BON in a Box tool page].
 
 = Installation and upgrades
 
@@ -38,14 +38,14 @@ Pkg.add("SpeciesDistributionToolkit")
 
 This will automatically install all the sub-packages.
 
-To help with dependency management, we suggest that the compat entry in the Project.toml file of your project should be:
+To help with dependency management, we suggest that the `compat` entry in the `Project.toml` file of your project should be:
 
 ```toml
 [compat]
 SpeciesDistributionToolkit = "1"
 ```
 
-This will ensure that all releases of the v1.x.x. series will be compatible with your project. Because the modules all internally rely on this same compatibility rule, you can get the latest releases of everything with:
+This will ensure that all releases of the `v1.x.x`. series will be compatible with your project. Because the modules all internally rely on this same compatibility rule, you can get the latest releases of everything with:
 
 ```julia
 #| eval: false
@@ -61,7 +61,7 @@ This section of the manual presents short capsules about getting you to achieve 
 
 Most manual pages end with a list of the documentation of the most important functions used. The first two sections of the manual (use cases) are more fleshed out tutorials, that are meant to illustrate how the package works. It is not a terrible idea to read them first, and then to take a deeper dive into the more detailed explanations.
 
-If you have a question about how to achieve a specific task, feel free to share it in the Discussion page, so we can add it to the manual.
+If you have a question about how to achieve a specific task, feel free to #link("https://github.com/PoisotLab/SpeciesDistributionToolkit.jl/discussions/categories/ideas")[share it in the Discussion page], so we can add it to the manual.
 
 = Citation
 

@@ -49,7 +49,7 @@ target = "https://vincentarelbundock.github.io/calepin"
 label = "Made with Calepin"
 
 [sidebar]
-fold = true
+fold = false
 
 [[sidebar.section]]
 title = "Manual"

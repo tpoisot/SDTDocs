@@ -1,6 +1,6 @@
 #import "@preview/calepin:0.1.0" as calepin
 
-#set document(title: [Example Site])
+#set document(title: [Species Distribution Toolkit])
 #metadata((title: "Home", translation_key: "home")) <website-metadata>
 
 #calepin.setup(
@@ -26,7 +26,7 @@ SpeciesDistributionToolkit.jl is a collection of packages for species distributi
 
 This package is now used in pipelines in BON in a Box, GEOBON's project to automate the calculation and representation of the post-2020 GBF indicators. See the BON in a Box tool page.
 
-== Installation and upgrades
+= Installation and upgrades
 
 The package is published in the Julia general repository, and can be installed with:
 
@@ -55,7 +55,7 @@ Pkg.update()
 
 All version of the package that share a major version number (1 for now) will always be fully interoperable, and maintain backwards compatibility.
 
-== Contents of the manual
+= Contents of the manual
 
 This section of the manual presents short capsules about getting you to achieve a simple, well-defined task. Although there is some discussion of design elements for the various packages, this is not the documentation; instead, you can think of this section as a collection of snippets to re-use to build your own analysis. The vignettes also introduce, when relevant, some variations around how to perform a given task. The documentation (and complete list of functions) for each component package is accessible through the Ecosystem tab in the navigation bar.
 
@@ -63,12 +63,12 @@ Most manual pages end with a list of the documentation of the most important fun
 
 If you have a question about how to achieve a specific task, feel free to share it in the Discussion page, so we can add it to the manual.
 
-== Citation
+= Citation
 
-If you use the package, please cite
+If you use the package, please cite #cite(<dans21simpl>, form: "prose") and #cite(<pois25julia>, form: "prose"). We suggest the following sentence in the methods:
 
-#cite(<pois25julia>, form: "full", style: "frontiers")
+#quote(block: true)[
+  Analyses were conducted using version *1.X.Y* of the _Species Distribution Toolkit_ package for _Julia_ version *1.Z* @dans21simpl @pois25julia.
+]
 
-#cite(<dans21simpl>, form: "full", style: "frontiers")
-
-#bibliography("/references.bib")
+#bibliography("/references.bib", style: "frontiers")

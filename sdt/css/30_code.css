@@ -2,6 +2,10 @@
 __CALEPIN_SYNTAX_LIGHT__
 }
 
+code {
+    padding: calc(var(--calepin-space-xs) * 0.25);
+}
+
 div.sourceCode,
 pre.sourceCode,
 .cell-output,

@@ -21,9 +21,15 @@ $
   P(x | +) = product_f cal(N)(mu_f, sigma_f)
 $
 
+Naive Bayes classifier is, despite its simplicity, often a very effective model *kupe14myste*.
+
 #calepin.elements.callout(kind: "note", title: [Things worth knowing])[
   1. NBC is a weak-ish learner, but very fast to train.
   2. The model scores are usually biased towards 0 or 1 as a result of the multiplication involved in the calculation of the likelihood, and will therefore often require calibration.
 ]
 
 == Hyper-parameters
+
+```julia
+using SpeciesDistributionToolkit
+```

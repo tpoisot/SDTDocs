@@ -77,4 +77,32 @@ If you use the package, please cite #cite(<dans21simpl>, form: "prose") and #cit
   Analyses were conducted using version *1.X.Y* of the _Species Distribution Toolkit_ package for _Julia_ version *1.Z* @dans21simpl @pois25julia.
 ]
 
+= Currently loaded version
+
+This documentation is re-generated on every new release of the top-level package, or of any of the component packages. The table belows provides a list of the specific version for all the packages, in the version of the documentation you are currently browsing.
+
+```julia
+#| echo: false
+#| results: "hidden"
+using SpeciesDistributionToolkit
+```
+
+#let jl = calepin.inline.with("julia")
+
+#table(
+  columns: 3,
+  [Package], [Description], [Version],
+  [`SpeciesDistributionToolkit`], [Main level -- this is the package you should load], [#jl[`string(pkgversion(SpeciesDistributionToolkit))`]],
+  [`Fauxcurrences`], [Generation of mock occurrences with known spatial structure], [#jl[`string(pkgversion(Fauxcurrences))`]],
+  [`GBIF`], [Interaction with GBIF API for streaming and download], [#jl[`string(pkgversion(GBIF))`]],
+  [`OccurrencesInterface`], [Streamlines the exchange of occurrence data between analysis steps], [#jl[`string(pkgversion(OccurrencesInterface))`]],
+  [`Phylopic`], [Interaction with the Phylopic images], [#jl[`string(pkgversion(Phylopic))`]],
+  [`PseudoAbsences`], [Generation of pseudo absences and background points], [#jl[`string(pkgversion(PseudoAbsences))`]],
+  [`SDeMo`], [Species Distribution Models with interpretable machine learning], [#jl[`string(pkgversion(SDeMo))`]],
+  [`SimpleSDMDatasets`], [Access to raster datasets], [#jl[`string(pkgversion(SimpleSDMDatasets))`]],
+  [`SimpleSDMLayers`], [Representation and handling of raster data], [#jl[`string(pkgversion(SimpleSDMLayers))`]],
+  [`SimpleSDMPolygons`], [Access to polygon datasets], [#jl[`string(pkgversion(SimpleSDMPolygons))`]],
+)
+
+
 #bibliography("/references.bib", style: "frontiers")

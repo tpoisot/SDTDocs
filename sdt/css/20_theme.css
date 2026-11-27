@@ -97,7 +97,7 @@
   --calepin-border-width: 1px;
   --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
   --calepin-topbar-height: 3.5rem;
-  --calepin-sidebar-width: 11rem;
+  --calepin-sidebar-width: 14rem;
   /* Right-hand table-of-contents column. Defaults to the sidebar width, so
    * overriding --calepin-sidebar-width alone still resizes both columns. */
   --calepin-toc-width: var(--calepin-sidebar-width);

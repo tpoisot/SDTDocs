@@ -76,17 +76,20 @@ a:has(.calepin-nav-icon) {
   margin: var(--calepin-block-gap, 1rem) 0;
   padding: 0.9rem 1rem;
   border: 1px solid var(--callout-accent);
-  border-left-width: 0.4rem;
   border-radius: 0px;/*var(--calepin-radius-md, 0.5rem);*/
-  background: color-mix(in srgb, var(--callout-accent) 10%, var(--calepin-color-background));
+  background: color-mix(in srgb, var(--callout-accent) 3%, var(--calepin-color-background));
   color: var(--calepin-color-text);
 }
 
 .calepin-callout-title {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.2rem;
   color: var(--callout-accent);
   font-weight: 700;
   font-family: var(--calepin-font-heading);
+}
+
+.calepin-callout-body {
+    line-height: var(--calepin-line-height-tight);
 }
 
 .calepin-callout-body > :last-child {
@@ -359,4 +362,17 @@ a:has(.calepin-nav-icon) {
   .grid {
     grid-template-columns: repeat(var(--calepin-grid-columns, auto-fit), minmax(0%, 1fr));
   }
+}
+
+/* ------------------------------------------------------------- Bibliography */
+
+[role="doc-bibliography"] ul {
+    list-style: none;
+    padding-left: 0px;
+}
+
+[role="doc-bibliography"] li {
+    list-style: none;
+    padding-left: var(--calepin-space-sm);
+    text-indent: calc(var(--calepin-space-sm) * -1);
 }

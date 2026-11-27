@@ -22,7 +22,7 @@
 
 #title()
 
-`SpeciesDistributionToolkit.jl` (_SDT_ for short) is a collection of packages for species distribution modeling and biodiversity research, for the #link("https://julialang.org/")[Julia] programming language. It is built and maintained by the Laboratoire d'Écologie Prédictive et Interprétable pour la Crise de la Biodiversité (#link("https://epic-biodiversity.org/")[ÉPIC Biodiversity]).
+`SpeciesDistributionToolkit.jl` (_SDT_ for short) is a collection of packages for species distribution modeling and biodiversity research, for the #link("https://julialang.org/")[Julia] programming language. It is built and maintained by the _Laboratoire d'Écologie Prédictive et Interprétable pour la Crise de la Biodiversité_ (#link("https://epic-biodiversity.org/")[ÉPIC Biodiversity]).
 
 This package is now used in #link("https://boninabox.geobon.org/index")[pipelines in BON in a Box], #link("https://geobon.org/")[GEOBON]'s project to automate the calculation and representation of the #link("https://www.cbd.int/gbf")[post-2020 GBF indicators]. See the #link("https://boninabox.geobon.org/tool-detail?id=236")[BON in a Box tool page].
 
@@ -78,6 +78,10 @@ If you use the package, please cite #cite(<pois25julia>, form: "prose"), where w
 ]
 
 You can obtain the current version of the toolkit with `pkgversion(SpeciesDistributionToolkit)`, and the Julia version with `versioninfo()`. The package follows semantic versioning, so it is good practice to cite the major, minor, and patch release numbers.
+
+```julia
+2 + 2
+```
 
 = Current released versions
 

@@ -23,7 +23,7 @@ include = ["assets/**"]
 
 [pages]
 include = ["posts/*.typ"]
-exclude = [".pages/*.typ", "**/*.zip", "manual/**", "bestiary/**"]
+exclude = [".pages/*.typ", ".github/**", "**/*.zip", "manual/**", "bestiary/**"]
 
 [[menus.main]]
 target = "index.typ"

@@ -79,6 +79,8 @@ If you use the package, please cite #cite(<pois25julia>, form: "prose"), where w
 
 You can obtain the current version of the toolkit with `pkgversion(SpeciesDistributionToolkit)`, and the Julia version with `versioninfo()`. The package follows semantic versioning, so it is good practice to cite the major, minor, and patch release numbers.
 
+= Current released versions
+
 This documentation is re-generated on every new release of the top-level package, or of any of the component packages. The table belows provides a list of the specific version for all the packages, in the version of the documentation you are currently browsing.
 
 ```julia

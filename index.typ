@@ -71,13 +71,13 @@ If you have a question about how to achieve a specific task, feel free to #link(
 
 = Citation
 
-If you use the package, please cite #cite(<dans21simpl>, form: "prose") and #cite(<pois25julia>, form: "prose"). We suggest the following sentence in the methods:
+If you use the package, please cite #cite(<pois25julia>, form: "prose"), where we introduce the entire toolkit, and (ideally, if the number of citations is not an issue) #cite(<dans21simpl>, form: "prose"), where we introduced some of the component packages. We suggest using the following sentence in the methods:
 
 #quote(block: true)[
   Analyses were conducted using version *1.X.Y* of the _Species Distribution Toolkit_ package for _Julia_ version *1.Z* @dans21simpl @pois25julia.
 ]
 
-= Currently loaded version
+You can obtain the current version of the toolkit with `pkgversion(SpeciesDistributionToolkit)`, and the Julia version with `versioninfo()`. The package follows semantic versioning, so it is good practice to cite the major, minor, and patch release numbers.
 
 This documentation is re-generated on every new release of the top-level package, or of any of the component packages. The table belows provides a list of the specific version for all the packages, in the version of the documentation you are currently browsing.
 
@@ -91,17 +91,17 @@ using SpeciesDistributionToolkit
 
 #table(
   columns: 3,
-  [Package], [Description], [Version],
-  [`SpeciesDistributionToolkit`], [Main level -- this is the package you should load], [#jl[`string(pkgversion(SpeciesDistributionToolkit))`]],
-  [`Fauxcurrences`], [Generation of mock occurrences with known spatial structure], [#jl[`string(pkgversion(Fauxcurrences))`]],
-  [`GBIF`], [Interaction with GBIF API for streaming and download], [#jl[`string(pkgversion(GBIF))`]],
-  [`OccurrencesInterface`], [Streamlines the exchange of occurrence data between analysis steps], [#jl[`string(pkgversion(OccurrencesInterface))`]],
-  [`Phylopic`], [Interaction with the Phylopic images], [#jl[`string(pkgversion(Phylopic))`]],
-  [`PseudoAbsences`], [Generation of pseudo absences and background points], [#jl[`string(pkgversion(PseudoAbsences))`]],
-  [`SDeMo`], [Species Distribution Models with interpretable machine learning], [#jl[`string(pkgversion(SDeMo))`]],
-  [`SimpleSDMDatasets`], [Access to raster datasets], [#jl[`string(pkgversion(SimpleSDMDatasets))`]],
-  [`SimpleSDMLayers`], [Representation and handling of raster data], [#jl[`string(pkgversion(SimpleSDMLayers))`]],
-  [`SimpleSDMPolygons`], [Access to polygon datasets], [#jl[`string(pkgversion(SimpleSDMPolygons))`]],
+  [*Package*], [*Description*], [*Version*],
+  [`SpeciesDistributionToolkit`], [Main level -- this is the package you should load], [#jl[`println(string(pkgversion(SpeciesDistributionToolkit)))`]],
+  [`Fauxcurrences`], [Generation of mock occurrences with known spatial structure], [#jl[`println(string(pkgversion(Fauxcurrences)))`]],
+  [`GBIF`], [Interaction with GBIF API for streaming and download], [#jl[`println(string(pkgversion(GBIF)))`]],
+  [`OccurrencesInterface`], [Streamlines the exchange of occurrence data between analysis steps], [#jl[`println(string(pkgversion(OccurrencesInterface)))`]],
+  [`Phylopic`], [Interaction with the Phylopic images], [#jl[`println(string(pkgversion(Phylopic)))`]],
+  [`PseudoAbsences`], [Generation of pseudo absences and background points], [#jl[`println(string(pkgversion(PseudoAbsences)))`]],
+  [`SDeMo`], [Species Distribution Models with interpretable machine learning], [#jl[`println(string(pkgversion(SDeMo)))`]],
+  [`SimpleSDMDatasets`], [Access to raster datasets], [#jl[`println(string(pkgversion(SimpleSDMDatasets)))`]],
+  [`SimpleSDMLayers`], [Representation and handling of raster data], [#jl[`println(string(pkgversion(SimpleSDMLayers)))`]],
+  [`SimpleSDMPolygons`], [Access to polygon datasets], [#jl[`println(string(pkgversion(SimpleSDMPolygons)))`]],
 )
 
 

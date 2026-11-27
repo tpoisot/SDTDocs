@@ -3,6 +3,7 @@
 #| eval: true
 
 using CommonMark
+using SpeciesDistributionToolkit
 import Base.Docs
 
 parser = Parser()

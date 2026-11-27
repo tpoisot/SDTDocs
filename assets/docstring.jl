@@ -1,4 +1,3 @@
-#| label: lst-docstring
 #| echo: false
 #| results: "hidden"
 #| eval: true

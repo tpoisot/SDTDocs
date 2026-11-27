@@ -44,7 +44,7 @@
     // Now we loop through everything that is listed as a related documentation, and we turn it into a typst text
     for ds in related {
         raw(
-          "#| label: \"lst-docstring-" + ds + "\"\n #|results: \"typst\"\n #|echo: false\n docstring(" + ds + ")",
+          "#| label: \"lst-docstring-" + ds + "-" + str(id) + "\"\n #|results: \"typst\"\n #|echo: false\n docstring(" + ds + ")",
           lang: "julia",
           block: true,
         )

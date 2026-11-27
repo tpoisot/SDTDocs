@@ -1,0 +1,29 @@
+#import "/.calepin/calepin.typ" as calepin
+#import "/.pages/usecase.typ": usecase
+
+#show: usecase.with(
+  name: [Naive Bayes],
+  id: <naive-bayes>,
+  related: ("NaiveBayes",),
+)
+
+The Naive Bayes classifier relies on Bayes' formula to estimate the presence of a species based on the observed distribution of data at locations where the species is present or absent. Specifically, 
+
+$
+  P(+ | x) = (P(+))/(P(x)) P(x | +)
+$
+
+where $P(+)$ is the prior on species presence (by default, it is set to the species prevalence in the training data), and $P(x)$ is the evidence ($1 + P(x) times (P(x | +)-P(x | -))$, which follows from $P(+|x)+P(- | x) = 1$).
+
+The likelihood $P(x | +)$ assumes a Gaussian distribution over several variables with means $mu_f$ and standard deviation $sigma_f$, and is 
+
+$
+  P(x | +) = product_f cal(N)(mu_f, sigma_f)
+$
+
+#calepin.elements.callout(kind: "note", title: [Things worth knowing])[
+  1. NBC is a weak-ish learner, but very fast to train.
+  2. The model scores are usually biased towards 0 or 1 as a result of the multiplication involved in the calculation of the likelihood, and will therefore often require calibration.
+]
+
+== Hyper-parameters

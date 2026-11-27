@@ -5,7 +5,7 @@ theme = "calepin"
 
 output-dir = "_public"
 
-pdf = true
+pdf = false
 typ = false
 llms = false
 minify = true
@@ -43,16 +43,23 @@ label = "{icon:github}"
 aria-label = "GitHub"
 
 [footer]
-
 [[footer.item]]
 target = "https://vincentarelbundock.github.io/calepin"
 label = "Made with Calepin"
 
-[sidebar]
-fold = false
+[toc]
+enabled = true
+depth = 2
 
+[sidebar]
+fold = true
 [[sidebar.section]]
 title = "Manual"
-
-  [[sidebar.section.item]]
-  target = "manual/getting-started.typ"
+[[sidebar.section.item]]
+glob = "manual/*.typ"
+[[sidebar.section]]
+title = "Bestiary"
+[[sidebar.section.section]]
+title = "Classifiers"
+[[sidebar.section.section.item]]
+glob = "bestiary/classifiers/*.typ"

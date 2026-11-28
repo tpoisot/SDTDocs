@@ -34,7 +34,7 @@ target = "contents/about.typ"
 label = "About"
 
 [[menus.main]]
-target = "blog.typ"
+target = "contents/blog.typ"
 label = "Blog"
 
 [[menus.social]]

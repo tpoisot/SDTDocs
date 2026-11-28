@@ -16,7 +16,10 @@
 ) = {
   set document(title: name)
   [
-    #metadata((translation_key: str(id))) #id
+    #metadata((
+      title: name,
+      translation_key: str(id))
+    ) <website-metadata>
   ]
   title()
   let target = sys.inputs.at("calepin-target", default: "paged")

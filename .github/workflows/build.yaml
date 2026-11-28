@@ -11,13 +11,7 @@ jobs:
         steps:
             - name: Checkout
               uses: actions/checkout@v3
-            - name: Where are we?
-              run: |
-                pwd
-            - name: What is there?
-              run: |
-                ls -lah
-            - name: Set up Python
+            - name: Install Python
               uses: actions/setup-python@v7
               with:
                 python-version: '3.13'
@@ -29,12 +23,9 @@ jobs:
               uses: julia-actions/setup-julia@v2
               with:
                 version: "1.12"
-            - name: Install IJulia kernel globally
+            - name: Install IJulia kernel and other dependencies
               run: |
                 julia -e 'using Pkg; Pkg.add("IJulia"); using IJulia; installkernel("Julia", "--project=@.")'
-            - name: Install Julia dependencies
-              run: |
-                julia --project=. -e 'using Pkg; Pkg.instantiate()'
             - name: Install typst
               run: |
                 wget https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz

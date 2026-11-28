@@ -47,6 +47,7 @@ This will automatically install all the sub-packages.
 To help with dependency management, we suggest that the `compat` entry in the `Project.toml` file of your project should be:
 
 ```toml
+#| eval: false
 [compat]
 SpeciesDistributionToolkit = "1"
 ```

@@ -36,7 +36,7 @@ jobs:
             - name: Build
               id: build
               run: |
-                calepin compile . --config .github/workflows/config.toml
+                calepin compile . _public --config .github/workflows/config.toml
             - name: Check the directory structure after build
               run: |
                 ls -lah

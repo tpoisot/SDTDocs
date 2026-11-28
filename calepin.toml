@@ -22,7 +22,7 @@ content-dir = "."
 include = ["assets/**"]
 
 [pages]
-include = ["contents/posts/*.typ"]
+include = ["contents/**/*.typ"]
 exclude = [".pages/*.typ", ".github/**", "**/*.zip"]
 
 [[menus.main]]
@@ -53,12 +53,20 @@ depth = 2
 
 [sidebar]
 fold = false
+
 [[sidebar.section]]
 title = "Tutorials"
 [[sidebar.section.item]]
 glob = "contents/tutorials/*.typ"
+
 [[sidebar.section]]
 title = "Manual"
+[[sidebar.section.section]]
+title = "Models"
+fold = true
+[[sidebar.section.section.item]]
+glob = "contents/manua/models/*.typ"
+
 [[sidebar.section]]
 title = "Bestiary"
 [[sidebar.section.section]]

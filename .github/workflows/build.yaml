@@ -34,8 +34,12 @@ jobs:
               run: |
                 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/vincentarelbundock/calepin/releases/latest/download/calepin-installer.sh | sh
             - name: Build
+              id: build
               run: |
                 calepin compile . --config .github/workflows/config.toml
+            - name: Check the directory structure after build
+              run: |
+                ls -lah
             - name: Upload the GitHub pages
               id: deployment
               uses: actions/upload-pages-artifact@v3

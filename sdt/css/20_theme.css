@@ -8,8 +8,8 @@
   --calepin-color-text: #1f2933;
   --calepin-color-muted: #5f6b7a;
   --calepin-color-border: #d8dee6;
-  --calepin-color-accent: #1c9bad;
-  --calepin-color-accent-hover: #16808f;
+  --calepin-color-accent: hsl(210, 70, 35);
+  --calepin-color-accent-hover: hsl(210, 85, 50);
   /* Accent as a filled background behind `--calepin-color-accent-contrast`
      text. Darker than the accent used for links and borders, so white label
      text clears the WCAG AA 4.5:1 ratio. Derived from the accent so a theme

@@ -57,7 +57,6 @@
   max-width: 100%;
   height: auto;
   margin: 0;
-  padding-block: 0.12rem;
   padding-inline: calc(0.45rem + var(--calepin-toc-indent, 0rem)) 0.45rem;
   border-radius: var(--calepin-radius-sm);
   color: inherit;
@@ -82,8 +81,7 @@
 }
 
 .calepin-website-toc a.active {
-  background: color-mix(in srgb, var(--calepin-color-accent) 14%, transparent);
-  color: inherit;
+  color: var(--calepin-color-accent);
   font-weight: 600;
 }
 

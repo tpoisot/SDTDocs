@@ -77,7 +77,7 @@ a:has(.calepin-nav-icon) {
   padding: 0.9rem 1rem;
   border: 1px solid var(--callout-accent);
   border-radius: 0px;/*var(--calepin-radius-md, 0.5rem);*/
-  background: color-mix(in srgb, var(--callout-accent) 3%, var(--calepin-color-background));
+  background: color-mix(in srgb, var(--callout-accent) 2%, var(--calepin-color-background));
   color: var(--calepin-color-text);
 }
 

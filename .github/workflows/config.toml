@@ -1,2 +1,2 @@
 [executables]
-typst="./typst-x86_64-unknown-linux-musl/typst"
+typst="../../typst-x86_64-unknown-linux-musl/typst"

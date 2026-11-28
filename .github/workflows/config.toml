@@ -1,2 +1,4 @@
+# This configuration file is specific to github actions, as we retrieve and
+# execute the typst file at build time
 [executables]
 typst="../../typst-x86_64-unknown-linux-musl/typst"

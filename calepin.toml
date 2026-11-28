@@ -8,7 +8,7 @@ output-dir = "_public"
 pdf = false
 typ = false
 llms = false
-minify = true
+minify = false
 default-language = "en"
 
 favicon = "assets/favicon.ico"

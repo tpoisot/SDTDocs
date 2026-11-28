@@ -22,7 +22,7 @@ content-dir = "."
 include = ["assets/**"]
 
 [pages]
-include = ["posts/*.typ"]
+include = ["contents/posts/*.typ"]
 exclude = [".pages/*.typ", ".github/**", "**/*.zip"]
 
 [[menus.main]]
@@ -30,7 +30,7 @@ target = "index.typ"
 label = "Home"
 
 [[menus.main]]
-target = "about.typ"
+target = "contents/about.typ"
 label = "About"
 
 [[menus.main]]
@@ -56,7 +56,7 @@ fold = false
 [[sidebar.section]]
 title = "Tutorials"
 [[sidebar.section.item]]
-glob = "tutorials/*.typ"
+glob = "contents/tutorials/*.typ"
 [[sidebar.section]]
 title = "Manual"
 [[sidebar.section]]
@@ -65,9 +65,9 @@ title = "Bestiary"
 title = "Classifiers"
 fold = true
 [[sidebar.section.section.item]]
-glob = "bestiary/classifiers/*.typ"
+glob = "contents/bestiary/classifiers/*.typ"
 [[sidebar.section.section]]
 title = "Polygon datasets"
 fold = true
 [[sidebar.section.section.item]]
-glob = "bestiary/polygons/*.typ"
+glob = "contents/bestiary/polygons/*.typ"

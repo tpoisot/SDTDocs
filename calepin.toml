@@ -63,3 +63,7 @@ title = "Bestiary"
 title = "Classifiers"
 [[sidebar.section.section.item]]
 glob = "bestiary/classifiers/*.typ"
+[[sidebar.section.section]]
+title = "Polygon datasets"
+[[sidebar.section.section.item]]
+glob = "bestiary/polygons/*.typ"

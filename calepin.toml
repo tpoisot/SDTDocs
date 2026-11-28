@@ -54,16 +54,20 @@ depth = 2
 [sidebar]
 fold = false
 [[sidebar.section]]
-title = "Manual"
+title = "Tutorials"
 [[sidebar.section.item]]
-glob = "manual/*.typ"
+glob = "tutorials/*.typ"
+[[sidebar.section]]
+title = "Manual"
 [[sidebar.section]]
 title = "Bestiary"
 [[sidebar.section.section]]
 title = "Classifiers"
+fold = true
 [[sidebar.section.section.item]]
 glob = "bestiary/classifiers/*.typ"
 [[sidebar.section.section]]
 title = "Polygon datasets"
+fold = true
 [[sidebar.section.section.item]]
 glob = "bestiary/polygons/*.typ"

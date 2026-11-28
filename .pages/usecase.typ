@@ -18,8 +18,8 @@
   [
     #metadata((
       title: name,
-      translation_key: str(id))
-    ) <website-metadata>
+      translation_key: str(id),
+    )) <website-metadata>
   ]
   title()
   let target = sys.inputs.at("calepin-target", default: "paged")
@@ -46,11 +46,18 @@
 
     // Now we loop through everything that is listed as a related documentation, and we turn it into a typst text
     for ds in related {
-        raw(
-          "#| label: \"lst-docstring-" + ds + "-" + str(id) + "\"\n #|results: \"typst\"\n #|echo: false\n docstring(" + ds + ")",
-          lang: "julia",
-          block: true,
-        )
+      heading(level: 2)[`ds`]
+      raw(
+        "#| label: \"lst-docstring-"
+          + ds
+          + "-"
+          + str(id)
+          + "\"\n #|results: \"typst\"\n #|echo: false\n docstring("
+          + ds
+          + ")",
+        lang: "julia",
+        block: true,
+      )
     }
   }
 

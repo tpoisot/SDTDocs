@@ -4,7 +4,7 @@
 #show: usecase.with(
   name: [Open Street Map],
   id: <open-street-map>,
-  related: ("OpenStreetMap",),
+  related: ("OpenStreetMap","Countries","Places"),
 )
 
 Polygons can be retrieved through the #link("https://nominatim.openstreetmap.org/ui/search.html")[OpenStreetMap nominatim API], which is a very convenient way to get information from free-text queries.

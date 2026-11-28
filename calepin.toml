@@ -65,7 +65,7 @@ title = "Manual"
 title = "Models"
 fold = true
 [[sidebar.section.section.item]]
-glob = "contents/manua/models/*.typ"
+glob = "contents/manual/models/*.typ"
 
 [[sidebar.section]]
 title = "Bestiary"

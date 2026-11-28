@@ -13,6 +13,9 @@ jobs:
             - name: Where are we?
               run: |
                 pwd
+            - name: What is there?
+              run: |
+                ls -lah
             - name: Set up Python
               uses: actions/setup-python@v7
               with:

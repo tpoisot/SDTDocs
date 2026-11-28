@@ -33,7 +33,7 @@ jobs:
                 julia -e 'using Pkg; Pkg.add("IJulia"); using IJulia; installkernel("Julia")'
             - name: Install Julia dependencies
               run: |
-                julia --project -e 'using Pkg; Pkg.instantiate()'
+                julia --project=. -e 'using Pkg; Pkg.instantiate()'
             - name: Install typst
               run: |
                 wget https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz

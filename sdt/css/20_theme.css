@@ -59,7 +59,7 @@
   --calepin-surface-output: var(--calepin-surface);
 
   /* Typography */
-  --pico-font-family: "IBM Plex Serif";
+  --pico-font-family: "IBM Plex Sans";
   --pico-font-family-monospace: "IBM Plex Mono";
   --calepin-font-body: var(--pico-font-family);
   --calepin-font-heading: "IBM Plex Sans", sans-serif;

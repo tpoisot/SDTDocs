@@ -77,7 +77,7 @@ It is _very important_ to note that the polygons are returned _including territo
 #calepin.chunk(
   label: "fig-osm-malaysia-raw",
   fig-device-format: "png",
-  fig-caption: [Overview of the Alps region as retrieved from `OpenStreetMap`.]
+  fig-caption: [Polygon returned by `OpenStreetMap` for the country of Malaysia, showing that the territorial waters are included.]
 )[
 ```julia
 f = Figure()
@@ -95,7 +95,7 @@ As usual, we can intersect these polygons with other sources of information (her
 #calepin.chunk(
   label: "fig-osm-malaysia-clipped",
   fig-device-format: "png",
-  fig-caption: [Overview of the Alps region as retrieved from `OpenStreetMap`.]
+  fig-caption: [Polygon from @fig-osm-malaysia-raw, but clipped with the `NaturalEarth` landmass data to remove the territorial waters.]
 )[
 ```julia
 f = Figure()

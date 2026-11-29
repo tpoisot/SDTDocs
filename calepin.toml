@@ -1,6 +1,6 @@
 title = "Species Distribution Toolkit"
 description = "Work with species distribution in Julia"
-# base-url = "https://example.com"
+base-url = "https://tpoisot.github.io/SDTDocs/"
 theme = "./sdt"
 
 output-dir = "_public"

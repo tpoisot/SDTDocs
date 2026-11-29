@@ -341,7 +341,7 @@ figure>img {
 .calepin-content blockquote {
     margin: var(--calepin-block-gap) 0;
     padding: 0.15rem 0 0.15rem 1.1rem;
-    border-left: 2px solid var(--calepin-color-accent);
+    border-left: 1px solid var(--calepin-color-accent-hover);
     color: var(--calepin-color-muted);
 }
 

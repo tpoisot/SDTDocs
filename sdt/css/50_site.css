@@ -606,7 +606,7 @@ html:not([data-theme]) {
 
 .calepin-website-sidebar nav {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--calepin-font-size-sm);
   text-align: left !important;
   align-items: flex-start;
   justify-content: flex-start;

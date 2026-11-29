@@ -27,7 +27,7 @@
 
 .calepin-website-toc nav {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--calepin-font-size-sm);
   text-align: left;
 }
 

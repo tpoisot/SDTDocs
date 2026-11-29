@@ -4,6 +4,7 @@ __CALEPIN_SYNTAX_LIGHT__
 
 code {
     padding: calc(var(--calepin-space-xs) * 0.25);
+    font-size: 1rem;
 }
 
 div.sourceCode,

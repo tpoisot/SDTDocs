@@ -8,7 +8,8 @@ output-dir = "_public"
 pdf = false
 typ = false
 llms = false
-minify = false
+minify = true
+search = "pagefind"
 default-language = "en"
 
 favicon = "assets/favicon.ico"
@@ -22,7 +23,7 @@ content-dir = "."
 include = ["assets/**"]
 
 [pages]
-include = ["contents/**/*.typ"]
+include = ["**/*.typ"]
 exclude = [".pages/*.typ", ".github/**", "**/*.zip"]
 
 [[menus.main]]
@@ -30,16 +31,12 @@ target = "index.typ"
 label = "Home"
 
 [[menus.main]]
-target = "contents/about.typ"
-label = "About"
-
-[[menus.main]]
-target = "contents/blog.typ"
+target = "blog.typ"
 label = "Blog"
 
 [[menus.social]]
 target = "https://github.com/PoisotLab/SpeciesDistributionToolkit.jl"
-label = "{icon:github}"
+label = "{icon:lucide:terminal}"
 aria-label = "GitHub"
 
 [footer]
@@ -57,7 +54,7 @@ fold = false
 [[sidebar.section]]
 title = "Tutorials"
 [[sidebar.section.item]]
-glob = "contents/tutorials/*.typ"
+glob = "tutorials/*.typ"
 
 [[sidebar.section]]
 title = "Manual"
@@ -65,7 +62,7 @@ title = "Manual"
 title = "Models"
 fold = true
 [[sidebar.section.section.item]]
-glob = "contents/manual/models/*.typ"
+glob = "manual/models/*.typ"
 
 [[sidebar.section]]
 title = "Bestiary"
@@ -73,9 +70,10 @@ title = "Bestiary"
 title = "Classifiers"
 fold = true
 [[sidebar.section.section.item]]
-glob = "contents/bestiary/classifiers/*.typ"
+glob = "bestiary/classifiers/*.typ"
 [[sidebar.section.section]]
 title = "Polygon datasets"
+label = "{icon:lucide:map-pinned}"
 fold = true
 [[sidebar.section.section.item]]
-glob = "contents/bestiary/polygons/*.typ"
+glob = "bestiary/polygons/*.typ"

@@ -36,8 +36,7 @@ label = "Blog"
 
 [[menus.social]]
 target = "https://github.com/PoisotLab/SpeciesDistributionToolkit.jl"
-label = "{icon:lucide:terminal}"
-aria-label = "GitHub"
+label = "GitHub"
 
 [footer]
 [[footer.item]]

@@ -79,6 +79,7 @@
 .calepin-website-topbar .calepin-site-brand {
     display: inline-flex;
     align-items: center;
+    margin: 0 0;
 }
 
 .calepin-website-topbar .calepin-site-logo {

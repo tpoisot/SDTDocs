@@ -247,7 +247,7 @@ a:has(.calepin-nav-icon) {
 .calepin-site-logo {
   display: block;
   width: auto;
-  max-height: 1.8rem;
+  /*max-height: 1.8rem;*/
 }
 
 .calepin-site-topbar a,

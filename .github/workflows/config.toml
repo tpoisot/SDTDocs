@@ -1,4 +1,6 @@
+
 # This configuration file is specific to github actions, as we retrieve and
-# execute the typst file at build time
+# execute the typst file at build time. This is a FRAGMENT that is added to the
+# original file by the action itself.
 [executables]
 typst="../../typst-x86_64-unknown-linux-musl/typst"

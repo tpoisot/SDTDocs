@@ -33,10 +33,13 @@ jobs:
             - name: Install calepin
               run: |
                 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/vincentarelbundock/calepin/releases/latest/download/calepin-installer.sh | sh
+            - name: Append executables block to the config file
+              run: |
+                cat .github/workflows/config.toml >> calepin.toml
             - name: Build
               id: build
               run: |
-                calepin compile . _public --config .github/workflows/config.toml
+                calepin compile . _public
             - name: Check the directory structure after build
               run: |
                 ls -lah

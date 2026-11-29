@@ -6,7 +6,7 @@
 
 :root {
     /* Layout */
-    --calepin-sidebar-mobile-width: min(18rem, 78vw);
+    --calepin-sidebar-mobile-width: min(20rem, 78vw);
     --landing-hero-wordmark-width: 24rem;
 }
 
@@ -661,14 +661,16 @@ html:not([data-theme]) {
 .calepin-website-sidebar a:active,
 .calepin-website-sidebar a:visited {
     color: inherit;
-    background: color-mix(in srgb, var(--calepin-color-accent) 12%, transparent);
+}
+
+.calepin-website-sidebar a:hover {
+    color: var(--calepin-color-accent);
 }
 
 .calepin-website-sidebar a.active,
 .calepin-website-sidebar a[aria-current] {
-    background: color-mix(in srgb, var(--calepin-color-accent) 14%, transparent);
     font-weight: 600;
-    color: inherit;
+    color: var(--calepin-color-accent);
 }
 
 .calepin-website-sidebar-subheading {
@@ -1229,14 +1231,15 @@ html:not([data-theme]) {
 
     .calepin-website-sidebar {
         position: fixed;
-        top: var(--calepin-topbar-height);
+        /* top: var(--calepin-topbar-height); */
+        bottom: 0;
         left: 0;
         width: var(--calepin-sidebar-mobile-width);
         height: calc(100vh - var(--calepin-topbar-height));
-        padding: 1rem;
+        padding: var(--calepin-space-lg);
         background: var(--calepin-color-background);
-        border-right: 1px solid var(--calepin-color-border);
-        box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.2);
+        border-right: 0px solid var(--calepin-color-border);
+        box-shadow: 0 0rem 0rem rgba(0, 0, 0, 0);
         overflow: auto;
         transform: translateX(-105%);
         transition: transform 180ms ease;
@@ -1245,6 +1248,7 @@ html:not([data-theme]) {
 
     .calepin-website-shell.nav-open .calepin-website-sidebar {
         transform: translateX(0);
+        
     }
 
     .calepin-website-nav-backdrop {

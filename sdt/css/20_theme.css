@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Geist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 
 :root {
     color-scheme: light;
-
 
     --palette-grass: #80cc33;
     --palette-leaf: #30981b;
@@ -68,10 +67,10 @@
     --calepin-surface-output: var(--calepin-surface);
 
     /* Typography */
-    --pico-font-family: "Geist", sans-serif;
-    --pico-font-family-monospace: "Geist Mono", monospace;
+    --pico-font-family: "DM Sans", sans-serif;
+    --pico-font-family-monospace: "DM Mono", monospace;
     --calepin-font-body: var(--pico-font-family);
-    --calepin-font-heading: "Geist", sans-serif;
+    --calepin-font-heading: "DM Sans", sans-serif;
     --calepin-font-mono: var(--pico-font-family-monospace);
     --calepin-font-size: 100%;
     --calepin-font-size-sm: 0.875rem;
@@ -105,7 +104,7 @@
     --calepin-radius-lg: 0rem;
     --calepin-border-width: 1px;
     --calepin-border: var(--calepin-border-width) solid var(--calepin-color-border);
-    --calepin-topbar-height: 3.5rem;
+    --calepin-topbar-height: 5.5rem;
     --calepin-sidebar-width: 14rem;
     /* Right-hand table-of-contents column. Defaults to the sidebar width, so
    * overriding --calepin-sidebar-width alone still resizes both columns. */
@@ -483,4 +482,27 @@ figure>img {
         width: min(100%, 16rem);
         margin: 0.75rem auto 1.2rem;
     }
+}
+
+main.calepin-content h2 {
+    border-top: 1px solid var(--calepin-color-border);
+    padding-top: var(--calepin-space-sm);
+    margin-top: calc(2 * var(--calepin-space-2xl));
+    margin-bottom: var(--calepin-space-2xl);
+    background: linear-gradient(-45deg, var(--calepin-color-complement) 30%, var(--calepin-color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+main.calepin-content h3 {
+    color: var(--calepin-color-accent-hover);
+}
+
+.calepin-website-search-results,
+.calepin-website-search-input,
+[role="search"] {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
 }

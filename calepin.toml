@@ -5,7 +5,7 @@ theme = "./sdt"
 
 output-dir = "_public"
 
-pdf = false
+pdf = true
 typ = false
 llms = false
 minify = true

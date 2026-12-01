@@ -5,13 +5,6 @@
 #show: usecase.with(
   related: (
     "crossvalidate",
-    "ConfusionMatrix",
-    "leaveoneout",
-    "montecarlo",
-    "kfold",
-    "holdout",
-    "coinflip",
-    "noskill",
   ),
 )
 
@@ -26,7 +19,7 @@ using PrettyTables
 We will work on the demo data from `SDeMo`:
 
 ```julia
-X, y, C = SDeMo.__demodata()
+X, y, C = SDeMo.__demodata();
 ```
 
 We will limit the model to two variables for the sake of illustration. We will train a simple decision tree with two variables:
@@ -81,13 +74,14 @@ trueskill(cv.training)
 = Comparing to null classifiers
 
 ```julia
+#| results: "typst"
 measures = [mcc, ppv, npv, plr, nlr]
 cvresult = [measure(set) for measure in measures, set in cv]
 nullresult = [measure(null(model)) for measure in measures, null in [coinflip, noskill]]
 pretty_table(
     hcat(string.(measures), hcat(cvresult, nullresult));
     alignment = [:l, :c, :c, :c, :c],
-    backend = :markdown,
+    backend = :typst,
     column_labels = ["Measure", "Validation", "Training", "Coin-flip", "No-skill"],
     formatters = [fmt__printf("%5.3f", [2, 3, 4, 5])],
 )

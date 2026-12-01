@@ -28,11 +28,9 @@ This package is now used in #link("https://boninabox.geobon.org/index")[pipeline
 
 #calepin.elements.callout(kind: "note", title: [Where to start?])[
   In order to get an overview of most of what the package offers, we suggest reading the #link("/manual/getting-started.html")[Getting Started] vignette. It has a number of links to other manual pages and use-cases.
-
 ]
 
-
-= Installation and upgrades
+= Installation and updates
 
 The package is published in the Julia general repository, and can be installed with:
 
@@ -44,6 +42,10 @@ Pkg.add("SpeciesDistributionToolkit")
 
 This will automatically install all the sub-packages.
 
+#calepin.elements.callout(kind: "warning", title: [Julia compatibility])[
+  This package relies on `GeoJSON`. Until it is re-written to use the modern Julia JSON toolkit, we are limited to Julia v. 1.12. There is an issue on this problem #link("https://github.com/JuliaGeo/GeoJSON.jl/issues/105")[here].
+]
+
 To help with dependency management, we suggest that the `compat` entry in the `Project.toml` file of your project should be:
 
 ```toml
@@ -52,7 +54,7 @@ To help with dependency management, we suggest that the `compat` entry in the `P
 SpeciesDistributionToolkit = "1"
 ```
 
-This will ensure that all releases of the `v1.x.x`. series will be compatible with your project. Because the modules all internally rely on this same compatibility rule, you can get the latest releases of everything with:
+This will ensure that all releases of the `v1.x.x` series will be compatible with your project. Because the modules all internally rely on this same compatibility rule, you can get the latest releases of everything with:
 
 ```julia
 #| eval: false
@@ -80,10 +82,6 @@ If you use the package, please cite #cite(<pois25julia>, form: "prose"), where w
 
 You can obtain the current version of the toolkit with `pkgversion(SpeciesDistributionToolkit)`, and the Julia version with `versioninfo()`. The package follows semantic versioning, so it is good practice to cite the major, minor, and patch release numbers.
 
-```julia
-2 + 2
-```
-
 = Current released versions
 
 This documentation is re-generated on every new release of the top-level package, or of any of the component packages. The table belows provides a list of the specific version for all the packages, in the version of the documentation you are currently browsing.
@@ -98,7 +96,9 @@ using SpeciesDistributionToolkit
 
 #table(
   columns: 3,
-  [*Package*], [*Description*], [*Version*],
+  table.header(
+    [Package], [Description], [Version]
+  ),
   [`SpeciesDistributionToolkit`], [Main level -- this is the package you should load], [#jl[`println(string(pkgversion(SpeciesDistributionToolkit)))`]],
   [`Fauxcurrences`], [Generation of mock occurrences with known spatial structure], [#jl[`println(string(pkgversion(Fauxcurrences)))`]],
   [`GBIF`], [Interaction with GBIF API for streaming and download], [#jl[`println(string(pkgversion(GBIF)))`]],

@@ -33,7 +33,7 @@ We will limit the model to two variables for the sake of illustration. We will t
 
 ```julia
 model = SDM(RawData, DecisionTree, X, y)
-variables!(sdm, [1, 12])
+variables!(model, [1, 12])
 ```
 
 = Splitting the dataset
@@ -83,7 +83,7 @@ trueskill(cv.training)
 ```julia
 measures = [mcc, ppv, npv, plr, nlr]
 cvresult = [measure(set) for measure in measures, set in cv]
-nullresult = [measure(null(sdm)) for measure in measures, null in [coinflip, noskill]]
+nullresult = [measure(null(model)) for measure in measures, null in [coinflip, noskill]]
 pretty_table(
     hcat(string.(measures), hcat(cvresult, nullresult));
     alignment = [:l, :c, :c, :c, :c],
@@ -98,13 +98,13 @@ pretty_table(
 Note that `crossvalidate` does not train the model. The point of `crossvalidate` is to decide whether the model should be trained. If the performance is good enough, training the model with all data is done with:
 
 ```julia
-train!(sdm)
+train!(model)
 ```
 
 Training the model will automatically optimize the threshold, using the MCC as a measure of optimal predictive ability. If you want to optimize the threshold using cross-validation, there is a specific method for that:
 
 ```julia
-threshold!(sdm, folds; optimality = mcc)
+threshold!(model, folds; optimality = mcc)
 ```
 
 It works by finding the value of the threshold that optimizes the average performance across folds, and can be used with any measure of performance you want to optimize.

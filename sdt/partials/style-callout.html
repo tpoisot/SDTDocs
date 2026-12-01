@@ -1,12 +1,4 @@
 <style>
-    :root {
-        --callout-note: #4966bc;
-        --callout-warning: #d95229;
-        --callout-caution: #d4982f;
-        --callout-tip: #397d67;
-        --callout-important: #9542aa;
-    }
-
     .calepin-callout {
         border: 1px solid var(--color-border);
         padding: 1rem;
@@ -22,8 +14,14 @@
         background-color: var(--surface-code);
     }
 
+    /* NOTE */
+
     .calepin-callout-note {
         border-color: var(--callout-note);
+    }
+
+    .calepin-callout-note .calepin-callout-title {
+        background-color: color-mix(in oklab, var(--callout-note) 10%, var(--surface-background) 90%);
     }
 
     .calepin-callout-title::before {
@@ -35,8 +33,14 @@
         content: "Note: ";
     }
 
+    /* WARNING */
+
     .calepin-callout-warning {
         border-color: var(--callout-warning);
+    }
+
+    .calepin-callout-warning .calepin-callout-title {
+        background-color: color-mix(in oklab, var(--callout-warning) 10%, var(--surface-background) 90%);
     }
 
     .calepin-callout-warning .calepin-callout-title::before {
@@ -44,8 +48,14 @@
         content: "Warning: ";
     }
 
+    /* CAUTION */
+
     .calepin-callout-caution {
         border-color: var(--callout-caution);
+    }
+
+    .calepin-callout-caution .calepin-callout-title {
+        background-color: color-mix(in oklab, var(--callout-caution) 10%, var(--surface-background) 90%);
     }
 
     .calepin-callout-caution .calepin-callout-title::before {
@@ -53,8 +63,14 @@
         content: "Caution: ";
     }
 
+    /* TIP */
+
     .calepin-callout-tip {
         border-color: var(--callout-tip);
+    }
+
+    .calepin-callout-tip .calepin-callout-title {
+        background-color: color-mix(in oklab, var(--callout-tip) 10%, var(--surface-background) 90%);
     }
 
     .calepin-callout-tip .calepin-callout-title::before {
@@ -62,8 +78,14 @@
         content: "Tip: ";
     }
 
+    /* IMPORTANT */
+
     .calepin-callout-important {
         border-color: var(--callout-important);
+    }
+
+    .calepin-callout-important .calepin-callout-title {
+        background-color: color-mix(in oklab, var(--callout-important) 10%, var(--surface-background) 90%);
     }
 
     .calepin-callout-important .calepin-callout-title::before {

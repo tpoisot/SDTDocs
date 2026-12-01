@@ -3,11 +3,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Foundation responsive layout</title>
 
+    <!-- We are loading Foundation for sites here -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css">
 
+    <!-- To avoid loading files, we just wrap the scripts in their own partials -->
+    {% include "partials/style-root.html" %}
     {% include "partials/style-main.html" %}
+    {% include "partials/style-navigation.html" %}
+    {% include "partials/style-brand.html" %}
+    
+    <!-- This handles the responsive menu -->
+    {% include "partials/style-responsive.html" %}
+    
+    <!-- This is for internal elements -->
     {% include "partials/style-callout.html" %}
     {% include "partials/style-code.html" %}
     {% include "partials/style-figure.html" %}
 
-</head>
+</head>>

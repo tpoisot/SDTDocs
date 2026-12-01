@@ -1,9 +1,4 @@
 <style>
-    :root {
-        --surface-background: #fff;
-        --surface-code: #f8f8f8;
-    }
-
     pre,
     code {
         font-family: var(--font-mono);
@@ -13,13 +8,14 @@
         color: var(--palette-leaf);
         border: 0px;
         background: none;
-        font-weight: 400;
+        font-weight: 500;
         padding: 0 0;
     }
 
     .sourceCode pre,
     .cell-output pre {
-        padding: 1rem 1rem;
+        padding: 0.75rem 0.7rem;
+        line-height: 105%;
     }
 
     .sourceCode pre {
@@ -28,16 +24,16 @@
     }
 
     .sourceCode pre code {
-        font-weight: 300;
+        font-weight: 400;
     }
-    
+
     .cell-output pre {
         border-left: 1px solid var(--palette-grass);
         background: color-mix(in oklab, var(--surface-code) 30%, var(--surface-background) 10%);
     }
 
     .cell-output pre code {
-        font-weight: 500;
+        font-weight: 300;
     }
 
     pre code {
@@ -49,8 +45,21 @@
         margin-bottom: 1.25rem;
     }
 
-    .sourceCode + .cell-output > pre {
+    .sourceCode+.cell-output>pre {
         margin-top: -1.25rem;
     }
 
+    .calepin-syntax-scope-21 {
+        font-weight: 600;
+        color: var(--palette-leaf);
+    }
+
+    .calepin-syntax-scope-23 {
+        color: var(--palette-sea);
+    }
+
+    .calepin-syntax-scope-26,
+    .calepin-syntax-scope-27 {
+        color: var(--color-semi);
+    }
 </style>

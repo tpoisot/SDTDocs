@@ -1,0 +1,36 @@
+<style>
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        min-height: var(--bar-height);
+        padding: .5rem var(--nav-pad);
+    }
+
+    .brand-logo {
+        flex: none;
+        width: var(--logo-size);
+        height: var(--logo-size);
+    }
+
+    .brand-text {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        line-height: 1.25;
+    }
+
+    .brand-title {
+        font-weight: 600;
+        background: linear-gradient(120deg, var(--palette-river), var(--palette-grass), var(--palette-soil));
+        background-clip: text;
+        color: transparent;
+    }
+
+    .brand-tagline {
+        display: none;
+        font-size: .85rem;
+        color: var(--color-semi);
+    }
+</style>

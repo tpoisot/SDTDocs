@@ -1,0 +1,121 @@
+<style>
+    /* ---------- LARGE SCREENS: fixed left sidebar + bottom bar ---------- */
+    @media (min-width: 64em) {
+        :root {
+            --logo-size: 3rem;
+            /* full-size logo in the sidebar */
+        }
+
+        html {
+            scroll-padding-top: 0;
+        }
+
+        .site-nav {
+            right: auto;
+            bottom: 0;
+            width: var(--nav-width);
+            display: flex;
+            flex-direction: column;
+            border-bottom: 0;
+            border-right: 1px solid var(--color-border);
+        }
+
+        /* logo, title, tagline each on their own line */
+        .brand {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: .5rem;
+            padding: 2rem var(--nav-pad) 1.25rem;
+        }
+
+        .brand-text {
+            flex: none;
+        }
+
+        .brand-tagline {
+            display: block;
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        /* Menu always visible: a column where only the list scrolls */
+        .site-nav .site-menu,
+        .site-nav.is-open .site-menu {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            max-height: none;
+            overflow: hidden;
+            padding: .5rem 0 0;
+        }
+
+        .site-menu>ul {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        /* Footer inside the nav: one compact line, pinned to the bottom */
+        .site-footer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: none;
+            height: var(--footer-height);
+            box-sizing: border-box;
+            padding: 0 var(--nav-pad);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .site-footer a {
+            display: inline-flex;
+            color: #8a8a8a;
+        }
+
+        .site-footer a:hover {
+            color: #1779ba;
+        }
+
+        /* "On this page": fixed bar at the bottom of the main area,
+               same height as the sidebar footer so the two line up */
+        .on-page {
+            top: auto;
+            bottom: 0;
+            left: var(--nav-width);
+            z-index: 800;
+            border-bottom: 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Content opens upward, so the title stays put at the bottom */
+        .on-page .accordion-item {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        .on-page .accordion-title {
+            height: calc(var(--footer-height) - 1px);
+            /* minus the 1px border: lines up with the sidebar footer */
+            padding-left: 2rem;
+        }
+
+        .on-page .accordion-content {
+            padding: .5rem 2rem;
+        }
+
+        /* Foundation re-adds a bottom border on the last accordion item
+               with higher specificity than the resets above, so beat it here */
+        .on-page .accordion-item:last-child>.accordion-title,
+        .on-page .accordion-item:last-child>.accordion-content:last-child {
+            border-bottom: 0;
+        }
+
+        .site-main {
+            margin-left: var(--nav-width);
+            padding: 2rem 2rem calc(var(--footer-height) + 2rem);
+        }
+    }
+</style>

@@ -9,6 +9,9 @@
                     {% for item in site.toc %}
                     <li class="level-{{ item.level }}"><a href="{{ item.href }}">{{ item.label }}</a></li>
                     {% endfor %}
+                    {% if site.page_pdf %}
+                    <li class="page-as-pdf"><a target="_blank" href="{{ site.page_pdf }}">Get this page as a PDF</a></li>
+                    {% endif %}
                 </ul>
             </div>
         </li>

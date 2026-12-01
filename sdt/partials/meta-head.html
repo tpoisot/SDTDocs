@@ -1,7 +1,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foundation responsive layout</title>
+
+    <!-- This is the page title -->
+    <title>{{ site.page_title }} | {{ site.title }}</title>
 
     <!-- We are loading Foundation for sites here -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css">
@@ -11,10 +13,10 @@
     {% include "partials/style-main.html" %}
     {% include "partials/style-navigation.html" %}
     {% include "partials/style-brand.html" %}
-    
+
     <!-- This handles the responsive menu -->
     {% include "partials/style-responsive.html" %}
-    
+
     <!-- This is for internal elements -->
     {% include "partials/style-callout.html" %}
     {% include "partials/style-code.html" %}

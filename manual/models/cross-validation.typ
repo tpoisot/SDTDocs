@@ -7,7 +7,7 @@
     "crossvalidate",
     "ConfusionMatrix",
     "leaveoneout",
-    "montercarlo",
+    "montecarlo",
     "kfold",
     "holdout",
     "coinflip",
@@ -41,7 +41,7 @@ variables!(model, [1, 12])
 The cross-validation of a model requires a series of training/validation indices, and there are several convenience functions implemented:
 
 ```julia
-folds = kfold(mode);
+folds = kfold(model);
 ```
 
 #calepin.elements.callout(kind: "note", title: [Stratification])[

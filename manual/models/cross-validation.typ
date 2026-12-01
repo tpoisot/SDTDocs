@@ -1,9 +1,8 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/.pages/usecase.typ": usecase
 
+#set document(title: [Cross-validation])
 #show: usecase.with(
-  name: [Cross-validation],
-  id: <cross-validation>,
   related: (
     "crossvalidate",
     "ConfusionMatrix",

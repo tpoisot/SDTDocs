@@ -1,9 +1,8 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/.pages/usecase.typ": usecase
 
+#set document(title: [Feature selection])
 #show: usecase.with(
-  name: [Feature selection],
-  id: <feature-selection>,
   related: (
     "VariableSelectionStrategy",
     "ForwardSelection",

@@ -1,10 +1,9 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/.pages/usecase.typ": usecase
 
+#set document(title: [Natural Earth])
 #show: usecase.with(
-  name: [Natural Earth],
-  id: <natural-earth>,
-  related: ("NaturalEarth","Lakes", "Land", "Countries", "Oceans", "ParksAndProtected"),
+  related: ("NaturalEarth", "Lakes", "Land", "Countries", "Oceans", "ParksAndProtected"),
 )
 
 The `NaturalEarth` provider offers acces to many of the #link("https://www.naturalearthdata.com/")[Natural Earth data] polygon datasets.

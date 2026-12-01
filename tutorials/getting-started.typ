@@ -1,10 +1,12 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/.pages/usecase.typ": usecase
 
+#set document(title: [Getting started])
 #show: usecase.with(
-  name: [Getting started],
-  id: <getting-started>,
-  related: ("layers", "SDMLayer"),
+  related: (
+    "layers",
+    "SDMLayer"
+  ),
 )
 
 In this tutorial, we will work on a dataset of observations of the Ring Ouzel (_Turdus torquatus_) in Switzerland. The purpose of the tutorial is to introduce most of the concepts that are important when working with `SpeciesDistributionToolkit`, by conducting an analysis from start to finish.

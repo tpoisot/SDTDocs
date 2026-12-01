@@ -1,4 +1,4 @@
-#import "@preview/calepin:0.1.0" as calepin
+#import "/.calepin/calepin.typ" as calepin
 
 #calepin.setup(
   echo: true,
@@ -9,27 +9,13 @@
 )
 
 #let usecase(
-  name: [USECASE PAGE TITLE],
-  id: <use-case-id>,
   related: (),
   body,
 ) = {
-  set document(title: name)
-  [
-    #metadata((
-      title: name,
-      translation_key: str(id),
-    )) <website-metadata>
-  ]
-  title()
+  
   let target = sys.inputs.at("calepin-target", default: "paged")
-  show: body => {
-    if target == "html" {
-      body
-    } else {
-      body
-    }
-  }
+
+  title()
 
   body
 
@@ -50,8 +36,6 @@
       raw(
         "#| label: \"lst-docstring-"
           + ds
-          + "-"
-          + str(id)
           + "\"\n #|results: \"typst\"\n #|echo: false\n docstring("
           + ds
           + ")",

@@ -1,9 +1,8 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/.pages/usecase.typ": usecase
 
+#set document(title: [Open Street Map])
 #show: usecase.with(
-  name: [Open Street Map],
-  id: <open-street-map>,
   related: ("OpenStreetMap","Countries","Places"),
 )
 

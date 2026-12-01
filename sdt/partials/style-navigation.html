@@ -38,6 +38,19 @@
         font-weight: 400;
     }
 
+    .is-active a[aria-current="page"][role="menuitem"]::after {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 5px;
+        background: color-mix(in srgb, var(--color-muted) 25%, transparent);
+        float: right;
+        position: relative;
+        top: 2px;
+        left: 7px;
+    }
+
     .on-page {
         background: color-mix(in srgb, var(--color-nav-secondary) 92%, transparent);
         backdrop-filter: blur(12px);
@@ -51,12 +64,12 @@
         background: none;
     }
 
-    .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle) > a::after {
+    .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle)>a::after {
         border-color: var(--color-muted) transparent transparent;
         border-radius: 3px;
     }
-    .accordion-menu .is-accordion-submenu-parent[aria-expanded="true"]:not(.has-submenu-toggle) > a::after {
+
+    .accordion-menu .is-accordion-submenu-parent[aria-expanded="true"]:not(.has-submenu-toggle)>a::after {
         border-color: var(--color-active) transparent transparent;
     }
-
 </style>

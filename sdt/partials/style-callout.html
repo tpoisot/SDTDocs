@@ -1,0 +1,73 @@
+<style>
+    :root {
+        --callout-note: #4966bc;
+        --callout-warning: #d95229;
+        --callout-caution: #d4982f;
+        --callout-tip: #397d67;
+        --callout-important: #9542aa;
+    }
+
+    .calepin-callout {
+        border: 1px solid var(--color-border);
+        padding: 1rem;
+        font-size: 0.9rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .calepin-callout-title {
+        font-weight: 400;
+        margin: -1rem;
+        margin-bottom: 1rem;
+        padding: 0.5rem 1em;
+        background-color: var(--surface-code);
+    }
+
+    .calepin-callout-note {
+        border-color: var(--callout-note);
+    }
+
+    .calepin-callout-title::before {
+        font-weight: 500;
+    }
+
+    .calepin-callout-note .calepin-callout-title::before {
+        color: var(--callout-note);
+        content: "Note: ";
+    }
+
+    .calepin-callout-warning {
+        border-color: var(--callout-warning);
+    }
+
+    .calepin-callout-warning .calepin-callout-title::before {
+        color: var(--callout-warning);
+        content: "Warning: ";
+    }
+
+    .calepin-callout-caution {
+        border-color: var(--callout-caution);
+    }
+
+    .calepin-callout-caution .calepin-callout-title::before {
+        color: var(--callout-caution);
+        content: "Caution: ";
+    }
+
+    .calepin-callout-tip {
+        border-color: var(--callout-tip);
+    }
+
+    .calepin-callout-tip .calepin-callout-title::before {
+        color: var(--callout-tip);
+        content: "Tip: ";
+    }
+
+    .calepin-callout-important {
+        border-color: var(--callout-important);
+    }
+
+    .calepin-callout-important .calepin-callout-title::before {
+        color: var(--callout-important);
+        content: "Important: ";
+    }
+</style>

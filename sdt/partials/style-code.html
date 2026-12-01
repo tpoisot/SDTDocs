@@ -1,0 +1,56 @@
+<style>
+    :root {
+        --surface-background: #fff;
+        --surface-code: #f8f8f8;
+    }
+
+    pre,
+    code {
+        font-family: var(--font-mono);
+    }
+
+    code {
+        color: var(--palette-leaf);
+        border: 0px;
+        background: none;
+        font-weight: 400;
+        padding: 0 0;
+    }
+
+    .sourceCode pre,
+    .cell-output pre {
+        padding: 1rem 1rem;
+    }
+
+    .sourceCode pre {
+        border-left: 1px solid var(--palette-leaf);
+        background: var(--surface-code);
+    }
+
+    .sourceCode pre code {
+        font-weight: 300;
+    }
+    
+    .cell-output pre {
+        border-left: 1px solid var(--palette-grass);
+        background: color-mix(in oklab, var(--surface-code) 30%, var(--surface-background) 10%);
+    }
+
+    .cell-output pre code {
+        font-weight: 500;
+    }
+
+    pre code {
+        color: black;
+        font-size: 0.9rem;
+    }
+
+    pre {
+        margin-bottom: 1.25rem;
+    }
+
+    .sourceCode + .cell-output > pre {
+        margin-top: -1.25rem;
+    }
+
+</style>

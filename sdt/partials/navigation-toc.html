@@ -1,0 +1,16 @@
+<!-- ============ ON THIS PAGE (accordion + Magellan) ============ -->
+<nav class="on-page" aria-label="On this page">
+    <ul class="accordion" data-accordion data-allow-all-closed="true">
+        <li class="accordion-item" data-accordion-item>
+            <a href="#" class="accordion-title">On this page<span class="on-page-current"
+                    id="on-page-current"></span></a>
+            <div class="accordion-content" data-tab-content>
+                <ul class="vertical menu" id="on-page-menu" data-magellan>
+                    {% for item in site.toc %}
+                    <li class="level-{{ item.level }}"><a href="{{ item.href }}">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </li>
+    </ul>
+</nav>

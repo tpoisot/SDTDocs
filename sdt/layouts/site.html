@@ -1,19 +1,23 @@
-{% set calepin_theme_storage_key = "calepin-website-theme" %}
-{% set calepin_theme_param = "theme" %}
-{% include "partials/site-head.html" %}
-{{ doc.body_open }}
-{% set show_site_sidebar = true %}
-{% include "partials/site-nav.html" %}
-    <div class="calepin-website-shell grid">
-        <div class="calepin-website-nav-backdrop" aria-hidden="true"></div>
-        {% include "partials/site-nav-sidebar.html" %}
-        <main class="calepin-website-main calepin-content" data-pagefind-body>
-            {{ doc.body }}
-        </main>
-        {% include "partials/site-nav-toc.html" %}
-    </div>
-{% include "partials/site-nav-prev-next.html" %}
-{% include "partials/site-footer.html" %}
-{% include "partials/site-search.html" %}
-{% include "partials/theme-scripts.html" %}
-{{ doc.body_close }}
+<!doctype html>
+<html class="no-js" lang="en">
+
+{% include "partials/meta-head.html" %}
+
+<body>
+
+    {% include "partials/navigation-bar.html" %}
+
+    {% if site.toc %}
+    {% include "partials/navigation-toc.html" %}
+    {% endif %}
+
+    {% include "partials/content-main.html" %}
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/js/foundation.min.js"></script>
+    
+    {% include "partials/script-ui.html" %}
+
+</body>
+
+</html>

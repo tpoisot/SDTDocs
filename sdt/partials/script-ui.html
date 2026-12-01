@@ -1,0 +1,55 @@
+<script>
+
+    // Open the nested lists that contain the current page's link.
+    // Must run before $(document).foundation().
+    $('#site-menu a[aria-current="page"]').each(function () {
+        $(this).parent('li').addClass('active');
+        $(this).parents('ul.nested').addClass('is-active');   // every ancestor, so deeper levels work too
+    });
+
+    $(document).foundation();
+
+    $(document).foundation();
+
+    // Hamburger toggle for the small-screen top bar
+    (function () {
+        var nav = document.getElementById('site-nav');
+        var btn = nav.querySelector('.nav-toggle');
+
+        btn.addEventListener('click', function () {
+            var open = nav.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', open);
+        });
+    })();
+
+    // Magellan: offsets depend on the breakpoint (fixed top bar + "On this page"
+    // strip on mobile, nothing on large screens), and the title follows the active section.
+    (function () {
+        var $toc = $('#on-page-menu');
+        var magellan = $toc.data('zfPlugin');
+        var label = document.getElementById('on-page-current');
+        var large = window.matchMedia('(min-width: 64em)');
+
+        function setOffsets() {
+            if (!magellan) return;
+            var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+            var px = large.matches ? 0 : Math.round(6.25 * rem);   // 3.5rem + 2.75rem
+            magellan.options.offset = px;       // where a clicked heading lands
+            magellan.options.barOffset = px;    // when a section counts as "current"
+            if (typeof magellan.calcPoints === 'function') magellan.calcPoints();
+        }
+
+        function updateLabel() {
+            label.textContent = $toc.find('a.is-active').first().text().trim();
+        }
+
+        setOffsets();
+        large.addEventListener('change', setOffsets);
+        $toc.on('update.zf.magellan', updateLabel);
+    })();
+
+    // Close "On this page" after picking a section
+    $('#on-page-menu a').on('click', function () {
+        $('.on-page .accordion').foundation('up', $('.on-page .accordion-content'));
+    });
+</script>

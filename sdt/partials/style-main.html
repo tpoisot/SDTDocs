@@ -1,0 +1,378 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+    :root {
+        --nav-width: 16rem;
+        --nav-pad: 1.5rem;
+        /* single left/right padding used by everything in the navbar */
+        --logo-size: 2rem;
+        /* logo on mobile (smaller); large screens override below */
+        --bar-height: 3.5rem;
+        --toc-height: 2.75rem;
+        /* "On this page" strip on mobile */
+        --footer-height: 2.25rem;
+        /* single line: sidebar footer and "On this page" bar on large */
+        --color-border: #e6e6e6;
+        --color-border-strong: #c6c6c6;
+        /* fonts */
+        --font-main: "IBM Plex Sans";
+        --font-mono: "IBM Plex Mono";
+        /* palette */
+        --palette-grass: #80cc33;
+        --palette-leaf: #30981b;
+        --palette-sea: #1380ec;
+        --palette-river: #1b5998;
+        /* semantic colors */
+        --color-muted: #777;
+        --color-semi: #555;
+        --color-active: black;
+        /* navigation color */
+        --color-nav-primary: #fcfcfc;
+    }
+
+    html {
+        scroll-padding-top: calc(var(--bar-height) + var(--toc-height));
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-main);
+    }
+
+    main h2 {
+        border-top: 1px solid var(--color-border);
+        padding-top: 0.5rem;
+        margin-top: 3.5rem;
+        font-size: 1.45rem;
+        font-weight: 500;
+        margin-bottom: 1.5em;
+        color: #555;
+    }
+
+    #site-nav .menu-text {
+        color: var(--palette-river);
+        font-weight: 500;
+        margin-top: 1rem;
+    }
+
+    #site-nav a {
+        color: var(--color-muted);
+    }
+
+    #site-nav a:hover {
+        color: var(--palette-sea);
+    }
+
+    #site-menu li {
+        line-height: 1.0rem;
+    }
+
+    #site-menu li a {
+        font-size: 0.9rem;
+    }
+
+    #site-nav li a {
+        background: none;
+        color: var(--color-muted);
+        border-left: 1px solid var(--color-border);
+    }
+
+    #site-nav li.is-active a {
+        color: black;
+        border-left: 1px solid var(--color-border-strong);
+    }
+
+    #site-nav li a:hover {
+        background: none;
+        color: var(--palette-sea);
+    }
+
+    a {
+        color: var(--palette-river);
+    }
+
+    a:hover {
+        color: var(--palette-sea);
+    }
+
+    body {
+        margin: 0;
+        font-family: var(--font-main);
+    }
+
+    /* ---------- NAV: default = fixed top bar (small screens) ---------- */
+    .site-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: var(--color-nav-primary);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        min-height: var(--bar-height);
+        padding: .5rem var(--nav-pad);
+    }
+
+    .brand-logo {
+        flex: none;
+        width: var(--logo-size);
+        height: var(--logo-size);
+    }
+
+    .brand-text {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        line-height: 1.25;
+    }
+
+    .brand-title {
+        font-weight: 700;
+    }
+
+    .brand-tagline {
+        display: none;
+        font-size: .85rem;
+        color: #8a8a8a;
+    }
+
+    .nav-toggle {
+        margin: 0;
+        padding: .4rem .75rem;
+        font-size: 1.25rem;
+        line-height: 1;
+        background: none;
+        border: 1px solid var(--color-border);
+        border-radius: 3px;
+        cursor: pointer;
+    }
+
+    /* Menu hidden until the hamburger is pressed. No side padding on the
+           container: the links get their side padding from --nav-pad below. */
+    .site-menu {
+        display: none;
+        max-height: calc(100vh - var(--bar-height));
+        overflow-y: auto;
+        padding: 0 0 1rem;
+    }
+
+    .site-nav.is-open .site-menu {
+        display: block;
+    }
+
+    /* Menu links use the same side padding as the brand and the footer,
+           so the text lines up with the logo's left edge */
+    .site-menu .menu>li>a {
+        padding-left: var(--nav-pad);
+        padding-right: var(--nav-pad);
+    }
+
+    /* Sidebar footer: hidden in the mobile menu */
+    .site-footer {
+        display: none;
+    }
+
+    /* ---------- ON THIS PAGE: accordion under the top bar ---------- */
+    .on-page {
+        position: fixed;
+        top: var(--bar-height);
+        left: 0;
+        right: 0;
+        z-index: 900;
+        /* below the nav so the open menu covers it */
+        background: #fefefe;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .on-page .accordion {
+        margin: 0;
+    }
+
+    .on-page .accordion-title {
+        display: flex;
+        align-items: center;
+        height: var(--toc-height);
+        box-sizing: border-box;
+        padding: 0 2.5rem 0 var(--nav-pad);
+        border: 0;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+    }
+
+    /* Current section, shown after the title */
+    .on-page-current:not(:empty)::before {
+        content: "·";
+        margin: 0 .5rem;
+    }
+
+    .on-page-current {
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0;
+        color: #1779ba;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .on-page .accordion-content {
+        max-height: 50vh;
+        overflow-y: auto;
+        padding: 0 var(--nav-pad) .5rem;
+        border: 0;
+    }
+
+    .on-page .menu a.is-active {
+        font-weight: 700;
+        text-decoration: underline;
+    }
+
+    /* ---------- MAIN: fluid ---------- */
+    .site-main {
+        padding: calc(var(--bar-height) + var(--toc-height) + 1rem) 1rem 2rem;
+    }
+
+    /* ---------- LARGE SCREENS: fixed left sidebar + bottom bar ---------- */
+    @media (min-width: 64em) {
+        :root {
+            --logo-size: 2.5rem;
+            /* full-size logo in the sidebar */
+        }
+
+        html {
+            scroll-padding-top: 0;
+        }
+
+        .site-nav {
+            right: auto;
+            bottom: 0;
+            width: var(--nav-width);
+            display: flex;
+            flex-direction: column;
+            border-bottom: 0;
+            border-right: 1px solid var(--color-border);
+        }
+
+        /* logo, title, tagline each on their own line */
+        .brand {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: .5rem;
+            padding: 2rem var(--nav-pad) 1.25rem;
+        }
+
+        .brand-text {
+            flex: none;
+        }
+
+        .brand-tagline {
+            display: block;
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        /* Menu always visible: a column where only the list scrolls */
+        .site-nav .site-menu,
+        .site-nav.is-open .site-menu {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            max-height: none;
+            overflow: hidden;
+            padding: .5rem 0 0;
+        }
+
+        .site-menu>ul {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        /* Footer inside the nav: one compact line, pinned to the bottom */
+        .site-footer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: none;
+            height: var(--footer-height);
+            box-sizing: border-box;
+            padding: 0 var(--nav-pad);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .site-footer a {
+            display: inline-flex;
+            color: #8a8a8a;
+        }
+
+        .site-footer a:hover {
+            color: #1779ba;
+        }
+
+        /* "On this page": fixed bar at the bottom of the main area,
+               same height as the sidebar footer so the two line up */
+        .on-page {
+            top: auto;
+            bottom: 0;
+            left: var(--nav-width);
+            z-index: 800;
+            border-bottom: 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Content opens upward, so the title stays put at the bottom */
+        .on-page .accordion-item {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        .on-page .accordion-title {
+            height: calc(var(--footer-height) - 1px);
+            /* minus the 1px border: lines up with the sidebar footer */
+            padding-left: 2rem;
+        }
+
+        .on-page .accordion-content {
+            padding: .5rem 2rem;
+        }
+
+        /* Foundation re-adds a bottom border on the last accordion item
+               with higher specificity than the resets above, so beat it here */
+        .on-page .accordion-item:last-child>.accordion-title,
+        .on-page .accordion-item:last-child>.accordion-content:last-child {
+            border-bottom: 0;
+        }
+
+        .site-main {
+            margin-left: var(--nav-width);
+            padding: 2rem 2rem calc(var(--footer-height) + 2rem);
+        }
+    }
+
+    /* Category label: not a link, same side padding as the rest of the navbar */
+    .site-menu .menu>li.menu-text {
+        padding: 1rem var(--nav-pad) .25rem;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+    }
+</style>

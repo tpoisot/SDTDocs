@@ -1,0 +1,18 @@
+<div class="brand">
+    {% if site.logo %}
+    <img src="{{ site.logo }}"
+        alt="{% if site.logo_alt %}{{ site.logo_alt }}{% elif site.title %}{{ site.title }}{% endif %}"
+        class="brand-logo" data-inline-svg="1">
+    {% else %}
+    <svg class="brand-logo" viewBox="0 0 40 40" role="img" aria-label="Logo">
+        <circle cx="20" cy="20" r="18" fill="#1779ba" />
+        <text x="20" y="26" font-size="18" text-anchor="middle" fill="#fff" font-family="sans-serif">B</text>
+    </svg>
+    {% endif %}
+    <div class="brand-text">
+        <span class="brand-title">{{ site.title }}</span>
+        <span class="brand-tagline">{{ site.description }}</span>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+        aria-label="Toggle menu">&#9776;</button>
+</div>

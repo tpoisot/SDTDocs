@@ -1,0 +1,44 @@
+<ul class="vertical menu accordion-menu" data-accordion-menu>
+
+    {% for item in site.menus.main %}
+    <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}" {% if
+            item.active %} aria-current="page" {% endif %}>{{
+            item.label_html }}</a></li>
+    {% endfor %}
+
+    {% if site.sidebar_sections %}
+    {% for section in site.sidebar_sections %}
+    <li class="menu-text">{{ section.title }}</li>
+
+    {% if section.items %}
+    {% for item in section.items %}
+    <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}" {% if
+            item.active %} aria-current="page" {% endif %}>{{
+            item.label_html }}</a></li>
+    {% endfor %}
+    {% endif %}
+
+    {% if section.sections %}
+    {% for subsection in section.sections %}
+    {% set active_subsection = false %}
+    {% for item in subsection.items %}
+    {% if item.active %}
+    {% set active_subsection = true %}
+    {%endif%}
+    {%endfor%}
+    <li>
+        <a href="#">{{ subsection.title }}</a>
+        <ul class="menu vertical nested {% if active_subsection %}is-active{% endif%}">
+            {% for item in subsection.items %}
+            <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}"
+                    {% if item.active %} aria-current="page" {% endif %}>{{
+                    item.label_html }}</a></li>
+            {% endfor %}
+        </ul>
+    </li>
+    {% endfor %}
+    {% endif %}
+
+    {% endfor %}
+    {% endif %}
+</ul>

@@ -1,5 +1,5 @@
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Geist:ital,wght@0,100..900;1,100..900&display=swap');
 
     :root {
         --nav-width: 16rem;
@@ -15,8 +15,8 @@
         --color-border: #e6e6e6;
         --color-border-strong: #c6c6c6;
         /* fonts */
-        --font-main: "IBM Plex Sans";
-        --font-mono: "IBM Plex Mono";
+        --font-main: "Geist";
+        --font-mono: "Geist Mono";
         /* palette */
         --palette-grass: #80cc33;
         --palette-leaf: #30981b;
@@ -50,7 +50,14 @@
         font-size: 1.45rem;
         font-weight: 500;
         margin-bottom: 1.5em;
-        color: #555;
+        color: var(--color-semi);
+    }
+
+    main h3 {
+        color: var(--color-muted);
+        font-weight: 400;
+        font-size: 1.25rem;
+        margin-top: 2.5rem;
     }
 
     #site-nav .menu-text {

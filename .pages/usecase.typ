@@ -36,7 +36,7 @@
       raw(
         "#| label: \"lst-docstring-"
           + ds
-          + "\"\n #|results: \"typst\"\n #|echo: false\n docstring("
+          + "\"\n#|results: \"typst\"\n#|echo: false\ndocstring("
           + ds
           + ")",
         lang: "julia",

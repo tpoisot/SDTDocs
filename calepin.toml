@@ -59,20 +59,21 @@ glob = "tutorials/*.typ"
 title = "Manual"
 [[sidebar.section.section]]
 title = "Models"
-fold = true
 [[sidebar.section.section.item]]
 glob = "manual/models/*.typ"
 
 [[sidebar.section]]
-title = "Bestiary"
+title = "Reference"
+[[sidebar.section.section]]
+title = "Transformers"
+[[sidebar.section.section.item]]
+glob = "reference/transformers/*.typ"
 [[sidebar.section.section]]
 title = "Classifiers"
-fold = true
 [[sidebar.section.section.item]]
-glob = "bestiary/classifiers/*.typ"
+glob = "reference/classifiers/*.typ"
 [[sidebar.section.section]]
 title = "Polygon datasets"
 label = "{icon:lucide:map-pinned}"
-fold = true
 [[sidebar.section.section.item]]
-glob = "bestiary/polygons/*.typ"
+glob = "reference/polygons/*.typ"

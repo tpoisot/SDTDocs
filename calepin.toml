@@ -62,7 +62,11 @@ glob = "manual/tutorials/worked-examples/*.typ"
 [[sidebar.section]]
 title = "Guides"
 [[sidebar.section.section]]
-title = "Models"
+title = "Get data"
+[[sidebar.section.section.item]]
+glob = "manual/guides/data/*.typ"
+[[sidebar.section.section]]
+title = "Build and validate models"
 [[sidebar.section.section.item]]
 glob = "manual/guides/models/*.typ"
 

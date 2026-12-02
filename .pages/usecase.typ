@@ -5,6 +5,7 @@
   eval: true,
   results: "verbatim",
   fig-device-format: "png",
+  fig-width: "auto",
   fenced-chunks: true,
 )
 

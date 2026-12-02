@@ -342,6 +342,7 @@ The `crossvalidate` method may also take a second argument, which is a split of 
 To see how the model performs across a variety of measures, we will look at the averaged value of a few of them over the training and validation data.
 
 ```julia
+#| results: "typst"
 ms = [mcc, tpr, fpr, fnr, tnr, ppv, npv]
 M = permutedims([
     m(c) for m in ms, c in [cval, ctrn]
@@ -350,7 +351,7 @@ M = hcat(["Training", "Validation"], M);
 pretty_table(
     M;
     alignment = [:l, :c, :c, :c, :c, :c, :c, :c],
-    backend = :markdown,
+    backend = :typst,
     column_labels = ["Dataset"; uppercase.(string.(ms))],
     formatters = [fmt__printf("%5.3f", [2, 3, 4, 5, 6, 7, 8])],
 )

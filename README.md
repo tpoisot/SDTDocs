@@ -9,14 +9,12 @@ Start here
 - Getting started (existing)
 
 Worked examples (existing use-cases, ordered by difficulty)
-- Maxent
+- Using testing data - split from getting started
 - Predicting probabilities (AdaBoost)
-- Climate novelty
-- Covariate shift
+- Climate novelty and covariaye shift
 - Shift and rotate
 - Conformal prediction
 - ~~Landcover consensus~~
-- Spatial boundaries
 
 2. How-to guides (task-oriented)
 
@@ -24,6 +22,7 @@ Get data
 - GBIF API, GBIF downloads, local GBIF files
 - OpenStreetMap, STAC catalogues
 - List raster layers, list polygon information
+- Getting layers now and in the future
 
 Prepare and manipulate layers
 - Bounding boxes, reading part of a layer
@@ -49,12 +48,16 @@ Build and validate models
 
 Interpret models
 - Feature importance, interpretability, counterfactuals
+- Spatial boundaries
 
 Visualize
-Layers, occurrences, polygons, models
-Projections, graticules, bivariate, VSUP
+- Layers, occurrences, polygons, models (all in a single page)
+- graticules
+- bivariate
+- VSUP
 
 GAPS: loading your own rasters, exporting layers and predictions (e.g. GeoTIFF), and building ensembles.
+- Maxent (MOVE to another section - split into ref + use in other tutorials)
 
 3. Explanation (understanding-oriented), mostly new
 

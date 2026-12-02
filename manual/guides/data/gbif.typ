@@ -33,11 +33,7 @@ The occurrences are returned as an `Occurrences` object from the `OccurrencesInt
   Datasets can be in the simple (CSV) or Darwin Core formats. For the later, only the occurrence section will be used.
 ]
 
-If you want to know the dataset identifier for a given DOI, you can use the `doi` function:
-
-```julia
-GBIF.doi("10.15468/dl.ttnmj9")
-```
+If you want to know the dataset identifier for a given DOI, you can use the `doi` function.
 
 We will get the list of unique taxa contained within this data download:
 

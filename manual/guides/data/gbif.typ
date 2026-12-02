@@ -7,7 +7,6 @@
     "taxon",
     "occurrences",
     "occurrences!",
-    "GBIF.download!",
   ),
 )
 

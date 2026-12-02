@@ -53,31 +53,36 @@ fold = false
 [[sidebar.section]]
 title = "Tutorials"
 [[sidebar.section.item]]
-glob = "tutorials/*.typ"
+glob = "manual/tutorials/*.typ"
 [[sidebar.section.section]]
 title = "Worked examples"
 [[sidebar.section.section.item]]
-glob = "tutorials/worked-examples/*.typ"
+glob = "manual/tutorials/worked-examples/*.typ"
 
 [[sidebar.section]]
 title = "Manual"
 [[sidebar.section.section]]
 title = "Models"
 [[sidebar.section.section.item]]
-glob = "manual/models/*.typ"
+glob = "manual/how-to/models/*.typ"
+
+[[sidebar.section]]
+title = "Explanations"
+[[sidebar.section.item]]
+glob = "manual/explanations/*.typ"
 
 [[sidebar.section]]
 title = "Reference"
 [[sidebar.section.section]]
 title = "Transformers"
 [[sidebar.section.section.item]]
-glob = "reference/transformers/*.typ"
+glob = "manual/reference/transformers/*.typ"
 [[sidebar.section.section]]
 title = "Classifiers"
 [[sidebar.section.section.item]]
-glob = "reference/classifiers/*.typ"
+glob = "manual/reference/classifiers/*.typ"
 [[sidebar.section.section]]
 title = "Polygon datasets"
 label = "{icon:lucide:map-pinned}"
 [[sidebar.section.section.item]]
-glob = "reference/polygons/*.typ"
+glob = "manual/reference/polygons/*.typ"

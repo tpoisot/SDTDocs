@@ -60,12 +60,14 @@ GAPS: loading your own rasters, exporting layers and predictions (e.g. GeoTIFF),
 
 Design of the toolkit
 - Ecosystem map: what each package does and why it is split
+- Conventions and design decisions
 - The layer data model and how layers, polygons, and occurrences relate
 Interoperability and the v1 compatibility promise (adapted from the current index)
 
 Concepts behind the workflow
 - What an SDM is, and what it can and cannot say
 - Presence-only data and the role of pseudo-absences
+- Chosing pseudo-absences
 - Spatial autocorrelation, data leakage, and why spatial CV matters
 - Thresholds, calibration, and probabilities
 - Novelty, extrapolation, and covariate shift

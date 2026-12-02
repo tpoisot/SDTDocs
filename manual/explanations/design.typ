@@ -21,7 +21,11 @@ Internally, the package will handle coordinates properly. When required, use the
 This allows to return to the entire pool of variables.
 
 == Instances are stored as columns
-Instances are vectors, and so the feature matrix reflects this.
+This may be the most confusing choice for many community ecologists, as site by environment matrices are typically represented with sites in rows, and environmental variables in columns.
+
+When doing prediction, especially with applied ML models, the sites are described by their measured variables, which form the feature vector. The vertical nature of this vector is refleted when we assmble the feature matrix: sites are columns.
+
+This is also more efficient in terms of execution, as matrices are column-major in Julia.
 
 = Model training choices
 

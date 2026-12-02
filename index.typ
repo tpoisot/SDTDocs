@@ -30,8 +30,6 @@ This package is now used in #link("https://boninabox.geobon.org/index")[pipeline
   In order to get an overview of most of what the package offers, we suggest reading the #link("/manual/tutorials/getting-started.html")[Getting Started] tutorial. It has a number of links to other manual pages and use-cases.
 ]
 
-This documentation is organized accordingto the #link("https://diataxis.fr/")[Diátaxis] principles: the _tutorials_ provide an overview of actual analyses and worked-out examples enabled by the package; the how-to _guides_ present information related to accomplish a specific goal; the _explanations_ discuss concepts and design choices throughout the package; finally, the _reference_ section is a list of information about data sources models.
-
 = Installation and updates
 
 The package is published in the Julia general repository, and can be installed with:
@@ -68,9 +66,7 @@ All version of the package that share a major version number (1 for now) will al
 
 = Contents of the manual
 
-This section of the manual presents short capsules about getting you to achieve a simple, well-defined task. Although there is some discussion of design elements for the various packages, this is not the documentation; instead, you can think of this section as a collection of snippets to re-use to build your own analysis. The vignettes also introduce, when relevant, some variations around how to perform a given task. The documentation (and complete list of functions) for each component package is accessible through the Ecosystem tab in the navigation bar.
-
-Most manual pages end with a list of the documentation of the most important functions used. The first two sections of the manual (use cases) are more fleshed out tutorials, that are meant to illustrate how the package works. It is not a terrible idea to read them first, and then to take a deeper dive into the more detailed explanations.
+This documentation is organized accordingto the #link("https://diataxis.fr/")[Diátaxis] principles: the _tutorials_ provide an overview of actual analyses and worked-out examples enabled by the package; the how-to _guides_ present information related to accomplish a specific goal; the _explanations_ discuss concepts and design choices throughout the package; finally, the _reference_ section is a list of information about data sources models.
 
 If you have a question about how to achieve a specific task, feel free to #link("https://github.com/PoisotLab/SpeciesDistributionToolkit.jl/discussions/categories/ideas")[share it in the Discussion page], so we can add it to the manual.
 

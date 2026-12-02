@@ -27,8 +27,10 @@
 This package is now used in #link("https://boninabox.geobon.org/index")[pipelines in BON in a Box], #link("https://geobon.org/")[GEOBON]'s project to automate the calculation and representation of the #link("https://www.cbd.int/gbf")[post-2020 GBF indicators]. See the #link("https://boninabox.geobon.org/tool-detail?id=236")[BON in a Box tool page].
 
 #calepin.elements.callout(kind: "note", title: [Where to start?])[
-  In order to get an overview of most of what the package offers, we suggest reading the #link("/manual/getting-started.html")[Getting Started] vignette. It has a number of links to other manual pages and use-cases.
+  In order to get an overview of most of what the package offers, we suggest reading the #link("/manual/tutorials/getting-started.html")[Getting Started] tutorial. It has a number of links to other manual pages and use-cases.
 ]
+
+This documentation is organized accordingto the #link("https://diataxis.fr/")[Diátaxis] principles: the _tutorials_ provide an overview of actual analyses and worked-out examples enabled by the package; the how-to _guides_ present information related to accomplish a specific goal; the _explanations_ discuss concepts and design choices throughout the package; finally, the _reference_ section is a list of information about data sources models.
 
 = Installation and updates
 

@@ -9,7 +9,13 @@ Designing a package that deals with varied sources of data, and supports differe
 = Data representation choices
 
 == Points and polygons are in WGS84 even when layers aren't
-This is inherited from the GeoJSON specification. Internally, the package will handle coordinates properly.
+This is inherited from the GeoJSON specification (#link("https://geojson.org/")[RFC 7946]).
+
+#quote(block: true, attribution: [RFC 7946])[
+  The coordinate reference system for all GeoJSON coordinates is a geographic coordinate reference system, using the World Geodetic System 1984 (WGS 84) datum, with longitude and latitude units of decimal degreesThe coordinate reference system for all GeoJSON coordinates is a geographic coordinate reference system, using the World Geodetic System 1984 (WGS 84) [WGS84] datum, with longitude and latitude units of decimal degrees.
+]
+
+Internally, the package will handle coordinates properly. When required, use the `reproject` and `interpolate` methods.
 
 == In a model, indices refer to the full pool of variables, not the selected subset
 This allows to return to the entire pool of variables.
@@ -31,6 +37,9 @@ It is, nevertheless, possible to circumvent this decision, by calling the `thres
 NOT complexity
 
 = Other design choices
+
+== No GBIF dataset creation from the package
+The web interface from GBIF should remain your favorite option. There is a lot of options that will bring you to the dataset creation, and it never hurts to be reminded of our obligations to data re-use and citation.
 
 == The SDT alias is not exported
 the const SDT alias, because of the boundingbox name clash

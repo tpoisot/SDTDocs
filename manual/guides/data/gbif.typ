@@ -71,6 +71,7 @@ hexbin!(
 lines!(ax, coast; color = :grey)
 current_figure()
 ```
+]
 
 = Using local data archives
 

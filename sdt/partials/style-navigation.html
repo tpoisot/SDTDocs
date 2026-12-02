@@ -1,7 +1,7 @@
 <style>
     /* Category label: not a link, same side padding as the rest of the navbar */
     .site-menu .menu>li.menu-text {
-        padding: 2.5rem var(--nav-pad) 1rem;
+        padding: 2.5rem var(--nav-pad) var(--nav-vert-pad);
         border-bottom: 1px solid var(--color-border);
         font-weight: 500;
         color: var(--color-active);
@@ -72,4 +72,10 @@
     .accordion-menu .is-accordion-submenu-parent[aria-expanded="true"]:not(.has-submenu-toggle)>a::after {
         border-color: var(--color-active) transparent transparent;
     }
+
+    #site-nav li a {
+        padding-top: var(--nav-vert-pad);
+        padding-bottom: var(--nav-vert-pad);
+    }
+
 </style>

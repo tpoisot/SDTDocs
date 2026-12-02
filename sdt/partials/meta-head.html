@@ -3,10 +3,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- This is the page title -->
+    {% if site.page_title %}
     <title>{{ site.page_title }} | {{ site.title }}</title>
+    {% else %}
+    <title>{{ site.title }}</title>
+    {% endif %}
 
     <!-- We are loading Foundation for sites here -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css">
+
+    <!-- Favicon is set here -->
+    {% if site.favicon %}
+    <link rel="icon" type="image/x-icon" href="/{{ site.favicon }}">
+    {% endif %}
 
     <!-- To avoid loading files, we just wrap the scripts in their own partials -->
     {% include "partials/style-root.html" %}

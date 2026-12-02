@@ -43,6 +43,11 @@
         color: var(--palette-clay);
     }
 
+    main a[href^="http"]:not([href*="{{ site.base_url }}"])::after {
+        content: " ↗";
+        color: var(--color-muted);
+    }
+
     body {
         margin: 0;
         font-family: var(--font-main);
@@ -89,6 +94,7 @@
         padding-left: var(--nav-pad);
         padding-right: var(--nav-pad);
     }
+
     .site-menu .menu>li.is-submenu-item>a {
         padding-left: var(--nav-pad);
         padding-right: var(--nav-pad);
@@ -131,6 +137,7 @@
         font-weight: 600;
         color: var(--color-muted);
     }
+
     #on-page-menu a:hover {
         color: var(--color-semi);
     }
@@ -174,6 +181,4 @@
     .site-main {
         padding: calc(var(--bar-height) + var(--toc-height) + 1rem) 1rem 2rem;
     }
-
-
 </style>

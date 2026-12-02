@@ -60,7 +60,7 @@ title = "Worked examples"
 glob = "manual/tutorials/worked-examples/*.typ"
 
 [[sidebar.section]]
-title = "Manual"
+title = "How-to"
 [[sidebar.section.section]]
 title = "Models"
 [[sidebar.section.section.item]]

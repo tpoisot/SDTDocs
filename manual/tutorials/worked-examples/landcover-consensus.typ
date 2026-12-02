@@ -116,7 +116,7 @@ heatmap!(
     consensus;
     colormap = landcover_colors[repr],
 )
-lines!(panel, POL; color = :black)
+lines!(panel, aoi; color = :black)
 Legend(
     fig[2, 1],
     [

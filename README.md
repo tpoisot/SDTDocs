@@ -11,7 +11,7 @@ Start here
 Worked examples (existing use-cases, ordered by difficulty)
 - Using testing data - split from getting started
 - Predicting probabilities (AdaBoost)
-- Climate novelty and covariaye shift
+- ~~Climate novelty and covariaye shift~~
 - Shift and rotate
 - Conformal prediction
 - ~~Landcover consensus~~

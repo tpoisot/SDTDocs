@@ -40,6 +40,8 @@ jobs:
               id: build
               run: |
                 calepin compile . _public
+            - name: Index site with Pagefind
+              run: npx -y pagefind --site _public
             - name: Check the directory structure after build
               run: |
                 ls -lah

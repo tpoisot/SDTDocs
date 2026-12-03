@@ -5,18 +5,26 @@
 
 <body>
 
+    <!-- This is the navigation bar, which is always here as it lists the sections -->
     {% include "partials/navigation-bar.html" %}
 
+    <!-- This is the page navigation, which is only there if there is at least one subtitle on the page -->
     {% if site.toc %}
     {% include "partials/navigation-toc.html" %}
+    {% endif %}
+
+    {% if site.pagefind %}
+    <pagefind-modal></pagefind-modal>
     {% endif %}
 
     {% include "partials/content-main.html" %}
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/js/foundation.min.js"></script>
-    
+
+    {% include "partials/script-search.html" %}
     {% include "partials/script-ui.html" %}
+    {% include "partials/script-copy-code.html" %}
 
 </body>
 

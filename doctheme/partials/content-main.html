@@ -1,8 +1,13 @@
 <!-- ============ MAIN (fluid) ============ -->
-<main class="site-main">
+<main class="site-main" data-pagefind-body>
     <div class="grid-container">
         <div class="grid-x align-center">
             <div class="cell large-10 xlarge-9 xxlarge-8">
+
+                {% if site.pagefind %}
+                <div class="manual-website-search-results" role="listbox" aria-label="Search results" hidden
+                    data-manual-search-results></div>
+                {% endif %}
 
                 {{ doc.body }}
             </div>

@@ -2,17 +2,15 @@
 
 1. Tutorials (learning-oriented, linear, guaranteed to run)
 
-These should be few, short, and sequential. The use-cases are closer to worked examples than tutorials, so I'd split them.
-
 Start here
-- Installation and versioning (from the current index)
-- Getting started (existing)
+- Installation and versioning (from the current index, add landing)
+- Getting started (existing, but cut considerably)
 
-Worked examples (existing use-cases, ordered by difficulty)
+Worked examples (existing use-cases, check after cuts to Getting started)
 - Using testing data - split from getting started
 - Predicting probabilities (AdaBoost)
 - ~~Climate novelty and covariaye shift~~
-- Shift and rotate
+- Shift and rotate -> maybe move to a testing section
 - Conformal prediction
 - ~~Landcover consensus~~
 

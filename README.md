@@ -10,7 +10,6 @@ Worked examples (existing use-cases, check after cuts to Getting started)
 - Using testing data - split from getting started
 - Predicting probabilities (AdaBoost)
 - ~~Climate novelty and covariaye shift~~
-- Shift and rotate -> maybe move to a testing section
 - Conformal prediction
 - ~~Landcover consensus~~
 
@@ -24,10 +23,12 @@ Get data
 
 Prepare and manipulate layers
 - Bounding boxes, reading part of a layer
-- Arithmetic, statistics, reclassification
+- Arithmetic, statistics
+- Reclassification
 - Coarsening, sliding windows, splitting and tiling
 - Projection
-- Multivariate transformations, clustering
+- Multivariate transformations
+- Clustering
 
 Work with polygons
 - Masking layers, masking with polygons
@@ -36,23 +37,31 @@ Work with polygons
 Prepare occurrence and training data
 - Layers and occurrences
 - Pseudo-absences, spatial thinning
-- Fauxcurrences, virtual species, occurrences from layers
-- Neutral landscapes (Simulate and test, also virtual species and variograms?)
+- Occurrences from layers
 
 Build and validate models
 - Pipeline, cross-validation, variable selection, hyper-parameters
 - Variograms, spatial cross-validation (moved from "Data usage")
-- PR and ROC curves, calibration, conformal
+- PR and ROC curves
+- calibration
+- conformal
+
+Test models
+- Fauxcurrences
+- Virtual species, 
+- Neutral landscapes
 
 Interpret models
 - Feature importance, interpretability, counterfactuals
 - Spatial boundaries
+- Shift and rotate
 
 Visualize
 - Layers, occurrences, polygons, models (all in a single page)
 - graticules
 - bivariate
 - VSUP
+- Phylopic
 
 GAPS: loading your own rasters, exporting layers and predictions (e.g. GeoTIFF), and building ensembles.
 MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials)

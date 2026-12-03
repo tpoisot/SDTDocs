@@ -5,7 +5,6 @@
 #show: usecase.with(
   related: (
     "layers",
-    "SDMLayer",
     "mosaic",
   ),
 )

@@ -9,10 +9,10 @@ Designing a package that deals with varied sources of data, and supports differe
 = Data representation choices
 
 == Points and polygons are in WGS84 even when layers aren't
-This is inherited from the GeoJSON specification (#link("https://geojson.org/")[RFC 7946]).
+This is inherited from the GeoJSON specification:
 
-#quote(block: true, attribution: [RFC 7946])[
-  The coordinate reference system for all GeoJSON coordinates is a geographic coordinate reference system, using the World Geodetic System 1984 (WGS 84) datum, with longitude and latitude units of decimal degreesThe coordinate reference system for all GeoJSON coordinates is a geographic coordinate reference system, using the World Geodetic System 1984 (WGS 84) [WGS84] datum, with longitude and latitude units of decimal degrees.
+#quote(block: true, attribution: [#link("https://geojson.org/")[RFC 7946]])[
+  The coordinate reference system for all GeoJSON coordinates is a geographic coordinate reference system, using the World Geodetic System 1984 (WGS 84) datum, with longitude and latitude units of decimal degreesThe coordinate reference system for all GeoJSON coordinates is a geographic coordinate reference system, using the World Geodetic System 1984 (WGS 84) datum, with longitude and latitude units of decimal degrees.
 ]
 
 Internally, the package will handle coordinates properly. When required, use the `reproject` and `interpolate` methods.
@@ -25,12 +25,26 @@ This may be the most confusing choice for many community ecologists, as site by 
 
 When doing prediction, especially with applied ML models, the sites are described by their measured variables, which form the feature vector. The vertical nature of this vector is refleted when we assmble the feature matrix: sites are columns.
 
-This is also more efficient in terms of execution, as matrices are column-major in Julia.
+For example, this matrix $bold(X)$ and its associated label vector $bold(y)$ correctly represents the information for three sites at which the temperature, elevation, and precipitation are known, and where the species is absent, absent, and present.
+
+$ bold(X), bold(y) = mat(
+  "temp."_1, "temp."_2, "temp."_3;
+  "precip."_1, "precip."_2, "precip."_3;
+  "elev."_1, "elev."_2, "elev."_3
+), mat(
++; +; -
+) $
+
+In practice, this is rarely a concern as the models will check that the data are built correctly, and the information is uaully accessed with the `features`, `instances`, and `labels` methods.
+
+Finally, this is also more efficient in terms of execution, as matrices are column-major in Julia.
 
 = Model training choices
 
 == MCC is the default performance measure
 By default, everything related to model performance will use the MCC as the refernce measure. This is because the MCC is what works best #cite(<chic20advan>) #cite(<chic21matth>). This is particularly true for binary classification, which is what SDMs are about, where the MCC is a superior alternative to the usual ROC-AUC approach #cite(<chic23matth>).
+
+The functions that look for model improvement will compare whether the models gives a value that is (1) above the no-skill classifier, and (2) better than the previous iteration. It is therefore crucially important that the measure returns a score where the higher values are associated to better models. If not, passing something like `(x) -> 1 - f(x)` as the `optimality` argument is required to avoid selecting the _worst_ model.
 
 == Model thresholds are estimated after final training
 TK

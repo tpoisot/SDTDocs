@@ -22,73 +22,81 @@
 - [ ] Getting layers now and in the future
 - [ ] Reading own layers
 - [ ] Reading own occurrences
+- [ ] Reading own polygons
 
-Prepare and manipulate layers
-- Bounding boxes, reading part of a layer
-- Arithmetic, statistics
-- Reclassification
-- Coarsening, sliding windows, splitting and tiling
-- Projection
-- Multivariate transformations
-- Clustering
+### Prepare and manipulate layers
+- [ ] Bounding boxes, reading part of a layer
+- [ ] Arithmetic, statistics
+- [ ] Reclassification
+- [ ] Coarsening, sliding windows, splitting and tiling
+- [ ] Projection
+- [ ] Multivariate transformations
+- [ ] Clustering
 
-Work with polygons
-- Masking layers, masking with polygons
-- Polygon operations, zonal statistics, tessellation
+### Work with polygons
+- [ ] Polygon operations
+- [ ] Zonal statistics
+- [ ] tessellation
+- [ ] Masking layers, masking with polygons
 
-Prepare occurrence and training data
-- Layers and occurrences
-- Pseudo-absences, spatial thinning
-- Occurrences from layers
+### Prepare occurrence and training data
+- [ ] Layers and occurrences
+- [ ] Pseudo-absences
+- [ ] Spatial thinning
+- [ ] Occurrences from layers
 
-Build and validate models
-- Pipeline, cross-validation, variable selection, hyper-parameters
-- Variograms, spatial cross-validation (moved from "Data usage")
-- PR and ROC curves
-- calibration
-- conformal
+### Build and validate models
+- [ ] Pipeline
+- [ ] Ensembles
+- [x] cross-validation
+- [x] variable selection
+- [ ] hyper-parameters
+- [ ] Variograms and spatial cross-validation
+- [ ] PR and ROC curves
+- [ ] calibration
+- [ ] conformal
 
-Test models
-- Fauxcurrences
-- Virtual species, 
-- Neutral landscapes
+### Test models
+- [ ] Fauxcurrences
+- [ ] Virtual species
+- [ ] Neutral landscapes
 
-Interpret models
-- Feature importance, interpretability, counterfactuals
-- Spatial boundaries
-- Shift and rotate
+### Interpret models
+- [ ] Feature importance, interpretability, counterfactuals
+- [ ] Spatial boundaries
+- [ ] Shift and rotate
 
-Visualize
-- Layers, occurrences, polygons, models (all in a single page)
-- graticules
-- bivariate
-- VSUP
-- Phylopic
+### Visualize
+- [ ] Layers, occurrences, polygons, models (all in a single page)
+- [ ] graticules
+- [ ] bivariate
+- [ ] VSUP
+- [ ] Phylopic
 
-GAPS: loading your own rasters, exporting layers and predictions (e.g. GeoTIFF), and building ensembles.
+GAPS: building ensembles.
 MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials)
 
-3. Explanation
+## Explanations
 
-Design of the toolkit
-- Ecosystem map: what each package does and why it is split
-- Conventions and design decisions
-- The layer data model and how layers, polygons, and occurrences relate
+### Design of the toolkit
+- [ ] Ecosystem map: what each package does and why it is split
+- [x] Conventions and design decisions
+- [ ] The layer data model and how layers, polygons, and occurrences relate
 
-Concepts
-- What an SDM is, and what it can and cannot say
-- Presence-only data and the role of pseudo-absences
-- Chosing pseudo-absences
-- Spatial autocorrelation, data leakage, and spatial CV
-- Thresholds, calibration, and probabilities
-- Novelty, extrapolation, and covariate shift
-- Uncertainty and conformal prediction
-- Interpretability versus explanation
-- Coordinates, projections, and resolution trade-offs
-- Choosing data sources (rasters + polygons + GCMs)
-- Provenance, licensing, and citation of data
+### Concepts
+- [ ] What an SDM is, and what it can and cannot say
+- [ ] Presence-only data and the role of pseudo-absences
+- [ ] Chosing pseudo-absences
+- [ ] Spatial autocorrelation, data leakage, and spatial CV
+- [ ] Thresholds, calibration, and probabilities
+- [ ] Novelty, extrapolation, and covariate shift
+- [ ] Uncertainty and conformal prediction
+- [ ] Interpretability versus explanation
+- [ ] Coordinates, projections, and resolution trade-offs
+- [ ] Choosing data sources (rasters + polygons + GCMs)
+- [ ] Provenance, licensing, and citation of data
 
-4. Reference
-- Datasets and polygon provider pages (existing)
-- Internals (existing but external)
-- Cheat sheets
+## Reference
+- [ ] Datasets and polygon provider pages (existing)
+- [ ] Internals (existing but external)
+- [ ] Cheat sheets

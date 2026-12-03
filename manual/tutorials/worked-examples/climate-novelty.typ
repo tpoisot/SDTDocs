@@ -100,7 +100,7 @@ projected = Vector{SDMLayer}(
     layers = layers_code,
     timespan = last(available_timeperiods),
 )
-mask!(projected, POL)
+mask!(projected, aoi)
 ```
 
 = Re-scaling the variables
@@ -157,7 +157,7 @@ fig, ax, hm = heatmap(
     figure = (; size = (600, 400)),
     axis = (; aspect = DataAspect()),
 )
-lines!(ax, POL; color = :black)
+lines!(ax, aoi; color = :black)
 hidespines!(ax)
 hidedecorations!(ax)
 Colorbar(

@@ -1,0 +1,48 @@
+<style>
+    details.docstring {
+        border: 1px solid var(--color-border);
+        padding: 1rem;
+        font-size: 0.9rem;
+        margin-bottom: 1.25rem;
+    }
+
+    details.docstring summary {
+        font-weight: 500;
+        font-family: var(--font-mono);
+        color: var(--color-active);
+        margin: -1rem;
+        padding: 0.5rem 1em;
+        display: block;
+        background-color: color-mix(in srgb, var(--color-muted) 3%, transparent);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    details.docstring summary::marker {
+        display: none;
+    }
+
+    details.docstring summary::before {
+        font-weight: 400;
+        color: var(--color-muted);
+        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right preview-icon"><path d="m9 18 6-6-6-6"/></svg>');
+        height: 1em;
+        vertical-align: -0.25em;
+        margin-right: 1em;
+        display: inline-block !important;
+    }
+
+    details.docstring[open] summary::before {
+        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon"><path d="m6 9 6 6 6-6"/></svg>');
+    }
+
+    .docstring .docstring-text {
+        padding-top: 0rem;
+        margin-top: 2rem;
+    }
+
+    .docstring .docstring-text code {
+        font-weight: 400;
+    }
+</style>

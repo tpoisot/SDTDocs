@@ -1,25 +1,27 @@
 # SDT documentation overhaul
 
-1. Tutorials
+## Tutorials
 
-Start here
-- Installation and versioning (from the current index, add landing)
-- Getting started (existing, but cut considerably)
+### Start here
+- [ ] Installation and versioning (from the current index, add landing)
+- [ ] Getting started (existing, but cut considerably)
 
-Worked examples (existing use-cases, check after cuts to Getting started)
-- Using testing data - split from getting started
-- Predicting probabilities (AdaBoost)
-- ~~Climate novelty and covariaye shift~~
-- Conformal prediction
-- ~~Landcover consensus~~
+### Worked examples
+- [ ] Using testing data - split from getting started
+- [ ] Predicting probabilities (AdaBoost)
+- [ ] Conformal prediction
+- [x] Climate novelty and covariaye shift
+- [x] Landcover consensus
 
-2. Guides
+## Guides
 
-Get data
-- GBIF API, GBIF downloads, local GBIF files
-- OpenStreetMap, STAC catalogues
-- List raster layers, list polygon information
-- Getting layers now and in the future
+### Get data
+- [ ] GBIF API, GBIF downloads, local GBIF files
+- [ ] STAC catalogues
+- [ ] List raster layers, list polygon information
+- [ ] Getting layers now and in the future
+- [ ] Reading own layers
+- [ ] Reading own occurrences
 
 Prepare and manipulate layers
 - Bounding boxes, reading part of a layer

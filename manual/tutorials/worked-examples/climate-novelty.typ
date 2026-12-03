@@ -19,6 +19,7 @@ using CairoMakie
 Accessing future data involves the `Dates` standard library, to make an explicit reference to years in the dataset.
 
 ```julia
+using Statistics
 import Dates
 ```
 

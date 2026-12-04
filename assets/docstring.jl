@@ -63,17 +63,55 @@ function docstring(elem)
             ast = parser(string(md))
             typst_output = typst(ast)
 
+            # Get package info
+            pkg_info = ""
+            try
+                # Try to get the first method's location
+                method_list = methods(elem)
+                if !isempty(method_list)
+                    for method in method_list
+                        if method.module in mods
+                            pkg_info = string(method.module)
+                            break
+                        end
+                    end
+                end
+            catch e
+                # Silently fail if package info not available
+            end
+
             if !isnothing(title)
                 safe_title = replace(title, "\"" => "\\\"")
                 cleaned_output = replace(typst_output, "```julia" => "```")
+                
+                # Build the metadata string for HTML - just the package name with icon
+                metadata_html = ""
+                if !isempty(pkg_info)
+                    safe_pkg = replace(pkg_info, "\"" => "\\\"")
+                    metadata_html = safe_pkg
+                end
+                
+                # Build the function call with or without metadata
+                metadata_arg = if !isempty(metadata_html)
+                    ", metadata: [$(metadata_html)]"
+                else
+                    ""
+                end
+                
                 println("""
 #let target = sys.inputs.at("calepin-target", default: "paged")
-#let docstring(title: [TITLE], body) = (
+#let docstring(title: [TITLE], body, metadata: none) = (
   [
     #if target == "html" [
       #html.elem("details", attrs: ("class": "docstring"))[
         #html.elem("summary")[#title]
         #html.elem("div", attrs: ("class": "docstring-text"))[#body]
+        #if metadata != none [
+          #html.elem("div", attrs: ("class": "docstring-meta"))[
+            #html.elem("i", attrs: ("data-lucide": "package"))[]
+            #metadata
+          ]
+        ]
       ]
     ] else [
       #strong(title)
@@ -83,7 +121,7 @@ function docstring(elem)
     ]
   ]
 )
-#docstring(title: [$(safe_title)])[
+#docstring(title: [$(safe_title)]$(if !isempty(metadata_html) ", metadata: [$(metadata_html)]" else "" end))[
 $(cleaned_output)]
 """)
             end

@@ -10,6 +10,28 @@
                 {% endif %}
 
                 {{ doc.body }}
+
+                {% if site.page_pdf %}
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const h1 = document.querySelector('main h1');
+                        if (h1) {
+                            const pdfLink = document.createElement('a');
+                            pdfLink.href = '{{ site.page_pdf }}';
+                            pdfLink.target = '_blank';
+                            pdfLink.rel = 'noopener noreferrer';
+                            pdfLink.className = 'pdf-download-link';
+                            pdfLink.setAttribute('title', 'Download this page as PDF');
+                            pdfLink.innerHTML = '<i data-lucide="download" aria-hidden="true"></i>';
+                            
+                            h1.appendChild(pdfLink);
+                            
+                            // Create new lucide icon
+                            lucide.createIcons();
+                        }
+                    });
+                </script>
+                {% endif %}
             </div>
         </div>
     </div>

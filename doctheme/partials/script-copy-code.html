@@ -80,7 +80,12 @@
 
             if (!container || container.querySelector('.copy-btn')) return;
 
-            if (container.nextElementSibling?.matches('figure')) {
+            const nextSibling = container.nextElementSibling;
+            const isFigure = nextSibling?.matches('figure');
+            const isWrappedFigure = nextSibling?.classList.contains('calepin-figure') || 
+                                   Array.from(nextSibling?.classList || []).some(cls => cls.startsWith('calepin-figure'));
+
+            if (isFigure || isWrappedFigure) {
                 container.classList.add('figure-code-collapsed');
 
                 const toggle = document.createElement('button');

@@ -28,8 +28,14 @@ This package is now used in #link("https://boninabox.geobon.org/index")[pipeline
 
 = Contents of the manual
 
-This documentation is organized accordingto the #link("https://diataxis.fr/")[Diátaxis] principles: the _tutorials_ provide an overview of actual analyses and worked-out examples enabled by the package; the how-to _guides_ present information related to accomplish a specific goal; the _explanations_ discuss concepts and design choices throughout the package; finally, the _reference_ section is a list of information about data sources models.
+This documentation is organized accordingto the #link("https://diataxis.fr/")[Diátaxis] principles, and this comes with a _suggested_ reading order.
+
+The _tutorials_ provide an overview of actual analyses and worked-out examples enabled by the package. The first section of the tutorials is called "Start here", and we suggest you do! This will walk you through the installation, citation practices, and important advice about version management. After this, we will build our first model, to get a rapid overview of what working with `SpeciesDistributionToolkit` feels like.
+
+The _guides_ are the main course of the manual, and present information related to accomplishing a specific goal. The sections are organized with key action verbs (_Get_ data, _Build_ models, _Visualize_ results), and the pages are usually short and to the point. This is where you may spend most of your time, and these pages will usually embed the documentation of the core functions.
+
+The _explanations_ discuss concepts and design choices throughout the package. Some of the concepts are discussed in a very opinionated way; this package is built by a research group, primarily _for_ use in this research group, and we have strong opinions about what makes an analysis _al dente_. This section is currently under construction.
+
+Finally, the _reference_ section is a list of information about data sources, models, as well as advice for more advanced uses of the package (including supporting new transformers or models).
 
 If you have a question about how to achieve a specific task, feel free to #link("https://github.com/PoisotLab/SpeciesDistributionToolkit.jl/discussions/categories/ideas")[share it in the Discussion page], so we can add it to the manual.
-
-#bibliography("/references.bib", style: "frontiers")

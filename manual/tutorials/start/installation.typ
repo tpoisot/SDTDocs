@@ -78,3 +78,7 @@ using SpeciesDistributionToolkit
   [`SimpleSDMLayers`], [Representation and handling of raster data], [#jl[`println(string(pkgversion(SimpleSDMLayers)))`]],
   [`SimpleSDMPolygons`], [Access to polygon datasets], [#jl[`println(string(pkgversion(SimpleSDMPolygons)))`]],
 )
+
+= A note on visualization
+
+The packages all provide their own extensions for the #link("https://makie.org/website/")[Makie] plotting ecosystem. All the figures in the manual are generated with `CairoMakie`, but have not been thoroughly tested with other backends. It is very unlikely that you will get most use out of `SpeciesDistributionToolkit` without also using `Makie`.

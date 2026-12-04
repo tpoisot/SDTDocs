@@ -59,6 +59,9 @@ NOT complexity
 == No GBIF dataset creation from the package
 The web interface from GBIF should remain your favorite option. There is a lot of options that will bring you to the dataset creation, and it never hurts to be reminded of our obligations to data re-use and citation.
 
+== Layers projections are interpolations
+This is because points are points, but for layer something happens to the values
+
 == The SDT alias is not exported
 the const SDT alias, because of the boundingbox name clash
 

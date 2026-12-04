@@ -155,7 +155,7 @@ We can see the result of our data collection work thus far, by plotting the trai
   fig-device-format: "png",
 )[
   ```julia
-    f = Figure(; size = (600, 300))
+  f = Figure(; size = (600, 300))
   ax = Axis(f[1, 1]; aspect = DataAspect())
   poly!(ax, aoi; color = :grey95)
   scatter!(ax, records; color = :forestgreen, label = "Training")

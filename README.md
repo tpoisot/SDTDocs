@@ -33,7 +33,7 @@
 - [x] Arithmetic, statistics
 - [ ] Reclassification
 - [ ] Coarsening, sliding windows, splitting and tiling
-- [ ] Projection
+- [x] Projection
 - [ ] Multivariate transformations
 - [ ] Clustering
 

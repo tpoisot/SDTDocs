@@ -1,0 +1,97 @@
+#import "/.calepin/calepin.typ" as calepin
+#import "/.pages/usecase.typ": usecase
+
+#set document(title: [Reprojecting data])
+#show: usecase.with(
+  related: (
+    "interpolate",
+    "projection",
+    "reproject",
+  ),
+)
+
+In this vignette, we will use functions related to projection to ensure that the data are represented correctly.
+
+```julia
+using SpeciesDistributionToolkit
+using CairoMakie
+```
+
+We will work on the bigfoot sightings in Oregon:
+
+```julia
+records = OccurrencesInterface.__demodata()
+landmass = getpolygon(PolygonData(OpenStreetMap, Places); place = "Oregon")
+records = Occurrences(mask(records, landmass))
+```
+
+We get the data for temperature:
+
+```julia
+provider = RasterData(CHELSA2, BioClim)
+L = SDMLayer(provider, landmass; layer=1)
+mask!(L, landmass)
+```
+
+= The projection system
+
+The package will always assume that coordinates for non-layer objects are WGS84. This is described with more depth in the page on design choices for the entire package.
+
+For layers, the projection can be looked at with
+
+```julia
+projection(L)
+```
+
+The package will very flexibly work with an EPSG identifier (`"EPSG:XXXX"`), an ESRI identifier (`"ESRI:XXXX"`), a Proj string (`"+proj=..."`), or WKT. Internally, this will be matched to the correct representation for the relevant reprojection/interpolation operation.
+
+= Interpolation of layers
+
+In order to bring this to a locally relevant projection (#link("https://epsg.io/2992")[EPSG:2292]), we need to interpolate this layer:
+
+```julia
+P = interpolate(L; dest="EPSG:2292")
+```
+
+We can check that the layer has been projected:
+
+#calepin.chunk(
+  label: "fig-oregon-projection",
+  fig-device-format: "png",
+  fig-caption: [TK.],
+)[
+  ```julia
+  heatmap(P)
+  ```
+]
+
+= Reprojection of occurrence data
+
+Occurrences can be reprojected in the same way:
+
+```julia
+reproject(records, "EPSG:2292") |> first
+```
+
+Only the points are returned, but they are returned in the order in which the occurrences themselves are stored. If a model is georeferenced, it can be used as an argument to `reproject` and its projected coordinates will be returned.
+
+= Reprojection of polygon data
+
+All polygon objects are accepted by `reproject`:
+
+#calepin.chunk(
+  label: "fig-oregon-projection-full",
+  fig-device-format: "png",
+  fig-caption: [TK.],
+)[
+  ```julia
+  f = Figure()
+  ax = Axis(f[1,1], aspect=DataAspect())
+  hm = heatmap!(ax, P)
+  scatter!(ax, reproject(records, "EPSG:2292"), color=:black)
+  lines!(ax, reproject(landmass, "EPSG:2292"), color=:black)
+  hidespines!(ax)
+  hidedecorations!(ax)
+  current_figure()
+  ```
+]

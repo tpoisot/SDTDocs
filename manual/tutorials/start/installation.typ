@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/.pages/usecase.typ": usecase
 
-#set document(title: [Installation])
+#set document(title: [Installation and citation])
 #show: usecase
 
 

@@ -76,7 +76,9 @@ title = "Tutorials"
 [[sidebar.section.section]]
 title = "Start here"
 [[sidebar.section.section.item]]
-glob = "manual/tutorials/start/*.typ"
+target = "manual/tutorials/start/installation.typ"
+[[sidebar.section.section.item]]
+target = "manual/tutorials/start/first-model.typ"
 [[sidebar.section.section]]
 title = "Worked examples"
 [[sidebar.section.section.item]]

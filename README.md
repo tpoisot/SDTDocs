@@ -55,7 +55,7 @@
 - [x] cross-validation
 - [x] variable selection
 - [ ] hyper-parameters
-- [ ] Variograms and spatial cross-validation
+- [ ] spatial cross-validation
 - [ ] PR and ROC curves
 - [ ] calibration
 - [x] conformal
@@ -66,7 +66,10 @@
 - [ ] Neutral landscapes
 
 ### Interpret models
-- [ ] Feature importance, interpretability, counterfactuals
+- [ ] Feature importance
+- [ ] interpretability
+- [ ] counterfactuals
+- [ ] Variograms
 - [ ] Spatial boundaries
 - [ ] Shift and rotate
 

@@ -207,6 +207,10 @@
                 'script[src$="pagefind-component-ui.js"], script[src$="pagefind-ui.js"]',
             );
             if (script?.src) return new URL("./", script.src).toString();
+            const baseUrl = "{{ site.base_url }}";
+            if (baseUrl) {
+                return new URL("pagefind/", `${baseUrl.replace(/\/+$/, "")}/`).toString();
+            }
             return new URL("/pagefind/", window.location.origin).toString();
         }
 

@@ -21,7 +21,7 @@
 
 ### Get data
 - [ ] GBIF API, GBIF downloads, local GBIF files
-- [ ] STAC catalogues
+- [x] STAC catalogues
 - [ ] List raster layers, list polygon information
 - [ ] Getting layers now and in the future
 - [x] Reading own layers

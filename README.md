@@ -26,7 +26,7 @@
 
 ### Prepare and manipulate layers
 - [ ] Bounding boxes, reading part of a layer
-- [ ] Arithmetic, statistics
+- [x] Arithmetic, statistics
 - [ ] Reclassification
 - [ ] Coarsening, sliding windows, splitting and tiling
 - [ ] Projection

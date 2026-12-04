@@ -58,7 +58,6 @@
 - [ ] spatial cross-validation
 - [ ] PR and ROC curves
 - [ ] calibration
-- [x] conformal
 
 ### Test models
 - [ ] Fauxcurrences
@@ -67,6 +66,7 @@
 
 ### Interpret models
 - [ ] Feature importance
+- [x] conformal
 - [ ] interpretability
 - [ ] counterfactuals
 - [ ] Variograms

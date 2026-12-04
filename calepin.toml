@@ -89,15 +89,19 @@ title = "Guides"
 [[sidebar.section.section]]
 title = "Get data"
 [[sidebar.section.section.item]]
-glob = "manual/guides/data/*.typ"
+glob = "manual/guides/get/*.typ"
 [[sidebar.section.section]]
 title = "Prepare and manipulate layers"
 [[sidebar.section.section.item]]
-glob = "manual/guides/preparation/*.typ"
+glob = "manual/guides/prepare/*.typ"
 [[sidebar.section.section]]
 title = "Build and validate models"
 [[sidebar.section.section.item]]
-glob = "manual/guides/models/*.typ"
+glob = "manual/guides/build/*.typ"
+[[sidebar.section.section]]
+title = "Interpret models"
+[[sidebar.section.section.item]]
+glob = "manual/guides/interpret/*.typ"
 
 [[sidebar.section]]
 title = "Explanations"

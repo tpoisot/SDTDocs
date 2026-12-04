@@ -62,11 +62,23 @@ Layers can be used in conjunction with functions for statistics:
 
 ```julia
 using Statistics
-import StatsBase
+using StatsBase
 ```
 
 For example, the median resistance value in our map is
 
 ```julia
 median(resistance_layer)
+```
+
+We can also grab the quantiles:
+
+```julia
+quantile(resistance_layer, [0.05, 0.95])
+```
+
+Because layers can be combined, it is easy to calculate the $z$-score for the resistance layer as
+
+```julia
+(resistance_layer - mean(resistance_layer))/std(resistance_layer)
 ```

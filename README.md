@@ -7,11 +7,11 @@
 ## Tutorials
 
 ### Start here
-- [x] Installation and versioning (from the current index, add landing)
+- [x] Installation and versioning
 - [x] Getting started
 
 ### Worked examples
-- [ ] Using testing data - split from getting started
+- [ ] Using testing data - adapt from existing getting started
 - [ ] Predicting probabilities (AdaBoost)
 - [ ] Conformal prediction
 - [x] Climate novelty and covariaye shift
@@ -58,7 +58,7 @@
 - [ ] Variograms and spatial cross-validation
 - [ ] PR and ROC curves
 - [ ] calibration
-- [ ] conformal
+- [x] conformal
 
 ### Test models
 - [ ] Fauxcurrences

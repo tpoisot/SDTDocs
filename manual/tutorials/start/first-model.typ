@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/.pages/usecase.typ": usecase
 
-#set document(title: [Getting started])
+#set document(title: [Building our first model])
 #show: usecase.with(
   related: (
     "layers",

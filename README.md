@@ -1,10 +1,14 @@
 # SDT documentation overhaul
 
+## TODO
+
+- [ ] CUT FROM THE FIRST MODEL
+
 ## Tutorials
 
 ### Start here
-- [ ] Installation and versioning (from the current index, add landing)
-- [ ] Getting started (existing, but cut considerably)
+- [x] Installation and versioning (from the current index, add landing)
+- [x] Getting started
 
 ### Worked examples
 - [ ] Using testing data - split from getting started

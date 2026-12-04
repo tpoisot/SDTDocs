@@ -73,8 +73,10 @@ fold = false
 
 [[sidebar.section]]
 title = "Tutorials"
-[[sidebar.section.item]]
-glob = "manual/tutorials/*.typ"
+[[sidebar.section.section]]
+title = "Start here"
+[[sidebar.section.section.item]]
+glob = "manual/tutorials/start/*.typ"
 [[sidebar.section.section]]
 title = "Worked examples"
 [[sidebar.section.section.item]]

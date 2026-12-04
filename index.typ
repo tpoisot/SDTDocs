@@ -26,44 +26,6 @@
 
 This package is now used in #link("https://boninabox.geobon.org/index")[pipelines in BON in a Box], #link("https://geobon.org/")[GEOBON]'s project to automate the calculation and representation of the #link("https://www.cbd.int/gbf")[post-2020 GBF indicators]. See the #link("https://boninabox.geobon.org/tool-detail?id=236")[BON in a Box tool page].
 
-#calepin.elements.callout(kind: "note", title: [Where to start?])[
-  In order to get an overview of most of what the package offers, we suggest reading the #link("/manual/tutorials/getting-started.html")[Getting Started] tutorial. It has a number of links to other manual pages and use-cases.
-]
-
-= Installation and updates
-
-The package is published in the Julia general repository, and can be installed with:
-
-```julia
-#| eval: false
-import Pkg
-Pkg.add("SpeciesDistributionToolkit")
-```
-
-This will automatically install all the sub-packages.
-
-#calepin.elements.callout(kind: "warning", title: [Julia compatibility])[
-  This package relies on `GeoJSON`. Until it is re-written to use the modern Julia JSON toolkit, we are limited to Julia v. 1.12. There is an issue on this problem #link("https://github.com/JuliaGeo/GeoJSON.jl/issues/105")[here].
-]
-
-To help with dependency management, we suggest that the `compat` entry in the `Project.toml` file of your project should be:
-
-```toml
-#| eval: false
-[compat]
-SpeciesDistributionToolkit = "1"
-```
-
-This will ensure that all releases of the `v1.x.x` series will be compatible with your project. Because the modules all internally rely on this same compatibility rule, you can get the latest releases of everything with:
-
-```julia
-#| eval: false
-import Pkg
-Pkg.update() 
-```
-
-All version of the package that share a major version number (1 for now) will always be fully interoperable, and maintain backwards compatibility.
-
 = Contents of the manual
 
 This documentation is organized accordingto the #link("https://diataxis.fr/")[Diátaxis] principles: the _tutorials_ provide an overview of actual analyses and worked-out examples enabled by the package; the how-to _guides_ present information related to accomplish a specific goal; the _explanations_ discuss concepts and design choices throughout the package; finally, the _reference_ section is a list of information about data sources models.
@@ -79,35 +41,5 @@ If you use the package, please cite #cite(<pois25julia>, form: "prose"), where w
 ]
 
 You can obtain the current version of the toolkit with `pkgversion(SpeciesDistributionToolkit)`, and the Julia version with `versioninfo()`. The package follows semantic versioning, so it is good practice to cite the major, minor, and patch release numbers.
-
-= Current released versions
-
-This documentation is re-generated on every new release of the top-level package, or of any of the component packages. The table belows provides a list of the specific version for all the packages, in the version of the documentation you are currently browsing.
-
-```julia
-#| echo: false
-#| results: "hidden"
-using SpeciesDistributionToolkit
-```
-
-#let jl = calepin.inline.with("julia")
-
-#table(
-  columns: 3,
-  table.header(
-    [Package], [Description], [Version]
-  ),
-  [`SpeciesDistributionToolkit`], [Main level -- this is the package you should load], [#jl[`println(string(pkgversion(SpeciesDistributionToolkit)))`]],
-  [`Fauxcurrences`], [Generation of mock occurrences with known spatial structure], [#jl[`println(string(pkgversion(Fauxcurrences)))`]],
-  [`GBIF`], [Interaction with GBIF API for streaming and download], [#jl[`println(string(pkgversion(GBIF)))`]],
-  [`OccurrencesInterface`], [Streamlines the exchange of occurrence data between analysis steps], [#jl[`println(string(pkgversion(OccurrencesInterface)))`]],
-  [`Phylopic`], [Interaction with the Phylopic images], [#jl[`println(string(pkgversion(Phylopic)))`]],
-  [`PseudoAbsences`], [Generation of pseudo absences and background points], [#jl[`println(string(pkgversion(PseudoAbsences)))`]],
-  [`SDeMo`], [Species Distribution Models with interpretable machine learning], [#jl[`println(string(pkgversion(SDeMo)))`]],
-  [`SimpleSDMDatasets`], [Access to raster datasets], [#jl[`println(string(pkgversion(SimpleSDMDatasets)))`]],
-  [`SimpleSDMLayers`], [Representation and handling of raster data], [#jl[`println(string(pkgversion(SimpleSDMLayers)))`]],
-  [`SimpleSDMPolygons`], [Access to polygon datasets], [#jl[`println(string(pkgversion(SimpleSDMPolygons)))`]],
-)
-
 
 #bibliography("/references.bib", style: "frontiers")

@@ -1,0 +1,70 @@
+#import "/.calepin/calepin.typ" as calepin
+#import "/.pages/usecase.typ": usecase
+
+#set document(title: [Installation])
+#show: usecase
+
+
+The package is published in the Julia general repository, and can be installed with:
+
+```julia
+#| eval: false
+import Pkg
+Pkg.add("SpeciesDistributionToolkit")
+```
+
+This will automatically install all the sub-packages.
+
+#calepin.elements.callout(kind: "warning", title: [Julia compatibility])[
+  This package relies on `GeoJSON`. Until it is re-written to use the modern Julia JSON toolkit, we are limited to Julia v. 1.12. There is an issue on this problem #link("https://github.com/JuliaGeo/GeoJSON.jl/issues/105")[here].
+]
+
+= Versioning
+
+To help with dependency management, we suggest that the `compat` entry in the `Project.toml` file of your project should be:
+
+```toml
+#| eval: false
+[compat]
+SpeciesDistributionToolkit = "1"
+```
+
+This will ensure that all releases of the `v1.x.x` series will be compatible with your project. Because the modules all internally rely on this same compatibility rule, you can get the latest releases of everything with:
+
+```julia
+#| eval: false
+import Pkg
+Pkg.update() 
+```
+
+All version of the package that share a major version number (1 for now) will always be fully interoperable, and maintain backwards compatibility.
+
+
+= Current released versions
+
+This documentation is re-generated on every new release of the top-level package, or of any of the component packages. The table belows provides a list of the specific version for all the packages, in the version of the documentation you are currently browsing.
+
+```julia
+#| echo: false
+#| results: "hidden"
+using SpeciesDistributionToolkit
+```
+
+#let jl = calepin.inline.with("julia")
+
+#table(
+  columns: 3,
+  table.header(
+    [Package], [Description], [Version]
+  ),
+  [`SpeciesDistributionToolkit`], [Main level -- this is the package you should load], [#jl[`println(string(pkgversion(SpeciesDistributionToolkit)))`]],
+  [`Fauxcurrences`], [Generation of mock occurrences with known spatial structure], [#jl[`println(string(pkgversion(Fauxcurrences)))`]],
+  [`GBIF`], [Interaction with GBIF API for streaming and download], [#jl[`println(string(pkgversion(GBIF)))`]],
+  [`OccurrencesInterface`], [Streamlines the exchange of occurrence data between analysis steps], [#jl[`println(string(pkgversion(OccurrencesInterface)))`]],
+  [`Phylopic`], [Interaction with the Phylopic images], [#jl[`println(string(pkgversion(Phylopic)))`]],
+  [`PseudoAbsences`], [Generation of pseudo absences and background points], [#jl[`println(string(pkgversion(PseudoAbsences)))`]],
+  [`SDeMo`], [Species Distribution Models with interpretable machine learning], [#jl[`println(string(pkgversion(SDeMo)))`]],
+  [`SimpleSDMDatasets`], [Access to raster datasets], [#jl[`println(string(pkgversion(SimpleSDMDatasets)))`]],
+  [`SimpleSDMLayers`], [Representation and handling of raster data], [#jl[`println(string(pkgversion(SimpleSDMLayers)))`]],
+  [`SimpleSDMPolygons`], [Access to polygon datasets], [#jl[`println(string(pkgversion(SimpleSDMPolygons)))`]],
+)

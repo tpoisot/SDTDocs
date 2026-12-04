@@ -39,6 +39,10 @@ We now train this conformal predictor, using Mondrian conformal prediction #cite
 train!(cp, sdm; mondrian = true)
 ```
 
+#calepin.elements.callout(kind: "important", title: [Why is Mondrian the default?])[
+  Essentially, this is because we do not really trust absence data when they are generated with pseudo-absences. Therefore, it is important to have an estimation of uncertainty that reflects the fact that the two classes are really distinct. For more, see #cite(<pois26confo>, form: "prose").
+]
+
 = Applying a conformal predictor
 
 The conformal prediction is applied on the unthresholded model prediction:

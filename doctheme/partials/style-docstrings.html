@@ -12,13 +12,17 @@
         font-family: var(--font-mono);
         color: var(--color-active);
         margin: -1rem;
-        margin-bottom: 1rem;
         padding: 0.5rem 1rem;
         display: block;
         background-color: color-mix(in srgb, var(--color-muted) 3%, transparent);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        border-radius: var(--radius);
+    }
+
+    details.docstring[open] summary {
+        margin-bottom: 1rem;
         border-radius: var(--radius) var(--radius) 0 0;
     }
 

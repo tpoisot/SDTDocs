@@ -7,6 +7,22 @@
         color: var(--color-active);
     }
 
+    .site-menu .menu>li.menu-text.has-section-icon {
+        position: relative;
+        padding-right: calc(var(--nav-pad) + 18px);
+    }
+
+    .site-menu .menu>li.menu-text .section-icon {
+        position: absolute;
+        right: var(--nav-pad);
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        transform: translateY(-50%);
+        color: var(--color-muted);
+        stroke-width: 1.5;
+    }
+
     #site-nav a {
         color: var(--color-muted);
         font-weight: 400;
@@ -35,23 +51,20 @@
         font-weight: 400;
     }
 
-    #site-nav li.is-active a[aria-current="page"][role="menuitem"] {
+    #site-nav li.is-active a[aria-current="page"] {
         position: relative;
         padding-right: calc(var(--nav-pad) + 18px);
     }
 
-    #site-nav li.is-active a[aria-current="page"][role="menuitem"]::after {
-        content: "";
-        display: inline-block;
-        width: 18px;
-        height: 18px;
+    #site-nav li.is-active a[aria-current="page"] .nav-active-indicator {
         position: absolute;
         right: var(--nav-pad);
         top: 50%;
+        width: 18px;
+        height: 18px;
         transform: translateY(-50%);
-        background-color: color-mix(in srgb, var(--palette-grass) 25%, transparent);
-        -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check preview-icon"><path d="M20 6 9 17l-5-5"/></svg>') center / contain no-repeat;
-        mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check preview-icon"><path d="M20 6 9 17l-5-5"/></svg>') center / contain no-repeat;
+        color: color-mix(in srgb, var(--palette-grass) 25%, var(--color-active));
+        stroke-width: 2;
     }
 
     .on-page {
@@ -67,43 +80,69 @@
         background: none;
     }
 
-    .on-page .accordion-title::before {
-        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon"><path d="m6 9 6 6 6-6"/></svg>');
-        width: 18px;
-        height: 18px;
-        right: var(--nav-pad);
-        top: 50%;
-        margin-top: 0;
-        transform: translateY(-50%);
+    .on-page .accordion-title {
+        position: relative;
     }
 
-    .on-page .accordion-item.is-active > .accordion-title::before {
-        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up preview-icon"><path d="m18 15-6-6-6 6"/></svg>');
+    .on-page .accordion-title::before {
+        content: none;
+        display: none;
+    }
+
+    .on-page .toc-toggle-icon {
+        position: absolute;
+        right: var(--nav-pad);
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        transform: translateY(-50%);
+        transition: transform 0.15s;
+        stroke-width: 1.5;
+    }
+
+    .on-page .accordion-item.is-active > .accordion-title .toc-toggle-icon {
+        transform: translateY(-50%) rotate(180deg);
     }
 
     @media (min-width: 64em) {
-        .on-page .accordion-title::before {
-            content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up preview-icon"><path d="m18 15-6-6-6 6"/></svg>');
+        .on-page .toc-toggle-icon {
+            transform: translateY(-50%) rotate(180deg);
         }
 
-        .on-page .accordion-item.is-active > .accordion-title::before {
-            content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon"><path d="m6 9 6 6 6-6"/></svg>');
+        .on-page .accordion-item.is-active > .accordion-title .toc-toggle-icon {
+            transform: translateY(-50%);
         }
     }
 
-    .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle)>a::after {
-        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right preview-icon"><path d="m9 18 6-6-6-6"/></svg>');
-        width: 18px;
-        height: 18px;
-        border: 0;
+    #site-nav .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle)>a {
+        position: relative;
+        padding-right: calc(var(--nav-pad) + 18px);
+    }
+
+    #site-nav .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle)>a::after {
+        content: none;
+        display: none;
+    }
+
+    #site-nav .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle)>a .submenu-indicator {
+        position: absolute;
         right: var(--nav-pad);
         top: 50%;
-        margin-top: 0;
+        width: 18px;
+        height: 18px;
         transform: translateY(-50%);
+        transition: transform 0.15s;
+        stroke-width: 1.5;
     }
 
-    .accordion-menu .is-accordion-submenu-parent[aria-expanded="true"]:not(.has-submenu-toggle)>a::after {
-        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon"><path d="m6 9 6 6 6-6"/></svg>');
+    #site-nav .accordion-menu .is-accordion-submenu-parent[aria-expanded="true"]:not(.has-submenu-toggle)>a .submenu-indicator {
+        transform: translateY(-50%) rotate(90deg);
+    }
+
+    .site-footer .footer-icon {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.5;
     }
 
     #site-nav li a {

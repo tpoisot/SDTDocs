@@ -19,6 +19,16 @@ This will automatically install all the sub-packages.
   This package relies on `GeoJSON`. Until it is re-written to use the modern Julia JSON toolkit, we are limited to Julia v. 1.12. There is an issue on this problem #link("https://github.com/JuliaGeo/GeoJSON.jl/issues/105")[here].
 ]
 
+= Citation
+
+If you use the package, please cite #cite(<pois25julia>, form: "prose"), where we introduce the entire toolkit, and (ideally, if the number of citations is not an issue) #cite(<dans21simpl>, form: "prose"), where we introduced some of the component packages. We suggest using the following sentence in the methods:
+
+#quote(block: true)[
+  Analyses were conducted using version *1.X.Y* of the _Species Distribution Toolkit_ package for _Julia_ version *1.Z* @dans21simpl @pois25julia.
+]
+
+You can obtain the current version of the toolkit with `pkgversion(SpeciesDistributionToolkit)`, and the Julia version with `versioninfo()`. The package follows semantic versioning, so it is good practice to cite the major, minor, and patch release numbers.
+
 = Versioning
 
 To help with dependency management, we suggest that the `compat` entry in the `Project.toml` file of your project should be:

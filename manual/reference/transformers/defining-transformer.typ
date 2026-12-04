@@ -15,11 +15,37 @@ We can, for example, define an hypothetical transformer that would take the log 
 """
   LogTransform
 
-A transformer that turns a feature into its log if the ratio between the min and max is more than 100, and the feature values are all positive.
+A transformer that turns a feature into its log if the ratio
+between the min and max is more than a threshold, with default
+value of 100., and the feature values are all positive.
 """
 Base.@kwdef mutable struct LogTransform <: Transformer
+  threshold::Float = 100.0
   apply::Vector{Bool} = Bool[]
 end
+```
+
+We want this transformer to have an hyper-parameter, which is the threshold above which the transformation is applied:
+
+```julia
+#| eval: false
+hyperparameters(::Type{LogTransform}) = (:threshold,)
+```
+
+We can then set the value of the hyper-parameter directly:
+
+```julia
+#| eval: false
+lt = LogTransform()
+hyperparameter!(lt, :threshold, 10.)
+```
+
+Or we can set the hyper-parameter once the transformer has been used in a model:
+
+```julia
+#| eval: false
+model = SDM(LogTransform, Logistic, SDeMo.__demodata()...)
+hyperparameter!(transformer(model), :threshold, 10.)
 ```
 
 = Training method

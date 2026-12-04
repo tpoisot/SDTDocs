@@ -98,5 +98,7 @@ MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials
 
 ## Reference
 - [ ] Datasets and polygon provider pages (existing)
+- [x] Building a new transformer
+- [x] Building a new classifier
 - [ ] Internals (existing but external)
 - [ ] Cheat sheets

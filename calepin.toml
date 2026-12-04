@@ -87,6 +87,10 @@ title = "Get data"
 [[sidebar.section.section.item]]
 glob = "manual/guides/data/*.typ"
 [[sidebar.section.section]]
+title = "Prepare and manipulate layers"
+[[sidebar.section.section.item]]
+glob = "manual/guides/preparation/*.typ"
+[[sidebar.section.section]]
 title = "Build and validate models"
 [[sidebar.section.section.item]]
 glob = "manual/guides/models/*.typ"

@@ -12,7 +12,7 @@ minify = true
 search = "pagefind"
 default-language = "en"
 
-favicon = "assets/favicon.ico"
+favicon = "assets/favicon.png"
 logo = "assets/logo.svg"
 
 [languages.en]

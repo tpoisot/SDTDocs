@@ -27,6 +27,36 @@
         opacity: 1;
         color: var(--palette-grass);
     }
+
+    .figure-code-toggle {
+        display: inline-block;
+        color: var(--color-muted);
+        text-align: left;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .figure-code-toggle:hover {
+        color: var(--color-active);
+    }
+
+    .sourceCode:not(.figure-code-collapsed) .figure-code-toggle {
+        display: block;
+        box-sizing: border-box;
+        width: calc(100% + 2rem);
+        margin: 1rem -1rem -1rem;
+        padding: 0.5rem 1rem;
+        background-color: color-mix(in oklab, var(--color-border) 5%, var(--surface-background) 90%);
+        border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .sourceCode.figure-code-collapsed pre,
+    .sourceCode.figure-code-collapsed .copy-btn {
+        display: none;
+    }
 </style>
 
 <script>
@@ -49,6 +79,28 @@
             const container = pre.closest('div.sourceCode');
 
             if (!container || container.querySelector('.copy-btn')) return;
+
+            if (container.nextElementSibling?.matches('figure')) {
+                container.classList.add('figure-code-collapsed');
+
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'figure-code-toggle';
+                toggle.textContent = 'Show figure code';
+                toggle.setAttribute('aria-expanded', 'false');
+                container.prepend(toggle);
+
+                toggle.addEventListener('click', () => {
+                    const expanded = !container.classList.toggle('figure-code-collapsed');
+                    toggle.textContent = expanded ? 'Hide figure code' : 'Show figure code';
+                    toggle.setAttribute('aria-expanded', String(expanded));
+                    if (expanded) {
+                        container.appendChild(toggle);
+                    } else {
+                        container.prepend(toggle);
+                    }
+                });
+            }
 
             // Create the button with the Lucide copy icon
             const button = document.createElement('button');

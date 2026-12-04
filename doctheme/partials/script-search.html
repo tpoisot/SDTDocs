@@ -208,10 +208,17 @@
             );
             if (script?.src) return new URL("./", script.src).toString();
             const baseUrl = "{{ site.base_url }}";
-            if (baseUrl) {
-                return new URL("pagefind/", `${baseUrl.replace(/\/+$/, "")}/`).toString();
+            let basePath = baseUrl ? new URL(baseUrl).pathname.replace(/\/+$/, "") : "";
+            const currentPath = window.location.pathname;
+            if (
+                isLoopbackHost(window.location.hostname) &&
+                basePath &&
+                currentPath !== basePath &&
+                !currentPath.startsWith(`${basePath}/`)
+            ) {
+                basePath = "";
             }
-            return new URL("/pagefind/", window.location.origin).toString();
+            return new URL(`${basePath}/pagefind/`, window.location.origin).toString();
         }
 
         function loadPagefindModule() {

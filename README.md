@@ -24,9 +24,9 @@
 - [ ] STAC catalogues
 - [ ] List raster layers, list polygon information
 - [ ] Getting layers now and in the future
-- [ ] Reading own layers
-- [ ] Reading own occurrences
-- [ ] Reading own polygons
+- [x] Reading own layers
+- [x] Reading own occurrences
+- [x] Reading own polygons
 
 ### Prepare and manipulate layers
 - [ ] Bounding boxes, reading part of a layer

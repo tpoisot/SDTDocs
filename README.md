@@ -1,9 +1,5 @@
 # SDT documentation overhaul
 
-## TODO
-
-- [ ] CUT FROM THE FIRST MODEL
-
 ## Tutorials
 
 ### Start here
@@ -11,7 +7,7 @@
 - [x] Getting started
 
 ### Worked examples
-- [ ] Using testing data - adapt from existing getting started
+- [ ] Using testing data
 - [ ] Predicting probabilities (AdaBoost)
 - [ ] Conformal prediction
 - [x] Climate novelty and covariaye shift

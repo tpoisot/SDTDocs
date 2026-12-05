@@ -1,6 +1,7 @@
 <style>
     html {
         scroll-padding-top: calc(var(--bar-height) + var(--toc-height));
+        font-variation-settings: var(--variant-body);
     }
 
     h1,
@@ -12,8 +13,23 @@
         font-family: var(--font-main);
     }
 
+    h1 {
+        font-variation-settings: var(--variant-heading-h1);
+    }
+
+    h2 {
+        font-variation-settings: var(--variant-heading-h2);
+    }
+
+    h3 {
+        font-variation-settings: var(--variant-heading-h3);
+    }
+
+    h4 {
+        font-variation-settings: var(--variant-heading-h4);
+    }
+
     main h1 {
-        font-weight: 600;
         font-size: 2.3rem;
         margin-bottom: 6.9rem;
         position: relative;
@@ -44,14 +60,12 @@
         padding-top: 0.5rem;
         margin-top: 5rem;
         font-size: 1.45rem;
-        font-weight: 500;
         margin-bottom: 1.5em;
         color: var(--color-active);
     }
 
     main h3 {
         color: var(--color-semi);
-        font-weight: 400;
         font-size: 1.25rem;
         margin-top: 2.5rem;
     }
@@ -76,6 +90,7 @@
         font-family: var(--font-main);
         background-color: var(--surface-page);
         color: var(--color-active);
+        font-variation-settings: var(--variant-body);
     }
 
     math[display="block"] {
@@ -121,11 +136,13 @@
     .site-menu .menu>li>a {
         padding-left: var(--nav-pad);
         padding-right: var(--nav-pad);
+        font-variation-settings: var(--variant-heading-navbar);
     }
 
     .site-menu .menu>li.is-submenu-item>a {
         padding-left: var(--nav-pad);
         padding-right: var(--nav-pad);
+        font-variation-settings: var(--variant-heading-navbar);
     }
 
     /* Sidebar footer: hidden in the mobile menu */
@@ -156,14 +173,14 @@
         padding: 0 2.5rem 0 var(--nav-pad);
         border: 0;
         font-size: .75rem;
-        font-weight: 700;
         color: var(--color-muted);
+        font-variation-settings: var(--variant-heading-menu);
     }
 
     #on-page-menu a {
         font-size: .75rem;
-        font-weight: 600;
         color: var(--color-muted);
+        font-variation-settings: var(--variant-heading-menu);
     }
 
     #on-page-menu a:hover {

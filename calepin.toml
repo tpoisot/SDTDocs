@@ -1,5 +1,5 @@
 title = "Species Distribution Toolkit"
-description = "Work with species distribution in Julia"
+description = "A Julia package for biogeography"
 base-url = "https://tpoisot.github.io/SDTDocs/"
 theme = "./doctheme"
 

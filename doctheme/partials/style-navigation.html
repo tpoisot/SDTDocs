@@ -58,13 +58,13 @@
 
     #site-nav li.is-active a[aria-current="page"] .nav-active-indicator {
         position: absolute;
-        right: var(--nav-pad);
+        right: calc(var(--nav-pad) + 6px);
         top: 50%;
-        width: 18px;
-        height: 18px;
+        width: 6px;
+        height: 6px;
         transform: translateY(-50%);
-        color: color-mix(in srgb, var(--palette-grass) 25%, var(--color-active));
-        stroke-width: 2;
+        background-color: color-mix(in srgb, var(--palette-grass) 20%, var(--color-muted));
+        border-radius: 50%;
     }
 
     .on-page {

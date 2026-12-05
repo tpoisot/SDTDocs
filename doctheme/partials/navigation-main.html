@@ -3,7 +3,7 @@
     {% for item in site.menus.main %}
     <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}" {% if
             item.active %} aria-current="page" {% endif %}>{{ item.label_html }}{% if item.active %}<i
-                class="nav-active-indicator" data-lucide="check" aria-hidden="true"></i>{% endif %}</a></li>
+                class="nav-active-indicator" aria-hidden="true"></i>{% endif %}</a></li>
     {% endfor %}
 
     {% if site.sidebar_sections %}
@@ -19,7 +19,7 @@
     {% for item in section.items %}
     <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}" {% if
             item.active %} aria-current="page" {% endif %}>{{ item.label_html }}{% if item.active %}<i
-                class="nav-active-indicator" data-lucide="check" aria-hidden="true"></i>{% endif %}</a></li>
+                class="nav-active-indicator" aria-hidden="true"></i>{% endif %}</a></li>
     {% endfor %}
     {% endif %}
 
@@ -38,7 +38,7 @@
             {% for item in subsection.items %}
             <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}"
                     {% if item.active %} aria-current="page" {% endif %}>{{ item.label_html }}{% if item.active %}<i
-                        class="nav-active-indicator" data-lucide="check" aria-hidden="true"></i>{% endif %}</a></li>
+                        class="nav-active-indicator" aria-hidden="true"></i>{% endif %}</a></li>
             {% endfor %}
         </ul>
     </li>

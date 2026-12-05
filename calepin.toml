@@ -95,6 +95,10 @@ title = "Prepare and manipulate layers"
 [[sidebar.section.section.item]]
 glob = "manual/guides/prepare/*.typ"
 [[sidebar.section.section]]
+title = "Work with polygons"
+[[sidebar.section.section.item]]
+glob = "manual/guides/polygons/*.typ"
+[[sidebar.section.section]]
 title = "Build and validate models"
 [[sidebar.section.section.item]]
 glob = "manual/guides/build/*.typ"

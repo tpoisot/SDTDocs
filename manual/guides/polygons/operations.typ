@@ -2,7 +2,7 @@
 #import "/.pages/usecase.typ": usecase
 
 #set document(title: [Operations on polygons])
-#show: usecase.with(related: ("add", "subtract", "intercept",))
+#show: usecase.with(related: ("add", "subtract", "intersect",))
 
 Polygons can be manipulated with various different operations: (1) adding, which returns the union of polygons, (2) subtracting, which returns the difference between two polygons, (3) intersecting, which returns the regions both polygons contain, and (4) inverting, which takes a single polygon and returns a new polygon that encloses all the area within the original polygons bounding box that is not contained in the original polygons.
 

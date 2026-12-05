@@ -60,6 +60,7 @@ cf = hcat(cf...)
 The last value (set to 200 here) is the learning rate, which usually needs to be tuned (and is _not_ the same thing as the learning rate for a machine learning model, so large values are fine). The input for the observation we are interested in, as well as five possible counterfactuals, are given in the following table:
 
 ```julia
+#| results: "typst"
 pretty_table(
     hcat(variables(sdm), instance(sdm, inst), cf[variables(sdm),:]);
     alignment = [:l, :c, :c, :c, :c, :c, :c],
@@ -71,6 +72,6 @@ pretty_table(
 
 We can check the prediction that would be made on all the counterfactuals:
 
-```predict
+```julia
 predict(sdm, cf)
 ```

@@ -4,3 +4,4 @@ Manifest.toml
 _public/*
 **/.calepin/*
 **/data/0*.zip
+00*-*.zip

@@ -39,7 +39,7 @@ In practice, this is rarely a concern as the models will check that the data are
 
 Finally, this is also more efficient in terms of execution, as matrices are column-major in Julia.
 
-= Model training choices
+= Model choices
 
 == MCC is the default performance measure
 By default, everything related to model performance will use the MCC as the refernce measure. This is because the MCC is what works best #cite(<chic20advan>) #cite(<chic21matth>). This is particularly true for binary classification, which is what SDMs are about, where the MCC is a superior alternative to the usual ROC-AUC approach #cite(<chic23matth>).
@@ -53,6 +53,9 @@ It is, nevertheless, possible to circumvent this decision, by calling the `thres
 
 == Decision trees are defined by their depth and number of nodes
 NOT complexity
+
+== Threshold is applied by default
+clarify this one - we do binary classification so makes sense, even though real fun is in model scores
 
 = Other design choices
 

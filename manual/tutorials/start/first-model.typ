@@ -2,510 +2,396 @@
 #import "/.pages/usecase.typ": usecase
 
 #set document(title: [Building our first model])
-#show: usecase.with(
-  related: (
-    "layers",
-    "SDMLayer"
-  ),
-)
+#show: usecase
 
-In this tutorial, we will work on a dataset of observations of the Ring Ouzel (_Turdus torquatus_) in Switzerland. The purpose of the tutorial is to introduce most of the concepts that are important when working with `SpeciesDistributionToolkit`, by conducting an analysis from start to finish.
+Welcome! In the first tutorial, we will work on a dataset of observations of the lobster mushroom, _Hypomyces lactifluorum_, in the country of Mexico.
 
-We are very much going for breadth, not depth; in particular, this tutorial does not cover any of the theory about species distributions or species distribution models.
+The purpose of this dataset is to illustrate the key steps in an analysis, and introduce some elements of how the package is organized. By the end of this tutorial, we will have retrieved occurrences, raster, and polygon data; generated pseudo-absences; defined, improved, and trained a species distribution model; understood the impact of the most important feature; extrapolated this model under climate change; concluded on the future range of this species; finally, measured the amout of range change across different eco-regions.
 
-At many points throughout the tutorial, there will be links to other vignettes in this manual. They are not meant to be read immediately when they are mentionned, but rather consulted later on to get access to more options and choices for the analyses that are presented here.
+Each of these steps (and everything else not covered by this introduction) are documented in the _Guides_ section of the manual, and in some of the worked-out examples from the _Tutorials_ section as well. We are going for bradth over depth in this page!
+
+= Setting up the environment
+
+The first step in every analysis will be to load the package from the project where we work (see the page on #link("/manual/tutorials/start/installation.html")[Installation] for a refresher).
 
 ```julia
 using SpeciesDistributionToolkit
-using Statistics
-using PrettyTables
 ```
 
-Most of the data types in `SpeciesDistributionToolkit` can be used with `Makie` for plotting. This is true for layers, polygons, and more. These are all documented in the "Manual" section of the documentation, under "Data visualization". To benefit from this integration, we will load the `CairoMakie` backend.
-
-```julia
-using CairoMakie
-```
-
-Whenever the names of functions in `SpeciesDistributionToolkit` are not distinctive enough, the functions are not exported. In order to simplify the syntax, declaring a const with a shortened name (as we did just before) is a valid solution, and also introduces no performance cost. This will happen in almost all vignettes.
+Because some methods are not exported, and because the package has a long name, we will define a shortcut. This will make our code a little more compact when needed.
 
 ```julia
 const SDT = SpeciesDistributionToolkit
 ```
 
-As in the rest of the manual, the code to produce the figures is hidden at first. This is because figure code is very verbose, and not specific to the package. Feel free to reveal the code for the figure if you want to see exactly how they are produced.
+This is not a required step, and we can safely ignore it if the code we are writing is not relying on unexported methods.
 
-= Getting the data
-
-We start by downloading a polygon that will be used to delineate our area of interest. For this tutorial, this will be the country of Szwitzerland.
+The next step is to load a #link("https://makie.org/website/")[Makie] backend, as this is what we use for data visualization. `CairoMakie` works extremely well to produce static figures.
 
 ```julia
-aoi = getpolygon(PolygonData(NaturalEarth, Countries); resolution = 10)["Switzerland"]
+using CairoMakie
 ```
 
-There are several polygon providers that come built into the package, and they can be accessed via the "Datasets" menu in the navigation bar at the top of your screen. Some of these polyon providers are about administrative boundaries (GADM, Natural Earth, ESRI), but some others are about eco/bioregions.
-
-To ensure that we only load the raster data that are within the range of our problem, we will first calculate the spatial extent of the polygon we just downloaded. The boundingbox function will work on any object that has spatial coordinates (occurrences, models, layers, etc), and return the bounding box in longitude/latitude.
+Intercting with future climate data requires to specify some time intervals, and we will import thet `Dates` standard library.
 
 ```julia
-extent = SDT.boundingbox(aoi)
+import Dates
 ```
 
-We will now download the entire suite of 19 BIOCLIM data from the CHELSA2 database #cite(<karg17clima>). Before downloading, we will look at the first three layers.
+Finally, as the analysis involves some random aspect (notably for model cross-validation), we will set a seed for our random number generator, in order to keep results reproducible.
 
 ```julia
-chelsa_bioclim = RasterData(CHELSA2, BioClim)
-layers(chelsa_bioclim)[1:3]
+import Random
+Random.seed!(1312)
 ```
 
-We can also get their full-text descriptions:
+This concludes the setup of our environment, and we can now start the actual analysis.
+
+= Defining the study area
+
+The first step is to establish our study area. This will be important in order to ensure that we are only making predictions where appropriate, and also to only load the data that we need for the analysis. Here, we want to retrieve the country of Mexico:
 
 ```julia
-[
-    layerdescriptions(chelsa_bioclim)[l]
-    for l in layers(chelsa_bioclim)[1:3]
-]
+mx = getpolygon(PolygonData(NaturalEarth, Countries))["Mexico"]
 ```
 
-We have enough information to download these layers, and load them in memory. It is important, whenever possible, to give a spatial extent (`boundingbox`) to the function to read layers. This avoids loading pretty voluminous data into memory when it is not strictly needed. Note that many methods can also take a polygon as an argument, in which case the bounding box will be automatically detected.
+In order to make the map, we will also draw the coastline surrounding our study area. As we are interested in a species that does not live in lakes, we will also grab a dataset of large lakes, to remove them from our data.
 
-#calepin.elements.callout(kind: "note", title: [Data are saved locally])[
-  Both polygons and raster data are saved locally, which means that the first download takes longer (the layers must be downloaded before they can be used), but subsequent reads are much faster.
-]
-
-The `SDMLayer` function is the main constructor for layers (and can also read from STAC catalogues and local files). When given a `RasterProvider`, it will download (or open) the relevant files. Note that we are passing the area of interest (as a polygon) as the second argument, so that the raster will only be returned within the boundingbox of this geometry.
+We start by picking a boundingbox that is slightly larger than our study area:
 
 ```julia
-L = Vector{SDMLayer{Float32}}(chelsa_bioclim, aoi);
+extent = SDT.boundingbox(mx, padding=2.0)
 ```
 
-#calepin.elements.callout(kind: "note", title: [Accessing raster data])[
-  For more information about accessing raster data, refer to the vignette. All datasets (and the complete set of keyword options) are also listed in the navigation bar at the top of the screen.
-]
-
-When these layers are first downloaded, they will cover the entire extent of the bounding box, as we can see in @fig-heatmap-uncropped.
-
-#calepin.chunk(
-  label: "fig-heatmap-uncropped",
-  fig-device-format: "png",
-  fig-caption: [Uncropped layer, showing the data over the entire bounding box of the polygon we use as the area of interest.],
-)[
-  ```julia
-  f = Figure(; size = (600, 300))
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  heatmap!(ax, L[1]; colormap = :Greys)
-  hidespines!(ax)
-  hidedecorations!(ax)
-  current_figure()
-  ```
-]
-
-We can mask the entire vector of layers with the polygon we use to define our area of interest. This operation will modify the data in place, so we do not create additional objects.
+The next step is to clip the datasets for coastlines and lakes, in order to only keep the relevant part.
 
 ```julia
-mask!(L, aoi);
+lakes = clip(getpolygon(PolygonData(NaturalEarth, Lakes)), extent)
+land = clip(getpolygon(PolygonData(NaturalEarth, Land)), extent)
 ```
 
-We can see the results of this operation in @fig-heatmap-cropped.
-
-#calepin.chunk(
-  label: "fig-heatmap-cropped",
-  fig-caption: [Same data as in @fig-heatmap-uncropped, but cropped according to the actual polygon.],
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure(; size = (600, 300))
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  heatmap!(ax, L[1]; colormap = :Greys)
-  hidespines!(ax)
-  hidedecorations!(ax)
-  current_figure()
-  ```
-]
-
-There is also a `trim` function, which will return a copy of the layers that are re-scaled so that they do not have empty rows/columns on either end. This is not required here, but may come in handy when doing more complex masking operations.
-
-#calepin.elements.callout(kind: "note", title: [Masking layers])[
-  Many objects can be masked with polygons, and there are additional methods to mask layers as well. Both are documented in their vignettes. Masking a vector of layers is always faster than masking several layers in a row, because the mask is only calculated once and then re-used.
-]
-
-We will now grab a dataset from GBIF, which is a list of all observations of _Turdus torquatus_ in Switzerland according to eBird. We will also grab a second dataset to test the model, which is the same species and country but uses iNaturalist data. Finally, we will get a representation of the species through the Phylopic API.
+As we seek to exclude the lakes area from the landmass, we can simply use the substraction operator:
 
 ```julia
-records = GBIF.download("10.15468/dl.wye52h"; path="./data", force=false)
-test_records = GBIF.download("10.15468/dl.m6b3wg"; path="./data", force=false)
-ouzel = taxon(first(entity(records)))
+boundaries = land - lakes
 ```
 
-#calepin.elements.callout(kind: "note", title: [GBIF data])[
-  There are additional vignettes about retrieving data from the GBIF API, from GBIF downloads, or from local GBIF archives.
-]
-
-Getting the species as its own variable will allow us, among other things, to retrieve a silhouette from the Phylopic database. Note that it may not be the exact species, but Phylopic curates a taxonomy to return the closest matching organism. If your species is not in the Phylopic database, consider drawing the silhouette and contributing!
+Finally, we will make sure that the lakes are also removed from the country surface.
 
 ```julia
-silhouette = Phylopic.imagesof(ouzel; items = 1)
+mx = intersect(mx, boundaries)
 ```
 
-We can see the result of our data collection work thus far, by plotting the training and testing records on the region of interest, and adding a silhouette of the species alongside this map.
+At this stage, we have all the polygon data we need in order to carry out our analysis.
 
-#calepin.chunk(
-  label: "fig-distribution-records",
-  fig-caption: [Same data as in @fig-heatmap-uncropped, but cropped according to the actual polygon.],
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure(; size = (600, 300))
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  poly!(ax, aoi; color = :grey95)
-  scatter!(ax, records; color = :forestgreen, label = "Training")
-  scatter!(
-      ax,
-      test_records;
-      color = (:purple, 0.4),
-      strokecolor = :purple,
-      strokewidth = 1,
-      marker = :rect,
-      markersize = 9,
-      label = "Testing",
-  )
-  hidedecorations!(ax)
-  hidespines!(ax)
-  lines!(ax, aoi; color = :grey10)
-  axislegend(ax; position = :rt, framevisible = false)
-  silhouetteplot!(
-      ax,
-      extent.left + 0.3,
-      extent.top - 0.2,
-      silhouette;
-      markersize = 70,
-      color = :black,
-  )
-  current_figure()
-  ```
-]
+= Preparing occurrence data
 
-At this point, we have collected all of the actual data we can, and it is time to generate pseudo-absences in order to have all of the material to train our model.
-
-= Generation of pseudo-absences
-
-We start by preparing a layer with presence data. This operation will ensure that all of the observations that share a raster cell will only be counted once. Note that for now, we will only work on the training records (from eBird).
+We start by retrieving a DOI from GBIF. We could use the DOI directly in the download function, which we will introduce in a minute, but looking up all the metadata is quite important.
 
 ```julia
-presencelayer = mask(first(L), Occurrences(mask(records, aoi)))
+dataset_info = GBIF.doi("10.15468/dl.tpnqhh")
 ```
 
-The next step is to generate a pseudo-absence mask. We will sample according to the square root of the distance away from a known observation, but never sample a pseudo-absence less than 4km away from an observation, and never further away than 30km. This is close, conceptually, to the "bunching the background" approach from #cite(<voll19bunch>, form: "prose").
+In order to turn this dataset into a useful source of occurrence data, we will apply several steps. First, we will download it. Second, we will remove all occurrences that are not in the country we are making the prediction in. Finally, we will apply light spatial thinning, to ensure that no points are closer than 20 km. This can be expressed as a series of chained operations:
 
 ```julia
-background = sqrt.(pseudoabsencemask(DistanceToEvent, presencelayer))
+records = GBIF.download(dataset_info["key"]) |>
+  r -> mask(r, mx) |>
+  Occurrences |>
+  r -> thin(r, 20.) |>
+  Occurrences
+length(records)
 ```
 
-Within this layer of possible location of absences, we will sample at random twice as many pseudo-absences cells as we have presence cells in the presence layer:
+Note that we are re-expressing the set of occurrences as an `Occurrences` object, which is required currently but will eventually be handled automatically by future versions of the package.
+
+At this point, we have our occurrences data in hands, and are ready to start the modeling steps proper.
+
+= Preparing raster data
+
+Before we jump into modeling, we will collect information about the environment for our study area. We start by defining a raster data provider, here the WorldClim2 BioClim variables #cite(<fick17world>).
 
 ```julia
-bgpoints = backgroundpoints(
-    nodata(background, x -> !(sqrt(4.0) <= x <= sqrt(30.0))),
-    2sum(presencelayer),
+rasterdata = RasterData(WorldClim2, BioClim)
+```
+
+Retrieving all of the layers is simple, and we also specify the spatial resolution, in minutes of arc.
+
+```julia
+climate = Vector{SDMLayer{Float32}}(rasterdata, mx; resolution=5.0)
+mask!(climate, mx)
+```
+
+Note that we call the `mask!` function to ensure that all pixels that are not within our study area are turned off.
+
+= Generating pseudo-asbences
+
+The data we retrieved from GBIF are presence only data, so we will generate a series of pseudo-absences to go with them.
+
+First, we will apply a more relevant form of spatial thinning, by considering that all occurrences within a grid cell in the raster data only count for one observation:
+
+```julia
+presencelayer = mask(first(climate), records)
+```
+
+To generate pseudo-absences, we will borrow from the idea of #cite(<voll19bunch>, form: "prose"), and pick locations that are further away from known occurrences, but within a certain radius. The rule we end up with is that pseudo-absences are between 25 and 400km from known occurrences, and we additionally taper the effect of the distance to keep their distributio homogeneous.
+
+```julia
+absencemask = pseudoabsencemask(DistanceToEvent, presencelayer)
+absencelayer = backgroundpoints(
+  nodata(absencemask, x -> (x <= 25)|(x >= 400)).^0.8,
+  2sum(presencelayer)
 )
 ```
 
-#calepin.elements.callout(kind: "note", title: [More on pseudo-absences])[
-  There is a vignette with all the pseudo-absence generation methods. A lot of them are built into the package, and adding custom ones is not very difficult!
-]
+We generate two pseudo-absence cells for every cell with at least one documented presence, which will give us a moderate class imbalance, but enough data that our model will be able to make some robust predictions.
 
-We can take a minute to visualize the dataset, as well as the location of presences and pseudo-absences:
+= Defining the model
 
-#calepin.chunk(
-  label: "fig-presence-absence",
-  fig-caption: [Same data as in @fig-heatmap-uncropped, but cropped according to the actual polygon.],
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure(; size = (600, 300))
-ax = Axis(f[1, 1]; aspect = DataAspect())
-poly!(ax, aoi; color = :grey90, strokecolor = :black, strokewidth = 1)
-scatter!(ax, presencelayer; color = :black)
-scatter!(ax, bgpoints; color = :red, markersize = 4)
-hidedecorations!(ax)
-hidespines!(ax)
-  current_figure()
-  ```
-]
-
-We now have enough information to set-up the actual species distribution model!
-
-= Building the model
-
-== Setting up the model
-
-We will use a model with a PCA for variable transformation, and then use logistic regression with all interactions between variables (i.e. both xᵢ² and xᵢxⱼ) to make the actual prediction. Note that we build this model by passing first the data transformation and the classifier, and then the vector of covariates, the layer with the presences, and the layer with the absences.
+The model we will explore for this tutorial is a very simple one: no data transformation, and logistic regression.
 
 ```julia
-model = SDM(PCATransform, Logistic, L, presencelayer, bgpoints)
+model = SDM(RawData, Logistic, climate, presencelayer, absencelayer)
 ```
 
-#calepin.elements.callout(kind: "note", title: [More on pseudo-absences])[
-  There is a vignette on model training that covers all of the options, as well as the method to generate ensemble and boosted models. It is is strongly advised to read it after this one. Or do you prefer to use Maxent? You can!.
-]
-
-We can tweak the hyperparameters of this model. We can check the default values for this classifier:
-
-```julia
-hyperparameters(classifier(model))
-```
-
-#calepin.elements.callout(kind: "note", title: [Hyper-parameters])[
-  There is a vignette on hyper-parameters that covers all of the functions to get and modify the hyper-parameters of a model.
-]
-
-We will set different hyper-parameters, to ensure that the learning rate is slower, the regularization is higher, and we do more training epochs:
-
-```julia
-hyperparameters!(classifier(model), :η, 1e-4);
-hyperparameters!(classifier(model), :λ, 2e-1);
-hyperparameters!(classifier(model), :epochs, 10_000);
-```
-
-Note that, because we are generating the SDM from a series of layers, it is georeferenced. A georeferenced model can be plotted directly, as well as used to define spatial cross-validation blocks. We can confirm that the model is georeferenced:
+Models can be defined in a variety of ways, including spatial/non-spatial data, as documented elsewhere in this manual. For now, we will simply check that the model has spatial information:
 
 ```julia
 isgeoreferenced(model)
 ```
 
-Our model is now ready to be trained. Before we train it, we will perform cross-validation and variable selection.
-
-== Selecting variables
-
-In this section, we will use cross-validation to identify the optimal set of variables for the model. The optimal set of variables is defined as the one that gives the best performance on average over the validation sets.
-
-#calepin.elements.callout(kind: "note", title: [More on cross-validation])[
-  Both cross-validation and feature selection are covered in their own vignettes.
-]
-
-We start by splitting the dataset into training and validation data. We will use k-fold cross-validation using five splits (the default is ten). By default, the splits are always balanced, so that the training and validation data have the same prevalence of presences.
-
-```julia
-folds = kfold(model; k = 5)
-```
-
-We will perform variable selection by adding variables one at a time, but we will constrain the model to start with BIO1.
-
-```julia
-variables!(model, ForwardSelection, folds; included = [1])
-```
-
-The call to `variables!` will modify the model in two significant ways: it will select a subset of the variables, and then it will train the model using all the data available for training.
-
-We can check that the model is trained:
+We further check that it is not trained yet:
 
 ```julia
 istrained(model)
 ```
 
-We can also inspect the list of selected variables:
+And that we have collected all 19 variables:
 
 ```julia
 variables(model)
 ```
 
-#calepin.elements.callout(kind: "warning", title: [Index of variables])[
-  Models can be reset at any time, which means that dropped variables can be re-included. Therefore, the index of a variable in a model never refers to the list of included variables, but to the entire pool of variables that the model had access to when it was created.
-]
-
-At this point, we have a trained model, that is (almost) ready to be used.
-
-== Measuring the performance of the model
-
-Now that we have identified the optimal set of variables, it is important to report the expected performance of this model. This is done internally when selecting the variables, but it is always a good idea to report on multiple measures of model performance, as they will indicate what type of predictions the model does well.
-
-```julia
-cval, ctrn = crossvalidate(model);
-```
-
-This function returns a series of `ConfusionMatrix` vectors, which can be given as arguments to many measures of classifier performance. Different pages in the manual will use different approaches for validation, but the default that is enforced throughout the package is that Matthew's Correlation Coefficient is the best measure of performance. Whenever a function needs to decide on a "best" model, it will likely have a keyword to change this if necessary.
-
-We can look at the first confusion matrix for the first split on the validation data:
-
-```julia
-cval[1]
-```
-
-This gives the number of true/false positive/negatives for this specific split of the data.
-
-#calepin.elements.callout(kind: "note", title: [PR and ROC curves])[
-  If you want to visualize these curves, there is a vignette on how to measure them.
-]
-
-The `crossvalidate` method may also take a second argument, which is a split of the dataset according to different criteria. The output of `kfold` we used earlier is one example, and the package offers several more.
-
-To see how the model performs across a variety of measures, we will look at the averaged value of a few of them over the training and validation data.
-
-```julia
-#| results: "typst"
-ms = [mcc, tpr, fpr, fnr, tnr, ppv, npv]
-M = permutedims([
-    m(c) for m in ms, c in [cval, ctrn]
-]);
-M = hcat(["Training", "Validation"], M);
-pretty_table(
-    M;
-    alignment = [:l, :c, :c, :c, :c, :c, :c, :c],
-    backend = :typst,
-    column_labels = ["Dataset"; uppercase.(string.(ms))],
-    formatters = [fmt__printf("%5.3f", [2, 3, 4, 5, 6, 7, 8])],
-)
-```
-
-This provides us with an estimate of the performance of our model, which will be useful to guide interpretation.
-
-= Testing the model against novel data
-
-Back at the data collection step, we had also downloaded some testing data. We we will use them to make predictions on the environmental conditions associated to these observations. Note that we are indexing a vector of layers by a vector of occurrences, and this will return a matrix.
-
-```julia
-Xₜ = L[test_records];
-```
-
-This matrix can be passed to the model (and the `predict` function) to generate the presence/absence prediction for this testing data. Note that the `Xₜ` matrix has the instances on the columns, which is more memory efficient and respect the convention of storing instances as vectors.
-
-```julia
-yₜ = predict(model, Xₜ);
-```
-
-#calepin.elements.callout(kind: "warning", title: [Dimension of input variables])[
-  Because the model keeps the variables that are not included, it must be given the full list of variables in order to make a prediction. In this case, even though we have selected variables, we are passing _all 19_ BioClim variables to make the prediction. This allows us to change the list of included variables at any point in the future.
-]
-
-We can calculate the accuracy of this prediction (which is appropriate to do here since the testing data are presence-only, so we do not really have class balance issues):
-
-```julia
-accuracy(yₜ, ones(Bool, length(yₜ)))
-```
+When a model has georefenced information, we can plot it directly. This is very useful to inspect where the occurrences and pseudo-absences are located:
 
 #calepin.chunk(
-  label: "fig-testing-results",
-  fig-caption: [Same data as in @fig-heatmap-uncropped, but cropped according to the actual polygon.],
+  label: "fig-first-model-scatter",
+  fig-caption: [Overview of the model training instances, with presences in green, and pseudo-absences in grey.],
   fig-device-format: "png",
 )[
-  ```julia
-  f = Figure(; size = (600, 300))
-ax = Axis(f[1, 1]; aspect = DataAspect())
-poly!(ax, aoi; color = :grey95)
-scatter!(ax, test_records[findall(yₜ)]; color = :black, label = "Correct prediction")
-scatter!(ax, test_records[findall(!, yₜ)]; color = :red, label = "Error")
-hidedecorations!(ax)
-hidespines!(ax)
-lines!(ax, aoi; color = :grey10)
-axislegend(ax; position = :lt, framevisible = false)
-  current_figure()
-  ```
-]
-
-= Interpreting the model
-
-Before moving on to making spatial predictions, it is important to understand what the model is doing to move from a value of the covariates to a prediction. For this, we can realy on functions that perform model explanations.
-
-> Before moving on to making spatial predictions, it is important to understand what the model is doing to move from a value of the covariates to a prediction. For this, we can realy on functions that perform model explanations.
-
-We will estimate the importance of variables through the PartialDependence measure, which captures the variable that, on average across all training data, has the most different effect on prediction when its value is varied.
-
 ```julia
-vimp = [featureimportance(PartialDependence, model, v) for v in variables(model)]
-vimp ./= sum(vimp)
-vord = sortperm(vimp; rev = true)
-Dict(zip(layers(chelsa_bioclim)[variables(model)], vimp))
-```
-
-#calepin.chunk(
-  label: "fig-varimp-partialdependence",
-  fig-caption: [Same data as in @fig-heatmap-uncropped, but cropped according to the actual polygon.],
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure()
-ax = Axis(f[1, 1]; ylabel = "Relative feature importance")
-lines!(ax, 1:length(vimp), vimp[vord]; color = :black, linestyle = :dash)
-textlabel!(ax, 1:length(vimp), vimp[vord], layers(chelsa_bioclim)[variables(model)[vord]])
-ylims!(ax; low = 0.0)
-hidexdecorations!(ax)
-xlims!(ax, 0.5, length(variables(model)) + 0.5)
-  current_figure()
-  ```
-]
-
-We will limit our analysis to the two most important variables:
-
-```julia
-v1, v2 = variables(model)[vord[1:2]]
-```
-
-If we want to get more information about which these two are, we can use the `layerdescriptions` function to get plain-text information:
-
-```julia
-varnames = [
-    layerdescriptions(chelsa_bioclim)[l]
-    for l in layers(chelsa_bioclim)[[v1, v2]]
-]
-```
-
-To start with, we can look at the partial response of the model to the most important variables (the rugplots for the presences is at the bottom, and the one for the pseudo-absences at the top).
-
-#calepin.chunk(
-  label: "fig-partialresponse",
-  fig-caption: [Same data as in @fig-heatmap-uncropped, but cropped according to the actual polygon.],
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure()
-ax = Axis(f[1, 1]; xlabel = varnames[1], ylabel = "Model response")
-lines!(
-    ax,
-    explainmodel(PartialResponse, model, v1, 100; threshold = false)...;
-    color = :black,
-)
-vlines!(ax, features(model, v1)[findall(labels(model))]; ymax = 0.025, color = :grey70)
-vlines!(ax, features(model, v1)[findall(.!labels(model))]; ymin = 1-0.025, color = :red)
-ylims!(ax, 0, 1)
+f = Figure()
+ax = Axis(f[1,1])
+poly!(ax, boundaries, color=:grey90)
+poly!(ax, mx, color=:grey80)
+scatter!(ax, model, color=labels(model), colormap=[:grey20, :forestgreen], markersize=5)
+lines!(ax, mx, linestyle=:dash, color=:black)
+lines!(ax, boundaries, color=:grey20)
 tightlimits!(ax)
-  current_figure()
-  ```
+current_figure()
+```
 ]
 
-We can also look at the combination of the two most important variables. This is not a statement about their importance as much as it is a statement about the fact that we are limited in the number of dimensions we can examine at once: a single variable is a line, two variables are a surface, and after this it gets complicated.
+If we are unhappy with the pseudo-absences, we can change them, or keep going.
+
+= Training the model
+
+Before training the model, it is generally advisable to apply some cross-validation, as this will give us a clue of what the performance would be without any effort. The default approach is 10-folds cross-validation with a stratification ensuring that all folds keep the same class balance.
+
+Cross-validation will return confusion matrices for the training and validation sets. For example, we can look at the confusion matrix for the first validation fold:
+
+```julia
+Cv0,Ct0 = crossvalidate(model)
+Cv0[1]
+```
+
+Confusion matrices keep track of the false positives, false negatives, true positives, and true negatives. Without going into the details of cross-validation too much, we will report the average performance for the validation folds:
+
+```julia
+_p = round(mcc(Cv0); digits=2)
+_c = round(ci(Cv0, mcc); digits=3)
+println("MCC ≈ $(_p) ± $(_c)")
+```
+
+This is great! We will attempt to improve this by applying a round of forward variable selection:
+
+```julia
+variables!(model, ForwardSelection)
+```
+
+It is a very good idea to check that our model did in fact improve (and ideally picked up a smaller set of variables):
+
+```julia
+Cv1,Ct1 = crossvalidate(model)
+_p = round(mcc(Cv1); digits=2)
+_c = round(ci(Cv1, mcc); digits=3)
+println("MCC ≈ $(_p) ± $(_c)")
+```
+
+As all the raster data providers have documented metadata, we can inspect the variables that have been selected by the model:
+
+```julia
+featurenames = [
+    layerdescriptions(rasterdata)[v]
+    for v in layers(rasterdata)[variables(model)]
+]
+```
+
+It is important to note that variable selection will also take care of training the model, so it is directly usable. We can confirm this:
+
+
+```julia
+istrained(model)
+```
+
+= Understanding the effect of variables
+
+With a trained model, we can think about feature importance, in order to examine the effect of the most important one. We will use a measure of importance based on partial dependence #cite(<gree18simpl>), and identify the index of the most important variable.
+
+```julia
+feature_imp = [
+    featureimportance(PartialDependence, model, v; threshold=false)
+    for v in variables(model)
+]
+mimp = last(findmax(feature_imp))
+```
+
+Note that we use the `threshold=false` argument, to indicate that we care about the importance of the variable on the model score, and not on the binary classification outcome. If we care about the binary classification outcome, using `threshold=true` (or omitting it entirely) will work.
+
+We can generate an explanation of the effect of this variable on the model, in order to generate the partial dependence plot.
 
 #calepin.chunk(
-  label: "fig-partialresponse-2d",
-  fig-caption: [Same data as in @fig-heatmap-uncropped, but cropped according to the actual polygon.],
+  label: "fig-first-model-explanation",
+  fig-caption: [Partial dependence of the model prediction to the most important variable.],
   fig-device-format: "png",
 )[
-  ```julia
-  f = Figure()
-ax = Axis(f[1, 1]; xlabel = varnames[1], ylabel = varnames[2])
-hm = heatmap!(ax,
-    explainmodel(PartialResponse, model, (v1, v2), 25; threshold = false)...;
-    colormap = Reverse(:batlowW), colorrange = (0, 1),
+```julia
+f = Figure()
+ax = Axis(f[1,1], xlabel=featurenames[mimp], ylabel = "Partial dependence")
+lines!(ax, explainmodel(PartialDependence, model, variables(model)[mimp]; threshold=false)..., color=:black)
+ylims!(ax, (0, 1))
+tightlimits!(ax)
+current_figure()
+```
+]
+
+At this point, we have ensured that our model is performant, and looked at what variables are driving the predictions, and thus we know enough to start inspecting the predicted species range.
+
+= Inspecting the prediction
+
+The predicted range can be obtained with the `predict` function, which requires a model to work, but will generate a spatial prediction when it is applied to a series of layers:
+
+```julia
+predict(model, climate)
+```
+
+Without a `threshold` argument, this will return the predicted range, but we can use `threshold=false` to get the model score. Because the output of this is a layer, we can plot it directly, in order to get the predicted distribution.
+
+#calepin.chunk(
+  label: "fig-first-model-spatial-prediction",
+  fig-caption: [Prediction of the model in space, after selection of variables. Higher values indicate a higher score associated to the presence of the species.],
+  fig-device-format: "png",
+)[
+```julia
+f = Figure()
+ax = Axis(f[1,1])
+poly!(ax, boundaries, color=:grey90)
+hm = heatmap!(ax, predict(model, climate; threshold=false), colormap=:tempo, colorrange=(0, 1))
+lines!(ax, mx, linestyle=:dash, color=:black)
+lines!(ax, boundaries, color=:grey20)
+Colorbar(f[1,2], hm)
+current_figure()
+```
+]
+
+There is quite a lot more information we could extract from this model. For now, we will move on to the prediction under a climate change scenario.
+
+= Retrieving future climate data
+
+Getting information about future climates requires at least to specify the projection we want. Here, we will look at SSP2-RCP4.5 under the EC-Earth3-Veg GCM.
+
+```julia
+proj = Projection(SSP245, EC_Earth3_Veg)
+```
+
+Actually getting the layers is very similar to the current climate data, and we simply provide an additional argument (the projection), as well as the timespan for which we want the data.
+
+```julia
+future = Vector{SDMLayer{Float32}}(
+  rasterdata, proj, mx;
+  timespan = Dates.Year(2061) => Dates.Year(2080),
+  resolution = 5.0
 )
-Colorbar(f[1, 2], hm; label = "Model response")
-  current_figure()
-  ```
-]
+mask!(future, mx)
+```
 
-Note that these responses do not provide the full picture of why the model makes a specific prediction. If we are interested in the effect of a variable on a specific prediction, the right tool is to use Shapley values. They link the value of a given variable to a departure from the average prediction.
+As our model is already trained, we can directly produce the future range prediction with:
+
+```julia
+predict(model, future)
+```
+
+This will generate @fig-first-model-future-prediction, which uses the same colorscale as @fig-first-model-spatial-prediction.
 
 #calepin.chunk(
-  label: "fig-shapley-response",
-  fig-caption: [Same data as in @fig-heatmap-uncropped, but cropped according to the actual polygon.],
+  label: "fig-first-model-future-prediction",
+  fig-caption: [Future prediction of the model in space (SSP2-RCP4.5 around 2070), after selection of variables. Higher values indicate a higher score associated to the presence of the species.],
   fig-device-format: "png",
 )[
-  ```julia
-  f = Figure()
-ax = Axis(f[1, 1]; xlabel = varnames[1], ylabel = "Model response")
-scatter!(ax, explainmodel(ShapleyMC, model, v1; threshold = false)...; color = :black)
-  current_figure()
-  ```
+```julia
+f = Figure()
+ax = Axis(f[1,1])
+poly!(ax, boundaries, color=:grey90)
+hm = heatmap!(ax, predict(model, future; threshold=false), colormap=:tempo, colorrange=(0, 1))
+lines!(ax, mx, linestyle=:dash, color=:black)
+lines!(ax, boundaries, color=:grey20)
+Colorbar(f[1,2], hm)
+current_figure()
+```
 ]
 
-Shapley values are a little more informative, because they account for the value of all other variables at the point for which we ask for an explanation. For now, this is enough model explanation, and we will move on to making the first spatial prediction.
+We will now move on to the final step: looking at range contraction and expansion.
 
-= Predictions in space
+= Predicting range contraction
+
+Based on the predicted ranges, we can generate a layer of gain and loss with the `gainloss` function.
+
+```julia
+current_range = predict(model, climate)
+future_range = predict(model, future)
+```
+
+It happens that the future data have pixels that are not present in current data (or the other way around), so it is good practice to make sure that the two ranges are matching:
+
+```julia
+mask!(future_range, current_range)
+```
+
+Note that the modification is done in-place, and we can now pass these two ranges to the `gainloss` function.
+
+```julia
+gl = gainloss(
+    future_range,
+    current_range
+)
+```
+
+This returns a layer with three possible values: `-1` is range lost, `0` is range kept, and `1` is range gained. All other pixels are hidden, so we only see the area that was covered by the range at at least one of the timepoints.
+
+In @fig-first-model-gainloss, we look at the contraction in the habitat (in orange), when compared to what is kept (black), and gained (teal, if there were any habitat gains).
+
+#calepin.chunk(
+  label: "fig-first-model-gainloss",
+  fig-caption: [Gain (teal), loss (orange), and maintenance (black) of habitat between the current and future predicted ranges.],
+  fig-device-format: "png",
+)[
+```julia
+f = Figure()
+ax = Axis(f[1,1])
+poly!(ax, boundaries, color=:grey90)
+heatmap!(ax, gl, colorrange=(-1, 1), colormap=[:orange, :black, :teal])
+lines!(ax, mx, linestyle=:dash, color=:black)
+lines!(ax, boundaries, color=:grey20)
+current_figure()
+```
+]

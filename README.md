@@ -60,6 +60,7 @@
 - [ ] Fauxcurrences
 - [ ] Virtual species
 - [ ] Neutral landscapes
+- [ ] Shift and rotate **do this one next**
 
 ### Interpret models
 - [ ] Feature importance
@@ -68,11 +69,10 @@
 - [x] counterfactuals
 - [ ] Variograms
 - [ ] Spatial boundaries
-- [ ] Shift and rotate
 
 ### Visualize
 - [ ] Layers, occurrences, polygons, models (all in a single page)
-- [ ] graticules
+- [ ] graticules **do this one next**
 - [ ] bivariate
 - [ ] VSUP
 - [ ] Phylopic

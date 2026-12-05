@@ -107,9 +107,17 @@ title = "Build and validate models"
 [[sidebar.section.section.item]]
 glob = "manual/guides/build/*.typ"
 [[sidebar.section.section]]
+title = "Test models"
+[[sidebar.section.section.item]]
+glob = "manual/guides/test/*.typ"
+[[sidebar.section.section]]
 title = "Interpret models"
 [[sidebar.section.section.item]]
 glob = "manual/guides/interpret/*.typ"
+[[sidebar.section.section]]
+title = "Visualize"
+[[sidebar.section.section.item]]
+glob = "manual/guides/visualize/*.typ"
 
 [[sidebar.section]]
 title = "Explanations"

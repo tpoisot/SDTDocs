@@ -35,7 +35,7 @@
 
 ### Work with polygons
 - [x] Polygon operations
-- [ ] Zonal statistics
+- [x] Zonal statistics
 - [ ] tessellation
 - [ ] Masking layers, masking with polygons
 

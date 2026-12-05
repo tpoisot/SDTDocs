@@ -395,3 +395,54 @@ lines!(ax, boundaries, color=:grey20)
 current_figure()
 ```
 ]
+
+= Quantifying range loss by bioregion
+
+We will bring this analysis to a close, by reporting the fraction of habitat lost across different bioregions #cite(<dine17ecore>). First, we will grab a bioregion dataset, and intersect it with the area of interest.
+
+```julia
+bioregions = intersect(getpolygon(PolygonData(OneEarth, Bioregions)), mx)
+```
+
+We can get a list of all ecoregions within our study area.
+
+```julia
+uniqueproperties(bioregions)["Name"]
+```
+
+In order to estimate the area that undergoes change, or remains constant, we will do two things. First, we identify the part of the gain/loss map that correspond to losses (`gl.<0`), then turn off all pixels that are _not_ habitat lost, and finally use the `cellarea` function to get the size of each pixel, in km².
+
+```julia
+lost_area = cellarea(nodata(gl .< 0, false))
+kept_area = cellarea(nodata(gl .== 0, false))
+```
+
+We can use the `byzone` function to apply some operation (here, the sum) to our layers, within the regions, as accessed by some property. This last element is important, as the bioregion data have additional properties that we may want to use for calculations.
+
+```julia
+total_lost = byzone(sum, lost_area, bioregions, "Name")
+total_kept = byzone(sum, kept_area, bioregions, "Name")
+```
+
+All that is left to do is a little bit of dictionary creation, in order to btain the proportion of the habitat that is expected to be lost across the ecoregions in which the species was initially predicted to be present:
+
+```julia
+fraction_lost = Dict{String,Float64}()
+for region in keys(total_kept)
+    is_lost = total_lost[region] / (total_kept[region] + total_lost[region])
+    if !isnan(is_lost)
+        fraction_lost[region] = is_lost
+    end
+end
+fraction_lost
+```
+
+And on this distressing piece of information, so ends our tutorial.
+
+= What next?
+
+We have produced a first model, and covered quite a lot of ground. The next steps are either to keep reading through the worked examples, in order to get additional tips on how the pieces of the package fit together.
+
+Alternatively, if you already have concrete steps in mind, the _Guides_ section of the manual is built around steps in a data analysis project, and go into more details (and variations!) for most of the package functionalities.
+
+As always, the _Explanations_ section provide background information, and the _Reference_ section will have concrete, easy to digest infos-sheets on most elements of the package.

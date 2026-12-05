@@ -68,7 +68,7 @@
 - [ ] Feature importance
 - [x] conformal
 - [ ] interpretability
-- [ ] counterfactuals
+- [x] counterfactuals
 - [ ] Variograms
 - [ ] Spatial boundaries
 - [ ] Shift and rotate

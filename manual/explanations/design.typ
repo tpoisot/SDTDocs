@@ -59,6 +59,9 @@ clarify this one - we do binary classification so makes sense, even though real 
 
 = Other design choices
 
+== No type for a boundingbox
+explain why - tuples are fine
+
 == No GBIF dataset creation from the package
 The web interface from GBIF should remain your favorite option. There is a lot of options that will bring you to the dataset creation, and it never hurts to be reminded of our obligations to data re-use and citation.
 

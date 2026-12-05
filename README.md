@@ -34,7 +34,7 @@
 - [ ] Clustering
 
 ### Work with polygons
-- [ ] Polygon operations
+- [x] Polygon operations
 - [ ] Zonal statistics
 - [ ] tessellation
 - [ ] Masking layers, masking with polygons

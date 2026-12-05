@@ -28,7 +28,8 @@
 - [ ] Bounding boxes, reading part of a layer
 - [x] Arithmetic, statistics
 - [ ] Reclassification
-- [ ] Coarsening, sliding windows, splitting and tiling
+- [ ] Coarsening, sliding windows
+- [ ] splitting and tiling
 - [x] Projection
 - [ ] Multivariate transformations
 - [ ] Clustering
@@ -52,7 +53,7 @@
 - [x] variable selection
 - [ ] hyper-parameters
 - [ ] spatial cross-validation
-- [ ] PR and ROC curves
+- [x] PR and ROC curves
 - [ ] calibration
 
 ### Test models
@@ -76,7 +77,6 @@
 - [ ] VSUP
 - [ ] Phylopic
 
-GAPS: building ensembles.
 MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials)
 
 ## Explanations

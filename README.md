@@ -43,7 +43,7 @@
 ### Prepare occurrence and training data
 - [ ] Layers and occurrences
 - [ ] Pseudo-absences
-- [ ] Spatial thinning
+- [x] Spatial thinning
 - [ ] Occurrences from layers
 
 ### Build and validate models

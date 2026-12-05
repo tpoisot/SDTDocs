@@ -143,7 +143,7 @@ current_figure()
 ```
 ]
 
-= Intersecting with a boundingbox
+= Intersecting with a bounding box
 
 This is done with the `clip` operation:
 

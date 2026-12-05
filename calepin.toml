@@ -99,6 +99,10 @@ title = "Work with polygons"
 [[sidebar.section.section.item]]
 glob = "manual/guides/polygons/*.typ"
 [[sidebar.section.section]]
+title = "Prepare occurrence data"
+[[sidebar.section.section.item]]
+glob = "manual/guides/occurrences/*.typ"
+[[sidebar.section.section]]
 title = "Build and validate models"
 [[sidebar.section.section.item]]
 glob = "manual/guides/build/*.typ"

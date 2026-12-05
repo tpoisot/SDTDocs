@@ -1,0 +1,130 @@
+<style>
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) {
+            --color-muted: #aaa;
+            --color-semi: #ccc;
+            --color-active: #e0e0e0;
+            --color-code-text: #e0e0e0;
+
+            --surface-page: #111;
+            --surface-background: #1a1a1a;
+            --surface-code: #242424;
+
+            --color-nav-primary: #1a1a1a;
+            --color-nav-secondary: #242424;
+
+            --color-border: #333;
+            --color-border-strong: #444;
+
+            --color-link-active: #64b5f6;
+
+            --palette-grass: #9fdb4d;
+            --palette-leaf: #4caf50;
+            --palette-sea: #42a5f5;
+            --palette-river: #42a5f5;
+            --palette-soil: #d4a574;
+            --palette-clay: #ff9800;
+
+            --callout-note: #7986cb;
+            --callout-warning: #ef5350;
+            --callout-caution: #ffa726;
+            --callout-tip: #26a69a;
+            --callout-important: #9575cd;
+        }
+    }
+
+    html.dark-mode {
+        --color-muted: #aaa;
+        --color-semi: #ccc;
+        --color-active: #e0e0e0;
+        --color-code-text: #e0e0e0;
+
+        --surface-page: #111;
+        --surface-background: #1a1a1a;
+        --surface-code: #242424;
+
+        --color-nav-primary: #1a1a1a;
+        --color-nav-secondary: #242424;
+
+        --color-border: #333;
+        --color-border-strong: #444;
+
+        --color-link-active: #64b5f6;
+
+        --palette-grass: #9fdb4d;
+        --palette-leaf: #4caf50;
+        --palette-sea: #42a5f5;
+        --palette-river: #42a5f5;
+        --palette-soil: #d4a574;
+        --palette-clay: #ff9800;
+
+        --callout-note: #7986cb;
+        --callout-warning: #ef5350;
+        --callout-caution: #ffa726;
+        --callout-tip: #26a69a;
+        --callout-important: #9575cd;
+    }
+
+    /* Tables in dark mode */
+    html.dark-mode table {
+        background-color: #1a1a1a;
+    }
+
+    html.dark-mode tbody tr {
+        background-color: #1a1a1a;
+    }
+
+    html.dark-mode tbody tr:nth-child(2n) {
+        background-color: #242424;
+    }
+
+    html.dark-mode thead tr {
+        background-color: #2a2a2a;
+    }
+
+    html.dark-mode tbody tr:hover {
+        background-color: color-mix(in srgb, var(--palette-clay) 20%, transparent);
+    }
+
+    /* On-page menu border in dark mode */
+    html.dark-mode .on-page {
+        border-bottom-color: var(--color-border);
+        border-top-color: var(--color-border);
+    }
+
+    /* Menu toggle icon visibility in dark mode */
+    html.dark-mode .nav-toggle {
+        color: #e0e0e0;
+    }
+
+    /* Docstrings chevrons visibility in dark mode */
+    html.dark-mode details.docstring summary::before {
+        filter: brightness(0) invert(1) brightness(1.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html:not(.light-mode) table {
+            background-color: #1a1a1a;
+        }
+
+        html:not(.light-mode) tbody tr {
+            background-color: #1a1a1a;
+        }
+
+        html:not(.light-mode) tbody tr:nth-child(2n) {
+            background-color: #242424;
+        }
+
+        html:not(.light-mode) thead tr {
+            background-color: #2a2a2a;
+        }
+
+        html:not(.light-mode) tbody tr:hover {
+            background-color: color-mix(in srgb, var(--palette-clay) 20%, transparent);
+        }
+
+        html:not(.light-mode) details.docstring summary::before {
+            filter: brightness(1.2);
+        }
+    }
+</style>

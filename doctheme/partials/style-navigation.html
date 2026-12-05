@@ -139,6 +139,79 @@
         transform: translateY(-50%) rotate(90deg);
     }
 
+    .site-footer {
+        gap: 1rem;
+    }
+
+    .footer-social-links {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .dark-mode-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--color-muted);
+        transition: all 0.3s ease;
+        margin-left: auto;
+    }
+
+    .dark-mode-toggle:hover {
+        color: var(--palette-river);
+    }
+
+    .dark-mode-toggle:active {
+        transform: scale(0.95);
+    }
+
+    .dark-mode-toggle .toggle-icon {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2;
+    }
+
+    .dark-mode-toggle .toggle-label {
+        font-weight: 300;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        transition: color 0.3s ease;
+    }
+
+    .dark-mode-toggle:hover .toggle-label {
+        color: var(--palette-river);
+    }
+
+    html.dark-mode .dark-mode-toggle .toggle-icon {
+        color: var(--palette-clay);
+        text-shadow: 0 0 8px rgba(255, 152, 0, 0.3);
+    }
+
+    html.dark-mode .dark-mode-toggle:hover {
+        color: var(--palette-clay);
+    }
+
+    html.dark-mode .dark-mode-toggle:hover .toggle-label {
+        color: var(--palette-clay);
+    }
+
+    html.dark-mode .dark-mode-toggle:hover .toggle-icon {
+        text-shadow: 0 0 12px rgba(255, 152, 0, 0.5);
+    }
+
+    html:not(.dark-mode) .dark-mode-toggle .toggle-icon {
+        color: var(--palette-river);
+        text-shadow: 0 0 8px rgba(27, 89, 152, 0.1);
+    }
+
+    html:not(.dark-mode) .dark-mode-toggle:hover .toggle-icon {
+        text-shadow: 0 0 12px rgba(27, 89, 152, 0.2);
+    }
+
     .site-footer .footer-icon {
         width: 16px;
         height: 16px;

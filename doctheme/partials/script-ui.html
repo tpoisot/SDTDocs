@@ -28,7 +28,8 @@
         var $toc = $('#on-page-menu');
         var magellan = $toc.data('zfPlugin');
         var label = document.getElementById('on-page-current');
-        var large = window.matchMedia('(min-width: 64em)');
+        var breakpointLarge = getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-large').trim();
+        var large = window.matchMedia('(min-width: ' + breakpointLarge + ')');
 
         function setOffsets() {
             if (!magellan) return;

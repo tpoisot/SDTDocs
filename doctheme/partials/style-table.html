@@ -1,6 +1,7 @@
 <style>
     table {
         font-size: 85%;
+        width: 100%;
     }
 
     tbody tr:nth-child(2n) {
@@ -17,6 +18,19 @@
 
     tbody tr:hover {
         background-color: color-mix(in srgb, var(--palette-clay) 5%, transparent);
+    }
+
+    /* Table wrapper for mobile responsiveness */
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-bottom: 1.25rem;
+        border-radius: var(--radius);
+    }
+
+    .table-wrapper table {
+        margin-bottom: 0;
+        min-width: 100%;
     }
 
 </style>

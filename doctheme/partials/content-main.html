@@ -32,6 +32,20 @@
                     });
                 </script>
                 {% endif %}
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        // Wrap tables in a scrollable container for mobile responsiveness
+                        document.querySelectorAll('main table').forEach(table => {
+                            if (!table.parentElement.classList.contains('table-wrapper')) {
+                                const wrapper = document.createElement('div');
+                                wrapper.className = 'table-wrapper';
+                                table.parentElement.insertBefore(wrapper, table);
+                                wrapper.appendChild(table);
+                            }
+                        });
+                    });
+                </script>
             </div>
         </div>
     </div>

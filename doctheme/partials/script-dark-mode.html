@@ -1,0 +1,45 @@
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('dark-mode-toggle');
+        const html = document.documentElement;
+        
+        if (!toggle) return;
+
+        // Check for saved preference or system preference
+        const getDarkModePreference = () => {
+            const saved = localStorage.getItem('dark-mode');
+            if (saved !== null) {
+                return saved === 'true';
+            }
+            return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        };
+
+        // Apply dark mode based on preference
+        const applyDarkMode = (isDark) => {
+            if (isDark) {
+                html.classList.add('dark-mode');
+            } else {
+                html.classList.remove('dark-mode');
+            }
+            localStorage.setItem('dark-mode', isDark);
+        };
+
+        // Initialize with current preference
+        applyDarkMode(getDarkModePreference());
+
+        // Toggle dark mode on button click
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isDark = getDarkModePreference();
+            applyDarkMode(!isDark);
+        });
+
+        // Listen for system preference changes (only if no user preference is set)
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('dark-mode') === null) {
+                applyDarkMode(e.matches);
+            }
+        });
+    });
+</script>

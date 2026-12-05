@@ -1,9 +1,14 @@
 <footer class="site-footer">
-    {% for item in site.menus.social %}
-    <a href="{{ item.href }}" target="_blank"
-        rel="noopener noreferrer{% if item.label_html == 'creative-commons' %} license{% endif %}"
-        aria-label="{{ item['aria-label'] }}">
-        <i class="footer-icon" data-lucide="{{ item.label_html }}" aria-hidden="true"></i>
-    </a>
-    {% endfor %}
+    <div class="footer-social-links">
+        {% for item in site.menus.social %}
+        <a href="{{ item.href }}" target="_blank"
+            rel="noopener noreferrer{% if item.label_html == 'creative-commons' %} license{% endif %}"
+            aria-label="{{ item['aria-label'] }}">
+            <i class="footer-icon" data-lucide="{{ item.label_html }}" aria-hidden="true"></i>
+        </a>
+        {% endfor %}
+    </div>
+    <button class="dark-mode-toggle" id="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <i class="toggle-icon" data-lucide="lightbulb" aria-hidden="true"></i>
+    </button>
 </footer>

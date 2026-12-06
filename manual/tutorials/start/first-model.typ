@@ -45,6 +45,8 @@ import Random
 Random.seed!(1312)
 ```
 
+Throughout this manual, the seed will always be set automatically (but not shown in the code for the vignette, for brevity).
+
 This concludes the setup of our environment, and we can now start the actual analysis.
 
 = Defining the study area

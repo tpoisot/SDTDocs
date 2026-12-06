@@ -16,6 +16,12 @@
   body,
 ) = {
 
+  raw(
+        "#|results: \"hidden\"\n#|echo: false\nimport Random; Random.seed!(1312))",
+        lang: "julia",
+        block: true,
+      )
+
   title()
 
   body

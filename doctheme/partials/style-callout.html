@@ -14,6 +14,17 @@
         padding: 0.5rem 1rem;
         background-color: color-mix(in oklab, var(--color-border) 5%, var(--surface-background) 90%);
         border-radius: var(--radius) var(--radius) 0 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .calepin-callout-title:after {
+        height: 1em;
+        font-weight: 400;
+        vertical-align: -0.25em;
+        display: inline-block !important;
+        flex-shrink: 0;
+        margin-left: auto;
     }
 
     /* NOTE */
@@ -27,12 +38,17 @@
     }
 
     .calepin-callout-title::before {
-        font-weight: 500;
+        font-weight: 600;
+        margin-right: 0.5rem;
     }
 
     .calepin-callout-note .calepin-callout-title::before {
         color: var(--callout-note);
         content: "Note: ";
+    }
+
+    .calepin-callout-note .calepin-callout-title::after {
+        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%234c4d70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sticky-note preview-icon"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M15 3v5a1 1 0 0 0 1 1h5"/></svg>');
     }
 
     /* WARNING */
@@ -50,6 +66,10 @@
         content: "Warning: ";
     }
 
+    .calepin-callout-warning .calepin-callout-title::after {
+        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23ff9500" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-exclamation-point preview-icon"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>');
+    }
+
     /* CAUTION */
 
     .calepin-callout-caution {
@@ -63,6 +83,10 @@
     .calepin-callout-caution .calepin-callout-title::before {
         color: var(--callout-caution);
         content: "Caution: ";
+    }
+
+    .calepin-callout-caution .calepin-callout-title::after {
+        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23c08f00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flag preview-icon"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>');
     }
 
     /* TIP */
@@ -80,6 +104,10 @@
         content: "Tip: ";
     }
 
+    .calepin-callout-tip .calepin-callout-title::after {
+        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%231e8a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-signpost preview-icon"><path d="M12 13v8"/><path d="M12 3v3"/><path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"/></svg>');
+    }
+
     /* IMPORTANT */
 
     .calepin-callout-important {
@@ -94,4 +122,9 @@
         color: var(--callout-important);
         content: "Important: ";
     }
+
+    .calepin-callout-important .calepin-callout-title::after {
+        content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%236656c9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star preview-icon"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg>');
+    }
+
 </style>

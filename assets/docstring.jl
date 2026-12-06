@@ -7,30 +7,35 @@ import Markdown
 using SpeciesDistributionToolkit
 import Base.Docs
 
+const components = Module[
+    SpeciesDistributionToolkit,
+    SDeMo,
+    SimpleSDMLayers,
+    SimpleSDMDatasets,
+    SimpleSDMPolygons,
+    OccurrencesInterface,
+    PseudoAbsences,
+    Phylopic,
+    GBIF,
+    Fauxcurrences,
+]
+
 parser = Parser()
 enable!(parser, [TableRule(), MathRule(), FootnoteRule()])
-function docstring(elem)
-    # 1. Gather parentmodule plus every module that defines a method for `elem`
-    mods = unique([parentmodule(elem); [m.module for m in methods(elem)]])
-    _MOD_LIST = Module[
-        SpeciesDistributionToolkit,
-        SDeMo,
-        SimpleSDMLayers,
-        SimpleSDMDatasets,
-        SimpleSDMPolygons,
-        OccurrencesInterface,
-        PseudoAbsences,
-        Phylopic,
-        GBIF,
-        Fauxcurrences,
-    ]
-    mods = filter(in(_MOD_LIST), mods)
+function docstring(binding; allowed_modules=components)
+
+    # Grab the methods for binding in its parent module and limit to the allowed
+    # modules.
+    mods = unique([parentmodule(binding); [m.module for m in methods(binding)]])
+    if !isempty(allowed_modules)
+        mods = filter(in(allowed_modules), mods)
+    end
 
     seen_docs = Set{Any}()
 
     for mod in mods
         # Construct the binding relative to that module
-        binding = Docs.Binding(mod, nameof(elem))
+        binding = Docs.Binding(mod, nameof(binding))
         meta = Docs.meta(mod)
         haskey(meta, binding) || continue
 
@@ -67,7 +72,7 @@ function docstring(elem)
             pkg_info = ""
             try
                 # Try to get the first method's location
-                method_list = methods(elem)
+                method_list = methods(binding)
                 if !isempty(method_list)
                     for method in method_list
                         if method.module in mods
@@ -83,21 +88,21 @@ function docstring(elem)
             if !isnothing(title)
                 safe_title = replace(title, "\"" => "\\\"")
                 cleaned_output = replace(typst_output, "```julia" => "```")
-                
+
                 # Build the metadata string for HTML - just the package name with icon
                 metadata_html = ""
                 if !isempty(pkg_info)
                     safe_pkg = replace(pkg_info, "\"" => "\\\"")
                     metadata_html = safe_pkg
                 end
-                
+
                 # Build the function call with or without metadata
                 metadata_arg = if !isempty(metadata_html)
                     ", metadata: [$(metadata_html)]"
                 else
                     ""
                 end
-                
+
                 println("""
 #let target = sys.inputs.at("calepin-target", default: "paged")
 #let docstring(title: [TITLE], body, metadata: none) = (

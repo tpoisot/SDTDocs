@@ -61,6 +61,9 @@
         color: var(--color-muted);
         display: flex;
         align-items: center;
+        gap: 1rem;
+        background-color: color-mix(in oklab, var(--color-border) 5%, var(--surface-background) 90%);
+        border-top: 1px solid var(--color-border);
         border-radius: 0 0 var(--radius) var(--radius);
     }
 
@@ -73,5 +76,52 @@
         margin-right: 0.25em;
         stroke-width: 2;
     }
+
+    .docstring-type,
+    .docstring-package {
+        display: flex;
+        align-items: center;
+        gap: 0.25em;
+    }
+
+    .docstring-type {
+        color: var(--palette-sea);
+        border: 1px solid var(--palette-sea);
+        border-radius: var(--radius);
+        padding: 0.1rem 0.12rem;
+        margin: -0.1rem -0.12rem;
+        text-transform: capitalize;
+        background-color: color-mix(in srgb, var(--palette-sea) 10%, transparent);
+    }
+
+    .docstring-package {
+        font-variation-settings: var(--variant-code-inline);
+        color: var(--palette-leaf);
+    }
+
+    .docstring-package::before {
+        content: "From ";
+        font-weight: 300;
+        color: var(--color-muted);
+    }
+
+    .docstring-source {
+        margin-left: auto;
+        color: var(--color-active);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.25em;
+    }
+
+    a.docstring-source::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    .docstring-source:hover {
+        font-weight: 500;
+    }
+</style>
 
 </style>

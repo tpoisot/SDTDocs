@@ -108,3 +108,5 @@ MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials
 - [x] Building a new classifier
 - [ ] Internals (existing but external)
 - [ ] Cheat sheets
+- [ ] Demo datasets
+- [ ] Docstrings (by alphabetical order)

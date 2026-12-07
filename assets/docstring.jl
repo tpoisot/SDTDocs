@@ -3,11 +3,13 @@
 #| eval: true
 
 using CommonMark
-import Markdown
-using SpeciesDistributionToolkit
+using REPL
+using Markdown
+
 import Base.Docs
 
-const components = Module[
+using SpeciesDistributionToolkit
+const modules = Module[
     SpeciesDistributionToolkit,
     SDeMo,
     SimpleSDMLayers,
@@ -25,251 +27,318 @@ const parser = let p = Parser()
     p
 end
 
-# Package to repo mapping
-const package_repos = Dict(
-    "SpeciesDistributionToolkit" => ("PoisotLab/SpeciesDistributionToolkit.jl", nothing),
-    "SDeMo" => ("PoisotLab/SpeciesDistributionToolkit.jl", "SDeMo"),
-    "SimpleSDMPolygons" => ("PoisotLab/SpeciesDistributionToolkit.jl", "SimpleSDMPolygons"),
-    "SimpleSDMLayers" => ("PoisotLab/SpeciesDistributionToolkit.jl", "SimpleSDMLayers"),
-    "SimpleSDMDatasets" => ("PoisotLab/SpeciesDistributionToolkit.jl", "SimpleSDMDatasets"),
-    "OccurrencesInterface" => ("PoisotLab/SpeciesDistributionToolkit.jl", "OccurrencesInterface"),
-    "PseudoAbsences" => ("PoisotLab/SpeciesDistributionToolkit.jl", "PseudoAbsences"),
-    "Phylopic" => ("PoisotLab/SpeciesDistributionToolkit.jl", "Phylopic"),
-    "GBIF" => ("PoisotLab/SpeciesDistributionToolkit.jl", "GBIF"),
-    "Fauxcurrences" => ("PoisotLab/SpeciesDistributionToolkit.jl", "Fauxcurrences"),
-)
-
-"""
-    path_to_github_url(file_path::String, line_number::Int, pkg_name::String) -> String
-
-Convert a local Julia package path to a GitHub URL.
-"""
-function path_to_github_url(file_path::String, line_number::Int, pkg_name::String)
-    # Get repo info
-    if !haskey(package_repos, pkg_name)
-        return file_path  # Return original if unknown package
+function matches_doc_sig(arg_sig::Type, doc_sig::Type)
+    doc_sig === Union{} && return false
+    if arg_sig == doc_sig || (arg_sig <: doc_sig && doc_sig <: arg_sig)
+        return true
     end
-
-    repo_path, subdir = package_repos[pkg_name]
-
-    # Extract the relative path from the file path
-    # Format: /home/user/.julia/packages/PackageName/HASH/src/file.jl
-    parts = split(file_path, "/")
-    pkg_idx = findfirst(p -> p == "packages", parts)
-
-    if isnothing(pkg_idx) || pkg_idx + 2 >= length(parts)
-        return file_path
+    u_doc = Base.unwrap_unionall(doc_sig)
+    if u_doc isa Union
+        u_arg = Base.unwrap_unionall(arg_sig)
+        n_args = length(u_arg.parameters)
+        for member in Base.uniontypes(u_doc)
+            rewrapped = Base.rewrap_unionall(member, doc_sig)
+            if length(Base.unwrap_unionall(rewrapped).parameters) == n_args && arg_sig <: rewrapped
+                return true
+            end
+        end
     end
-
-    # Everything after the hash
-    rel_parts = parts[(pkg_idx+3):end]
-
-    # If this package is in a subdir, prepend it
-    if !isnothing(subdir)
-        rel_parts = [subdir; rel_parts]
-    end
-
-    rel_path = join(rel_parts, "/")
-
-    return "https://github.com/$repo_path/blob/main/$rel_path#L$line_number"
+    return false
 end
 
-"""
-    get_bindings(name::Symbol; allowed_modules=components) -> Vector{Tuple{Module, Docs.Binding}}
+function method_doc(m::Method; include_type_doc::Bool=false)
+    u = Base.unwrap_unionall(m.sig)
+    arg_sig = Base.rewrap_unionall(Tuple{u.parameters[2:end]...}, m.sig)
 
-Generate an array of bindings for a given name across all allowed modules.
-Returns tuples of (module, binding) to track source correctly.
-"""
-function get_bindings(name::Symbol; allowed_modules=components)
-    result = Tuple{Module,Docs.Binding}[]
-    seen = Set{String}()
-
-    for mod in allowed_modules
-        binding = Docs.Binding(mod, name)
+    for mod in unique([m.module, modules...])
         meta = Docs.meta(mod)
-        if haskey(meta, binding)
-            key = "$(mod).$(name)"
-            if key ∉ seen
-                push!(seen, key)
-                push!(result, (mod, binding))
-            end
-        end
-    end
-
-    return result
-end
-
-"""
-    extract_binding_info(binding::Docs.Binding; from_module=nothing, allowed_modules=components) -> Vector{NamedTuple}
-
-Extract information from all methods of a binding.
-Gets prototype, package, source from method introspection.
-Gets body from docstring if available.
-"""
-function extract_binding_info(binding::Docs.Binding; from_module=nothing, allowed_modules=components)
-    target_mod = !isnothing(from_module) ? from_module : binding.mod
-    name = binding.var
-
-    obj = try
-        getfield(target_mod, name)
-    catch
-        return NamedTuple[]
-    end
-
-    # Determine binding type
-    binding_type = try
-        if obj isa Function
-            "function"
-        elseif obj isa Type
-            "type"
-        elseif obj isa Module
-            "module"
-        else
-            typeof(obj) |> string
-        end
-    catch
-        "function"
-    end
-
-    # Get docstrings - try target_mod first, then search all allowed modules
-    meta = Docs.meta(target_mod)
-    correct_binding = Docs.Binding(target_mod, name)
-    docstrings_dict = Dict()
-
-    if haskey(meta, correct_binding)
-        multidoc = meta[correct_binding]
-        docstrings_dict = multidoc.docs
-    else
-        # If not found in target_mod, search all allowed modules
-        for allowed_mod in allowed_modules
-            try
-                meta_candidate = Docs.meta(allowed_mod)
-                correct_binding_candidate = Docs.Binding(allowed_mod, name)
-                if haskey(meta_candidate, correct_binding_candidate)
-                    multidoc = meta_candidate[correct_binding_candidate]
-                    docstrings_dict = multidoc.docs
-                    break
+        for (binding, multidoc) in meta
+            binding.var === m.name || continue
+            for (sig_key, docstr) in multidoc.docs
+                if matches_doc_sig(arg_sig, sig_key)
+                    return Docs.parsedoc(docstr)
                 end
-            catch
+            end
+            if include_type_doc && haskey(multidoc.docs, Union{})
+                return Docs.parsedoc(multidoc.docs[Union{}])
             end
         end
     end
 
-    results = NamedTuple[]
-
-    # Get the base docstring for this binding (applies to all methods if no specific docs)
-    base_body = ""
-    if !isempty(docstrings_dict)
-        # Try Union{} first (general docstring), then fall back to first available docstring
-        docstr = if haskey(docstrings_dict, Union{})
-            docstrings_dict[Union{}]
-        else
-            # Use first available docstring as the base
-            first(values(docstrings_dict))
-        end
-        
-        orig_md = Docs.parsedoc(docstr)
-        md = Markdown.MD(copy(orig_md.content), orig_md.meta)
-        parent = md
-        while !isempty(parent.content) && parent.content[1] isa Markdown.MD
-            child = parent.content[1]
-            parent.content[1] = Markdown.MD(copy(child.content), child.meta)
-            parent = parent.content[1]
-        end
-
-        # Remove the signature code block if present
-        if !isempty(parent.content) && parent.content[1] isa Markdown.Code
-            popfirst!(parent.content)
-        end
-
-        # Parse and format the docstring body
-        ast = parser(string(md))
-        base_body = typst(ast)
-    end
-
-    # Group methods by their source module to de-duplicate
-    seen_modules = Set{Module}()
-    method_count = 0
-    for method in methods(obj)
-        method_module = method.module
-        
-        # Only process one method per module to de-duplicate
-        if method_module ∈ seen_modules
-            continue
-        end
-        push!(seen_modules, method_module)
-        method_count += 1
-
-        # Extract just the signature part (before the @ symbol)
-        full_str = string(method)
-        prototype = split(full_str, " @ ")[1]
-
-        package = string(method_module)
-        source_path = path_to_github_url(string(method.file), Int64(method.line), package)
-
-        # Try to get docstring body for this specific method, fall back to base docstring
-        body = base_body
-        sig_type = method.sig
-        
-        # First try in the target module's docstrings
-        if haskey(docstrings_dict, sig_type)
-            docstr = docstrings_dict[sig_type]
-            orig_md = Docs.parsedoc(docstr)
-            md = Markdown.MD(copy(orig_md.content), orig_md.meta)
-            parent = md
-            while !isempty(parent.content) && parent.content[1] isa Markdown.MD
-                child = parent.content[1]
-                parent.content[1] = Markdown.MD(copy(child.content), child.meta)
-                parent = parent.content[1]
-            end
-
-            # Remove the signature code block if present
-            if !isempty(parent.content) && parent.content[1] isa Markdown.Code
-                popfirst!(parent.content)
-            end
-
-            # Parse and format the docstring body
-            ast = parser(string(md))
-            body = typst(ast)
-        end
-
-        push!(results, (; prototype, package, body, source_path, binding_type))
-    end
-
-    # If no methods were found (e.g., types with no constructors shown), create a single entry for the binding itself
-    if method_count == 0
-        prototype = string(name)
-        package = string(target_mod)
-        body = base_body
-
-        # Try to find source info from the docstring metadata
-        source_path = nothing
-        if haskey(docstrings_dict, Union{})
-            docstr = docstrings_dict[Union{}]
-            if haskey(docstr.data, :path) && haskey(docstr.data, :linenumber)
-                path = docstr.data[:path]
-                line = docstr.data[:linenumber]
-                source_path = path_to_github_url(string(path), Int64(line), string(target_mod))
-            end
-        end
-
-        push!(results, (; prototype, package, body, source_path, binding_type))
-    end
-
-    return results
+    return nothing
 end
 
-"""
-    format_docstring_typst(info::NamedTuple) -> String
+function _binding_docstr(def_mod::Module, sym::Symbol)
+    for mod in unique([def_mod, modules...])
+        meta = Docs.meta(mod)
+        for (binding, multidoc) in meta
+            binding.var === sym || continue
+            if haskey(multidoc.docs, Union{})
+                return multidoc.docs[Union{}]
+            end
+        end
+    end
+    return nothing
+end
 
-Format a docstring info object as a typst block with existing styling.
-Passes metadata fields (type, package, source) to the typst function which handles rendering.
-"""
+function _type_kind(T::Type)
+    u = Base.unwrap_unionall(T)
+    u isa DataType || return "type"
+    isabstracttype(u) && return "abstract type"
+    isprimitivetype(u) && return "primitive type"
+    isstructtype(u) && return "struct"
+    return "type"
+end
+
+function _element_kind(m::Method)
+    u = Base.unwrap_unionall(m.sig)
+    p1 = u.parameters[1]
+
+    if p1 isa DataType && p1.name === Type.body.name
+        return "constructor"
+    end
+
+    if p1 isa DataType && isdefined(p1, :instance)
+        inst = p1.instance
+        if inst isa Function
+            return startswith(string(m.name), '@') ? "macro" : "function"
+        end
+        return "callable object"
+    end
+
+    return "callable type"
+end
+
+function _is_exported(mod::Module, sym::Symbol)
+    mods_to_check = unique([mod, Base.moduleroot(mod), SpeciesDistributionToolkit])
+    return any(m -> Base.isexported(m, sym), mods_to_check)
+end
+
+function _format_binding_type(kind_str::String, exported::Bool)
+    vis = exported ? "exported" : "unexported"
+    return "$(vis) $(kind_str)"
+end
+
+function _extract_doc_parts(md::Markdown.MD)
+    blocks = Any[]
+    function flatten!(x)
+        if x isa Markdown.MD
+            foreach(flatten!, x.content)
+        else
+            push!(blocks, x)
+        end
+    end
+    flatten!(md)
+
+    isempty(blocks) && return (nothing, Markdown.MD())
+
+    if blocks[1] isa Markdown.Code
+        lines = split(blocks[1].code, '\n'; keepempty=false)
+        sig_title = isempty(lines) ? nothing : strip(first(lines))
+
+        rest_code = length(lines) > 1 ? [Markdown.Code(blocks[1].language, join(lines[2:end], '\n'))] : Any[]
+        body_md = Markdown.MD(vcat(rest_code, blocks[2:end]))
+        return (sig_title, body_md)
+    else
+        return (nothing, Markdown.MD(blocks))
+    end
+end
+
+_extract_doc_parts(x) = (nothing, Markdown.parse(string(x)))
+
+function _md_to_typst_body(md::Markdown.MD)
+    isempty(md.content) && return "empty docstring"
+    raw_md = Markdown.plain(md)
+    ast = parser(raw_md)
+    return strip(CommonMark.typst(ast))
+end
+
+function format_method_sig(m::Method)
+    return sprint(show, m) |> s -> replace(s, r"\s+@\s+.*$" => "")
+end
+
+function _entry_from_docstr(docstr, fallback_sig::String, kind_str::String, exported::Bool, pkg::String)
+    btype = _format_binding_type(kind_str, exported)
+    if docstr === nothing
+        return (
+            prototype=fallback_sig,
+            body="empty docstring",
+            binding_type=btype,
+            exported=exported,
+            package=pkg,
+            source_path=nothing,
+        )
+    end
+    path = get(docstr.data, :path, nothing)
+    line = get(docstr.data, :linenumber, 0)
+    src = path === nothing ? nothing : "$(path):$(line)"
+
+    parsed = Docs.parsedoc(docstr)
+    sig_from_doc, body_md = _extract_doc_parts(parsed)
+    title = (sig_from_doc === nothing || isempty(sig_from_doc)) ? fallback_sig : sig_from_doc
+
+    return (
+        prototype=title,
+        body=_md_to_typst_body(body_md),
+        binding_type=btype,
+        exported=exported,
+        package=pkg,
+        source_path=src,
+    )
+end
+
+function doc_info(m::Method; include_type_doc::Bool=false)
+    doc = method_doc(m; include_type_doc=include_type_doc)
+    pkg = string(nameof(Base.moduleroot(m.module)))
+    src = "$(m.file):$(m.line)"
+    fallback_sig = format_method_sig(m)
+    exported = _is_exported(m.module, m.name)
+    btype = _format_binding_type(_element_kind(m), exported)
+
+    sig_from_doc, body_md = doc === nothing ? (nothing, Markdown.MD()) : _extract_doc_parts(doc)
+    title = (sig_from_doc === nothing || isempty(sig_from_doc)) ? fallback_sig : sig_from_doc
+
+    return (
+        prototype=title,
+        body=_md_to_typst_body(body_md),
+        binding_type=btype,
+        exported=exported,
+        package=pkg,
+        source_path=src,
+    )
+end
+
+function doc_info(ms::Union{Base.MethodList,AbstractVector{Method}}; include_type_doc::Bool=false)
+    return Tuple(doc_info(m; include_type_doc=include_type_doc) for m in ms)
+end
+
+function doc_info(f::Function; include_type_doc::Bool=false, only_toolkit::Bool=true)
+    ms = collect(methods(f))
+    if only_toolkit
+        filter!(m -> Base.moduleroot(m.module) in modules, ms)
+    end
+    return doc_info(ms; include_type_doc=include_type_doc)
+end
+
+function doc_info(T::Type; only_toolkit::Bool=true)
+    u = Base.unwrap_unionall(T)
+    def_mod = u isa DataType ? parentmodule(u) : Main
+    tname = u isa DataType ? nameof(u) : Symbol(T)
+    pkg = string(nameof(Base.moduleroot(def_mod)))
+
+    docstr = _binding_docstr(def_mod, tname)
+    type_entry = _entry_from_docstr(
+        docstr,
+        string(T),
+        _type_kind(T),
+        _is_exported(def_mod, tname),
+        pkg,
+    )
+
+    ms = collect(methods(T))
+    if only_toolkit
+        filter!(m -> Base.moduleroot(m.module) in modules, ms)
+    end
+    constructor_entries = doc_info(ms; include_type_doc=false)
+
+    return (type_entry, constructor_entries...)
+end
+
+function doc_info(M::Module; exported_only::Bool=false)
+    pkg = string(nameof(Base.moduleroot(M)))
+    mod_docstr = _binding_docstr(M, nameof(M))
+    mod_entry = _entry_from_docstr(
+        mod_docstr,
+        string(M),
+        "module",
+        _is_exported(parentmodule(M), nameof(M)),
+        pkg,
+    )
+
+    entries = Any[mod_entry]
+    seen_objects = IdDict{Any,Bool}()
+
+    for sym in names(M; all=(!exported_only), imported=false)
+        sym === nameof(M) && continue
+        startswith(string(sym), '#') && continue
+        isdefined(M, sym) || continue
+
+        val = getfield(M, sym)
+        haskey(seen_objects, val) && continue
+        seen_objects[val] = true
+
+        if val isa Module && val !== M
+            push!(entries, _entry_from_docstr(
+                _binding_docstr(val, nameof(val)),
+                string(val),
+                "module",
+                _is_exported(M, sym),
+                pkg,
+            ))
+        elseif val isa Type
+            append!(entries, doc_info(val; only_toolkit=true))
+        elseif val isa Function
+            append!(entries, doc_info(val; only_toolkit=true))
+        else
+            docstr = _binding_docstr(M, sym)
+            if docstr !== nothing
+                push!(entries, _entry_from_docstr(
+                    docstr,
+                    string(sym),
+                    "constant",
+                    _is_exported(M, sym),
+                    pkg,
+                ))
+            end
+        end
+    end
+
+    return Tuple(entries)
+end
+
+function doc_info(sym::Symbol; exported_only::Bool=false)
+    entries = Any[]
+    seen_objects = IdDict{Any,Bool}()
+
+    for M in modules
+        isdefined(M, sym) || continue
+        exported_only && !_is_exported(M, sym) && continue
+
+        val = getfield(M, sym)
+        haskey(seen_objects, val) && continue
+        seen_objects[val] = true
+
+        if val isa Module
+            append!(entries, doc_info(val; exported_only=exported_only))
+        elseif val isa Type
+            append!(entries, doc_info(val; only_toolkit=true))
+        elseif val isa Function
+            append!(entries, doc_info(val; only_toolkit=true))
+        else
+            docstr = _binding_docstr(M, sym)
+            push!(entries, _entry_from_docstr(
+                docstr,
+                string(sym),
+                "constant",
+                _is_exported(M, sym),
+                string(nameof(Base.moduleroot(M))),
+            ))
+        end
+    end
+
+    return Tuple(entries)
+end
+
+function doc_info(name::AbstractString; exported_only::Bool=false)
+    clean = strip(name)
+    sym = startswith(clean, '@') ? Symbol(clean) : Symbol(last(split(clean, '.')))
+    return doc_info(sym; exported_only=exported_only)
+end
+
 function format_docstring_typst(info::NamedTuple)
     safe_title = replace(info.prototype, "\"" => "\\\"")
-    cleaned_output = replace(info.body, "```julia" => "```")
+    cleaned_output = info.body
 
-    # Escape special characters in metadata
     safe_pkg = replace(info.package, "\"" => "\\\"")
     safe_source = if isnothing(info.source_path)
         ""
@@ -277,50 +346,24 @@ function format_docstring_typst(info::NamedTuple)
         replace(string(info.source_path), "\"" => "\\\"")
     end
 
-    # Build the metadata arguments
-    binding_type_arg = if isnothing(info.binding_type)
-        "binding-type: none"
+    kind_val = if hasproperty(info, :kind) && !isnothing(info.kind)
+        string(info.kind)
+    elseif !isnothing(info.binding_type)
+        replace(string(info.binding_type), r"^(exported|unexported)\s+" => "")
     else
-        "binding-type: [$(replace(info.binding_type, "\"" => "\\\""))]"
+        nothing
     end
 
-    source_arg = if isempty(safe_source)
-        ""
-    else
-        ", source: \"$(safe_source)\""
-    end
+    kind_arg = isnothing(kind_val) ? "kind: none" : "kind: \"$(replace(kind_val, "\"" => "\\\""))\""
+    exported_arg = "exported: $(info.exported)"
+    source_arg = isempty(safe_source) ? "" : ", source: \"$(safe_source)\""
 
-    return """#docstring(title: [$(safe_title)], $(binding_type_arg), package: [$(safe_pkg)]$(source_arg))[$(cleaned_output)]"""
+    return "#docstring(title: [$(safe_title)], $(kind_arg), $(exported_arg), package: [$(safe_pkg)]$(source_arg))[$(cleaned_output)]"
 end
 
-"""
-    docstring(binding; allowed_modules=components)
-
-Main function to process a binding and output formatted docstrings.
-Maintains backward compatibility with the original interface.
-"""
-function docstring(binding; allowed_modules=components)
-    # Convert binding to Symbol if needed
-    name = if isa(binding, Symbol)
-        binding
-    else
-        nameof(binding)
-    end
-
-    # Template definition as a string
+function format_docstring_typst(infos::Tuple)
     template = String(read(joinpath(dirname(Base.active_project()), "assets", "docstring-template.typ")))
-
-    result_tuples = get_bindings(name; allowed_modules=allowed_modules)
-
-    # Print template once at the start
-    println(template)
-
-    # Then print each docstring
-    for (mod, doc_binding) in result_tuples
-        infos = extract_binding_info(doc_binding; from_module=mod, allowed_modules=allowed_modules)
-        for info in infos
-            output = format_docstring_typst(info)
-            println(template * "\n" * output)
-        end
-    end
+    println(template * "\n" * join((format_docstring_typst(i) for i in infos), "\n\n"))
 end
+
+docstring(target; kwargs...) = format_docstring_typst(doc_info(target; kwargs...))

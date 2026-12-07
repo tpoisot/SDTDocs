@@ -7,8 +7,6 @@
 Polygons (and other geometries) can be used to perform zonal operations.
 
 ```julia
-using SpeciesDistributionToolkit
-using CairoMakie
 import Statistics
 ```
 

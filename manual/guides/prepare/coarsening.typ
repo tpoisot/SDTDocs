@@ -10,9 +10,9 @@
 
 The `coarsen` operation can be used to decrease the size of a layer, in situations where one does not want to rely on `interpolate`.
 
+We will import the `Statistics` standard library, to get access to `mean`, etc (which are all overloaded for layers).
+
 ```julia
-using SpeciesDistributionToolkit
-using CairoMakie
 import Statistics
 ```
 

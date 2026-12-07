@@ -9,8 +9,6 @@ Polygons can be manipulated with various different operations: (1) adding, which
 In this vignette, we are using "polygon" as a generic term, which in practice covers polygons, multipolygons, features, and feature collections.
 
 ```julia
-using SpeciesDistributionToolkit
-using CairoMakie
 const OSM = PolygonData(OpenStreetMap, Places)
 ```
 

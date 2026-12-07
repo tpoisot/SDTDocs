@@ -7,9 +7,6 @@
 The purpose of this vignette is to demonstrate how we can use the `STAC` package to get data from STAC services. This functionality is supported through an extension, which is only active when the `STAC` package is loaded.
 
 ```julia
-using SpeciesDistributionToolkit
-const SDT = SpeciesDistributionToolkit
-using CairoMakie
 using STAC
 ```
 The support is currently very bare-bones, and can return a layer when given an asset. To demonstrate, we will get data from the #link("https://stac.openlandmap.org")[OpenLandMap STAC catalogue]. More public instances of STAC catalogues are available through the #link("https://stacindex.org")[STAC Index]. The OLM catalog contains quite a lot of information, and for this analysis we will grab a layer about human pressure:

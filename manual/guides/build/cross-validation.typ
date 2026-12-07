@@ -11,8 +11,6 @@
 The purpose of this vignette is to show how to train and cross-validate `SDeMo` models.
 
 ```julia
-using SpeciesDistributionToolkit
-const SDT = SpeciesDistributionToolkit
 using PrettyTables
 ```
 

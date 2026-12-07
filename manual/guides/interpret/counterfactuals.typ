@@ -11,7 +11,6 @@
 The purpose of this vignette is to show how to generate counterfactual explanations from `SDeMo` models.
 
 ```julia
-using SpeciesDistributionToolkit
 using PrettyTables
 ```
 

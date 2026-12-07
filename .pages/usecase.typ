@@ -15,11 +15,15 @@
   related: (),
   body,
 ) = {
-  raw(
-    "#|results: \"hidden\"\n#|echo: false\nimport Random; Random.seed!(1312)",
-    lang: "julia",
-    block: true,
-  )
+
+  ```julia
+  #|results: "hidden"
+  #|echo: false
+  import Random; Random.seed!(1312)
+  using SpeciesDistributionToolkit
+  const SDT = SpeciesDistributionToolkit
+  using CairoMakie
+  ```
 
   title()
 

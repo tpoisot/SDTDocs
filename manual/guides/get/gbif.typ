@@ -13,8 +13,6 @@
 The central way to  get occurrence data is to rely on the #link("https://www.gbif.org/")[Global Biodiversity Information Facility]. We support this approach through several mechanisms: downloading datasets (the recommended way), reading from local data, and using the streaming API.
 
 ```julia
-using SpeciesDistributionToolkit
-using CairoMakie
 using DataFrames
 ```
 

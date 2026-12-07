@@ -10,11 +10,6 @@
 
 ROC curves are a mediocre way to evaluate a model (at best), but may reviewers will insist they be presented. This vignette will walk you through this, and also show how to plot the vastly superior PR curve.
 
-```julia
-using SpeciesDistributionToolkit
-using CairoMakie
-```
-
 We will work on the demo data from `SDeMo`:
 
 ```julia

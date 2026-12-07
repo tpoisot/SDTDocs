@@ -9,14 +9,7 @@
   ),
 )
 
-The purpose of this vignette is to show how the hyper-parameters of models are handled by `SDeMo`.
-
-```julia
-using SpeciesDistributionToolkit
-using CairoMakie
-```
-
-We will work on the demo data from `SDeMo`, with a logistic regression:
+The purpose of this vignette is to show how the hyper-parameters of models are handled by `SDeMo`. We will work on the demo data from `SDeMo`, with a logistic regression:
 
 ```julia
 model = SDM(PCATransform, Logistic, SDeMo.__demodata()...)

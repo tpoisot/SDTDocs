@@ -10,10 +10,6 @@
 
 The purpose of this vignette is to show how to train and cross-validate `SDeMo` models.
 
-```julia
-using SpeciesDistributionToolkit
-```
-
 Layers can be manipulated as any other objects on which you can perform arithmetic. In other words, you can substract, add, multiply, and divide layers, either with other layers or with numbers. We will illustrate this by creating a resistance map for a functional connectivity analysis #cite(<land21omnis>), based on landcover information #cite(<tuan14globa>) over the island of Corsica.
 
 ```julia

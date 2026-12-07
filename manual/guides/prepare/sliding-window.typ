@@ -12,8 +12,6 @@
 Sliding windows analyses allow to aggregate data within a set distance from a pixel (expressed as a radius, in kilometers) and return this information in a new raster with the same dimension.
 
 ```julia
-using SpeciesDistributionToolkit
-using CairoMakie
 import Statistics
 ```
 

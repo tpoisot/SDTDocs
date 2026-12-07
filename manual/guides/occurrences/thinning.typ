@@ -6,12 +6,6 @@
 
 To illustrate spatial thinning, we will look at observations of the sasquatch in the USA. The polygon is clipped to focus on the continental US.
 
-```julia
-using SpeciesDistributionToolkit
-const SDT = SpeciesDistributionToolkit
-using CairoMakie
-```
-
 This is the polygon we use (only for illustration purposes).
 
 ```julia

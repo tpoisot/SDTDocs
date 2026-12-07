@@ -14,14 +14,7 @@
   ),
 )
 
-The purpose of this vignette is to show how to select variables from `SDeMo` models.
-
-```julia
-using SpeciesDistributionToolkit
-const SDT = SpeciesDistributionToolkit
-```
-
-We will work on the demo data from SDT
+The purpose of this vignette is to show how to select variables from `SDeMo` models. We will work on the demo data from SDT
 
 ```julia
 X, y, C = SDeMo.__demodata();

@@ -11,11 +11,6 @@
 
 In this tutorial, we will download historical and projected future climate data, measure the climate novelty for each pixel, and provide a map showing this climate novelty.
 
-```julia
-using SpeciesDistributionToolkit
-using CairoMakie
-```
-
 Accessing future data involves the `Dates` standard library, to make an explicit reference to years in the dataset.
 
 ```julia

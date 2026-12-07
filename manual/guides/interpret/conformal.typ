@@ -12,10 +12,6 @@
 
 The purpose of this vignette is to show how we can detect which predictions are uncertain, using conformal prediction.
 
-```julia
-using SpeciesDistributionToolkit
-```
-
 = Setting up a model
 
 We will work on the demo data from `SDeMo`:

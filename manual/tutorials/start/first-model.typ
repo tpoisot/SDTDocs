@@ -15,12 +15,14 @@ Each of these steps (and everything else not covered by this introduction) are d
 The first step in every analysis will be to load the package from the project where we work (see the page on #link("/manual/tutorials/start/installation.html")[Installation] for a refresher).
 
 ```julia
+#| eval: false
 using SpeciesDistributionToolkit
 ```
 
 Because some methods are not exported, and because the package has a long name, we will define a shortcut. This will make our code a little more compact when needed.
 
 ```julia
+#| eval: false
 const SDT = SpeciesDistributionToolkit
 ```
 
@@ -29,6 +31,7 @@ This is not a required step, and we can safely ignore it if the code we are writ
 The next step is to load a #link("https://makie.org/website/")[Makie] backend, as this is what we use for data visualization. `CairoMakie` works extremely well to produce static figures.
 
 ```julia
+#| eval: false
 using CairoMakie
 ```
 
@@ -45,7 +48,17 @@ import Random
 Random.seed!(1312)
 ```
 
-Throughout this manual, the seed will always be set automatically (but not shown in the code for the vignette, for brevity).
+Throughout this manual, we will assume that the environment is started with the following lines:
+
+```julia
+#| eval: false
+import Random; Random.seed!(1312)
+using SpeciesDistributionToolkit
+const SDT = SpeciesDistributionToolkit
+using CairoMakie
+```
+
+Therefore, they will be omitted from the other vignettes, for the sake of brevity.
 
 This concludes the setup of our environment, and we can now start the actual analysis.
 

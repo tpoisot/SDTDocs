@@ -12,11 +12,6 @@
 
 In this vignette, we will use functions related to projection to ensure that the data are represented correctly.
 
-```julia
-using SpeciesDistributionToolkit
-using CairoMakie
-```
-
 We will work on the bigfoot sightings in Oregon:
 
 ```julia

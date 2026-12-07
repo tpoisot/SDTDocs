@@ -8,12 +8,6 @@
 
 Polygons can be retrieved through the #link("https://nominatim.openstreetmap.org/ui/search.html")[OpenStreetMap nominatim API], which is a very convenient way to get information from free-text queries.
 
-```julia
-using SpeciesDistributionToolkit
-const SDT = SpeciesDistributionToolkit
-using CairoMakie
-```
-
 We will also grab the `NaturalEarth` landmass data to provide additional information on the figures.
 
 ```julia

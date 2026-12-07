@@ -16,7 +16,7 @@ using CairoMakie
 import Statistics
 ```
 
-We will work on the bigfoot sightings in Oregon:
+We will illustrate this by getting the average temperature in january for the country of Panama, and reducing the size of this layer by aggregating cells together.
 
 ```julia
 region = getpolygon(PolygonData(NaturalEarth, Countries); resolution = 10)["Panama"]

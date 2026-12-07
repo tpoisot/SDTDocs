@@ -57,6 +57,9 @@ NOT complexity
 == Threshold is applied by default
 clarify this one - we do binary classification so makes sense, even though real fun is in model scores
 
+== Model is not re-trained when hyper-parameters are changed
+need validation + can be changed in combination
+
 = Other design choices
 
 == No type for a boundingbox

@@ -29,7 +29,7 @@
 - [x] Arithmetic, statistics
 - [ ] Reclassification
 - [x] Coarsening
-- [ ] Sliding windows
+- [x] Sliding windows
 - [ ] splitting and tiling
 - [ ] Masking and nodata
 - [x] Projection
@@ -53,7 +53,7 @@
 - [ ] Ensembles
 - [x] cross-validation
 - [x] variable selection
-- [ ] hyper-parameters
+- [x] hyper-parameters
 - [ ] spatial cross-validation
 - [x] PR and ROC curves
 - [ ] calibration

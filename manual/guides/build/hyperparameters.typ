@@ -26,18 +26,18 @@ variables!(model, [1, 12])
 The hyperparameters needs to be queried separately for the transformer and the classifier:
 
 ```julia
-hyperparameters(transformer(sdm))
+hyperparameters(transformer(model))
 ```
 
 ```julia
-hyperparameters(classifier(sdm))
+hyperparameters(classifier(model))
 ```
 
 If we want to turn off the interactions between variables while keeping the squared terms, we can use:
 
 ```julia
-hyperparameters!(classifier(sdm), :interactions, :self)
-train!(sdm)
+hyperparameters!(classifier(model), :interactions, :self)
+train!(model)
 ```
 
 #calepin.elements.callout(kind: "caution", title: [Accepted values])[
@@ -47,11 +47,11 @@ train!(sdm)
 We can similarly tweak the learning rate η (lower is slower but more stable), the regularization parameter λ, and the number of epochs used for training. For example, if we want slower learning with more penalty for large parameters, we can write:
 
 ```julia
-hyperparameters!(classifier(sdm), :interactions, :all)
-hyperparameters!(classifier(sdm), :η, 1e-4)
-hyperparameters!(classifier(sdm), :λ, 0.2)
-hyperparameters!(classifier(sdm), :epochs, 10_000)
-train!(sdm)
+hyperparameters!(classifier(model), :interactions, :all)
+hyperparameters!(classifier(model), :η, 1e-4)
+hyperparameters!(classifier(model), :λ, 0.2)
+hyperparameters!(classifier(model), :epochs, 10_000)
+train!(model)
 ```
 
 #calepin.elements.callout(kind: "note", title: [Model re-training])[

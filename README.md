@@ -28,8 +28,10 @@
 - [ ] Bounding boxes, reading part of a layer
 - [x] Arithmetic, statistics
 - [ ] Reclassification
-- [ ] Coarsening, sliding windows
+- [x] Coarsening
+- [ ] Sliding windows
 - [ ] splitting and tiling
+- [ ] Masking and nodata
 - [x] Projection
 - [ ] Multivariate transformations
 - [ ] Clustering
@@ -38,7 +40,7 @@
 - [x] Polygon operations
 - [x] Zonal statistics
 - [ ] tessellation
-- [ ] Masking layers, masking with polygons
+- [ ] Masking with polygons
 
 ### Prepare occurrence and training data
 - [ ] Layers and occurrences
@@ -55,6 +57,7 @@
 - [ ] spatial cross-validation
 - [x] PR and ROC curves
 - [ ] calibration
+- [ ] spatial prediction
 
 ### Test models
 - [ ] Fauxcurrences

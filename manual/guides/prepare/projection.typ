@@ -65,6 +65,8 @@ We can check that the layer has been projected:
   ```
 ]
 
+The `interpolate` method can be used with the initial layer projection but a different target size, which may be useful to ensure that two layers become compatible.
+
 = Reprojection of occurrence data
 
 Occurrences can be reprojected in the same way:

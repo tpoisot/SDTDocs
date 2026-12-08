@@ -40,7 +40,7 @@
 - [x] Polygon operations
 - [x] Zonal statistics
 - [x] Tessellation
-- [ ] Masking with polygons
+- [x] Masking with polygons
 
 ### Prepare occurrence and training data
 - [ ] Layers and occurrences

@@ -17,7 +17,13 @@
       #if empty {
         html.elem("div", attrs: (
           "class": "docstring-text",
-        ))[_This docstring is currently empty_. This may be because the method is automatically generated and a more specific documentation exists, or because we have not written the docstring yet.]
+        ))[
+          #if kind == "constructor" {
+            [*This constructor is undocumented*. It is very likely that the arguments required to use it, as well as any relevant information, are given in the documentation of the type it constructs.]
+          } else {
+            [*This docstring is currently empty*. This may be because the method is automatically generated and a more specific documentation exists, or because we have not written the docstring yet.]
+          }
+        ]
       } else {
         html.elem("div", attrs: ("class": "docstring-text"))[#body]
       }

@@ -124,16 +124,16 @@ At this point, we have our occurrences data in hands, and are ready to start the
 
 = Preparing raster data
 
-Before we jump into modeling, we will collect information about the environment for our study area. We start by defining a raster data provider, here the WorldClim2 BioClim variables #cite(<fick17world>).
+Before we jump into modeling, we will collect information about the environment for our study area. We start by defining a raster data provider, here the CHELSA v. 2 BioClim variables #cite(<karg17clima>).
 
 ```julia
-rasterdata = RasterData(WorldClim2, BioClim)
+rasterdata = RasterData(CHELSA2, BioClim)
 ```
 
 Retrieving all of the layers is simple, and we also specify the spatial resolution, in minutes of arc.
 
 ```julia
-climate = Vector{SDMLayer{Float32}}(rasterdata, mx; resolution=5.0)
+climate = Vector{SDMLayer{Float32}}(rasterdata, mx)
 mask!(climate, mx)
 ```
 
@@ -326,10 +326,10 @@ There is quite a lot more information we could extract from this model. For now,
 
 = Retrieving future climate data
 
-Getting information about future climates requires at least to specify the projection we want. Here, we will look at SSP2-RCP4.5 under the EC-Earth3-Veg GCM.
+Getting information about future climates requires at least to specify the projection we want. Here, we will look at SSP1-RCP2.6 under the GFDL-ESM4 GCM.
 
 ```julia
-proj = Projection(SSP245, EC_Earth3_Veg)
+proj = Projection(SSP126, GFDL_ESM4)
 ```
 
 Actually getting the layers is very similar to the current climate data, and we simply provide an additional argument (the projection), as well as the timespan for which we want the data.
@@ -337,8 +337,7 @@ Actually getting the layers is very similar to the current climate data, and we 
 ```julia
 future = Vector{SDMLayer{Float32}}(
   rasterdata, proj, mx;
-  timespan = Dates.Year(2061) => Dates.Year(2080),
-  resolution = 5.0
+  timespan = Dates.Year(2041) => Dates.Year(2070)
 )
 mask!(future, mx)
 ```
@@ -353,8 +352,8 @@ This will generate @fig-first-model-future-prediction, which uses the same color
 
 #calepin.chunk(
   label: "fig-first-model-future-prediction",
-  fig-caption: [Projected distribution of _Hypomyces lactifluorum_ under future climate conditions (2061-2080) using the SSP2-RCP4.5 emissions scenario and EC-Earth3-Veg global climate model. The comparison with present-day predictions reveals shifts in suitable habitat distribution in response to anticipated climate change.],
-  fig-alt-text: "Heat map of Mexico showing projected future (2070) model predictions with color gradient indicating species presence probability",
+  fig-caption: [Projected distribution of _Hypomyces lactifluorum_ under future climate conditions (2041-2070) using the SSP1-RCP2.6 emissions scenario and GFDL-ESM4 global climate model. The comparison with present-day predictions reveals shifts in suitable habitat distribution in response to anticipated climate change.],
+  fig-alt-text: "Heat map of Mexico showing projected future (2041-2070) model predictions with color gradient indicating species presence probability",
   fig-device-format: "png",
 )[
 ```julia
@@ -397,7 +396,7 @@ gl = gainloss(
 
 This returns a layer with three possible values: `-1` is range lost, `0` is range kept, and `1` is range gained. All other pixels are hidden, so we only see the area that was covered by the range at at least one of the timepoints.
 
-In @fig-first-model-gainloss, we look at the contraction in the habitat (in orange), when compared to what is kept (black), and gained (teal, if there were any habitat gains).
+In @fig-first-model-gainloss, we look at the contraction in the habitat (in orange), when compared to what is kept (black), and gained (teal).
 
 #calepin.chunk(
   label: "fig-first-model-gainloss",
@@ -434,14 +433,14 @@ In order to estimate the area that undergoes change, or remains constant, we wil
 
 ```julia
 lost_area = cellarea(nodata(gl .< 0, false))
-kept_area = cellarea(nodata(gl .== 0, false))
+current_area = cellarea(nodata(current_range, false))
 ```
 
 We can use the `byzone` function to apply some operation (here, the sum) to our layers, within the regions, as accessed by some property. This last element is important, as the bioregion data have additional properties that we may want to use for calculations.
 
 ```julia
-total_lost = byzone(sum, lost_area, bioregions, "Name")
-total_kept = byzone(sum, kept_area, bioregions, "Name")
+lost_surface = byzone(sum, lost_area, bioregions, "Name")
+current_surface = byzone(sum, current_area, bioregions, "Name")
 ```
 
 All that is left to do is a little bit of dictionary creation, in order to btain the proportion of the habitat that is expected to be lost across the ecoregions in which the species was initially predicted to be present:
@@ -449,7 +448,7 @@ All that is left to do is a little bit of dictionary creation, in order to btain
 ```julia
 fraction_lost = Dict{String,Float64}()
 for region in keys(total_kept)
-    is_lost = total_lost[region] / (total_kept[region] + total_lost[region])
+    is_lost = lost_surface[region] / current_surface[region]
     if !isnan(is_lost)
         fraction_lost[region] = is_lost
     end
@@ -457,7 +456,7 @@ end
 fraction_lost
 ```
 
-And on this distressing piece of information, so ends our tutorial.
+And so ends our tutorial!
 
 = What next?
 

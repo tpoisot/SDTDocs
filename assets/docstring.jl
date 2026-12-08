@@ -149,6 +149,8 @@ _extract_doc_parts(x) = (nothing, Markdown.parse(string(x)))
 function _md_to_typst_body(md::Markdown.MD)
     isempty(md.content) && return "empty docstring"
     raw_md = Markdown.plain(md)
+    # This line is important so that Calepin does not attempt to render something that is included _after_ the compilation
+    raw_md = replace(raw_md, "```julia" => "```")
     ast = parser(raw_md)
     return strip(CommonMark.typst(ast))
 end

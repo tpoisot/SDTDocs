@@ -35,7 +35,7 @@ We can check that this polygon is larger than the area we want, in @fig-polymask
 We can now mask this layer according to the polygon.
 
 ```julia
-mask!(layer, POL)
+mask!(layer, aoi)
 ```
 
 The outcome is in @fig-polymask-masked. Note that we are using a mutating operation, but there is a version (`mask`) that returns a masked copy. Importantly, `mask` and `mask!` also work on vectors of layers.

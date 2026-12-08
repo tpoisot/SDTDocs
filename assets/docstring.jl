@@ -157,11 +157,25 @@ function format_method_sig(m::Method)
     return sprint(show, m) |> s -> replace(s, r"\s+@\s+.*$" => "")
 end
 
+function _clean_prototype(prototype::AbstractString)
+    # We need to check whether the prototype contains `var"#\d\d"`
+    matches = findall(r"var\"\#s\d+\"", prototype)
+    if !isempty(matches)
+        letters = reduce(*, collect('A':'Z'))
+        temp_types = unique([prototype[match] for match in matches])
+        for (i, r) in enumerate(temp_types)
+            prototype = replace(prototype, r => letters[i])
+        end
+    end
+    # We return here
+    return prototype
+end
+
 function _entry_from_docstr(docstr, fallback_sig::String, kind_str::String, exported::Bool, pkg::String)
     btype = _format_binding_type(kind_str, exported)
     if docstr === nothing
         return (
-            prototype=fallback_sig,
+            prototype=_clean_prototype(fallback_sig),
             body="empty docstring",
             binding_type=btype,
             exported=exported,
@@ -179,7 +193,7 @@ function _entry_from_docstr(docstr, fallback_sig::String, kind_str::String, expo
     title = (sig_from_doc === nothing || isempty(sig_from_doc)) ? fallback_sig : sig_from_doc
 
     return (
-        prototype=title,
+        prototype=_clean_prototype(title),
         body=_md_to_typst_body(body_md),
         binding_type=btype,
         exported=exported,
@@ -203,7 +217,7 @@ function doc_info(m::Method; include_type_doc::Bool=false)
     empty = doc === nothing
 
     return (
-        prototype=title,
+        prototype=_clean_prototype(title),
         body=_md_to_typst_body(body_md),
         binding_type=btype,
         exported=exported,
@@ -382,7 +396,7 @@ end
 
 function format_docstring_typst(infos::Tuple)
     template = String(read(joinpath(dirname(Base.active_project()), "assets", "docstring-template.typ")))
-    infos = sort([infos...], by = (x) -> x.empty)
+    infos = sort([infos...], by=(x) -> x.empty)
     docstrings = (format_docstring_typst(i) for i in infos)
     println(template * "\n" * join(docstrings, "\n\n"))
 end

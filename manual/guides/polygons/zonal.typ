@@ -59,7 +59,8 @@ This information is visualized in @fig-zonal-mosaic.
 #calepin.chunk(
   label: "fig-zonal-mosaic",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Mosaic of mean cultivated vegetation coverage aggregated by ecoregion across Namibia and Botswana. Each ecoregion polygon is colored according to the average proportion of cultivated and managed vegetation within its boundaries (green color gradient). The black polygon boundaries delineate individual ecoregions from the `Resolve` dataset, allowing visualization of vegetation patterns across distinct ecological zones.],
+  fig-alt-text: "Heat map showing zones with green color gradient and black ecoregion boundary lines",
 )[
 ```julia
 f = Figure()

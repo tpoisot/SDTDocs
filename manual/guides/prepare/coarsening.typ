@@ -40,7 +40,8 @@ New pixels for which at least of the cells had a value will also have a value in
 #calepin.chunk(
   label: "fig-coarsen",
   fig-device-format: "png",
-  fig-caption: [TK.],
+  fig-caption: [Coarsened temperature layer aggregated to lower resolution.],
+  fig-alt-text: "Heat map showing coarsened temperature data with red to yellow color gradient and grey boundary lines",
 )[
   ```julia
   f = Figure()

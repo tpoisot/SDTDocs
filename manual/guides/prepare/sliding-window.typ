@@ -41,7 +41,8 @@ Note that the size of the output layer is the same as the input layer, because e
 #calepin.chunk(
   label: "fig-sliding-12km",
   fig-device-format: "png",
-  fig-caption: [TK.],
+  fig-caption: [Temperature layer smoothed using a 12km radius sliding window.],
+  fig-alt-text: "Heat map showing smoothed temperature data with magma color gradient and grey boundary lines",
 )[
   ```julia
   f = Figure()
@@ -77,7 +78,8 @@ This layer can be plotted, in @fig-sliding-12km-z, to show which locations are c
 #calepin.chunk(
   label: "fig-sliding-12km-z",
   fig-device-format: "png",
-  fig-caption: [TK.],
+  fig-caption: [Z-score normalized temperature based on sliding window statistics.],
+  fig-alt-text: "Heat map showing z-score normalized temperature with diverging color gradient and grey boundary lines",
 )[
   ```julia
   f = Figure()

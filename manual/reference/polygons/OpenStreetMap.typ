@@ -36,7 +36,8 @@ uniqueproperties(osmpol)
 #calepin.chunk(
   label: "fig-osm-alps",
   fig-device-format: "png",
-  fig-caption: [Overview of the Alps region as retrieved from `OpenStreetMap`.]
+  fig-caption: [Mountain range boundaries retrieved from `OpenStreetMap` polygon data for the Alps region. The polygon boundary is shown in red overlaid on the landmass background (grey).],
+  fig-alt-text: "Map showing the Alps region boundary in red with landmass in grey retrieved from OpenStreetMap data",
 )[
 ```julia
 f = Figure()
@@ -70,7 +71,8 @@ It is _very important_ to note that the polygons are returned _including territo
 #calepin.chunk(
   label: "fig-osm-malaysia-raw",
   fig-device-format: "png",
-  fig-caption: [Polygon returned by `OpenStreetMap` for the country of Malaysia, showing that the territorial waters are included.]
+  fig-caption: [Political boundary of Malaysia as obtained directly from `OpenStreetMap`, showing that territorial waters and maritime claims are included in the polygon geometry.],
+  fig-alt-text: "Map showing Malaysia's polygon boundary in red from OpenStreetMap including both land and territorial waters",
 )[
 ```julia
 f = Figure()
@@ -88,7 +90,8 @@ As usual, we can intersect these polygons with other sources of information (her
 #calepin.chunk(
   label: "fig-osm-malaysia-clipped",
   fig-device-format: "png",
-  fig-caption: [Polygon from @fig-osm-malaysia-raw, but clipped with the `NaturalEarth` landmass data to remove the territorial waters.]
+  fig-caption: [Malaysia's political boundary after clipping to the natural landmass derived from the Natural Earth dataset. The red solid line shows the resulting terrestrial boundary, while the dashed line indicates the original extent of territorial waters that were removed.],
+  fig-alt-text: "Map showing Malaysia's polygon clipped to only landmass with red solid boundary and dashed outline showing territorial waters removed",
 )[
 ```julia
 f = Figure()

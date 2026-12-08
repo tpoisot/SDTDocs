@@ -1,17 +1,26 @@
 #let target = sys.inputs.at("calepin-target", default: "paged")
 
-#let docstring(title: [TITLE], body, kind: none, package: none, source: none, exported: true) = [
+#let docstring(title: [TITLE], body, kind: none, package: none, source: none, empty: false, exported: true) = [
   #if target == "html" [
     #let export-class = if exported { "exported" } else { "unexported" }
+    #let kind-class = if kind != none { kind } else { "kind-unknown" }
     #let kind-slug = if kind != none {
       "docstring-" + lower(str(kind).trim().replace(" ", "-"))
     } else {
       none
     }
 
-    #html.elem("details", attrs: ("class": "docstring " + export-class))[
+    #let empty-class = if empty { "without-docstring" } else { "with-docstring" }
+
+    #html.elem("details", attrs: ("class": "docstring " + export-class + " " + empty-class + " " + kind-class))[
       #html.elem("summary")[#title]
-      #html.elem("div", attrs: ("class": "docstring-text"))[#body]
+      #if empty {
+        html.elem("div", attrs: (
+          "class": "docstring-text",
+        ))[_This docstring is currently empty_. This may be because the method is automatically generated and a more specific documentation exists, or because we have not written the docstring yet.]
+      } else {
+        html.elem("div", attrs: ("class": "docstring-text"))[#body]
+      }
       #if kind != none or package != none or source != none [
         #html.elem("div", attrs: ("class": "docstring-meta"))[
           #if kind != none [
@@ -22,7 +31,12 @@
             #html.elem("span", attrs: ("class": "docstring-package"))[#package]
           ]
           #if source != none [
-            #html.elem("a", attrs: ("href": source, "target": "_blank", "rel": "noopener noreferrer", "class": "docstring-source"))[source]
+            #html.elem("a", attrs: (
+              "href": source,
+              "target": "_blank",
+              "rel": "noopener noreferrer",
+              "class": "docstring-source",
+            ))[source]
           ]
         ]
       ]

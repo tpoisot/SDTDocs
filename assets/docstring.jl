@@ -167,6 +167,7 @@ function _entry_from_docstr(docstr, fallback_sig::String, kind_str::String, expo
             exported=exported,
             package=pkg,
             source_path=nothing,
+            empty=true
         )
     end
     path = get(docstr.data, :path, nothing)
@@ -184,6 +185,7 @@ function _entry_from_docstr(docstr, fallback_sig::String, kind_str::String, expo
         exported=exported,
         package=pkg,
         source_path=src,
+        empty=false
     )
 end
 
@@ -198,6 +200,8 @@ function doc_info(m::Method; include_type_doc::Bool=false)
     sig_from_doc, body_md = doc === nothing ? (nothing, Markdown.MD()) : _extract_doc_parts(doc)
     title = (sig_from_doc === nothing || isempty(sig_from_doc)) ? fallback_sig : sig_from_doc
 
+    empty = doc === nothing
+
     return (
         prototype=title,
         body=_md_to_typst_body(body_md),
@@ -205,6 +209,7 @@ function doc_info(m::Method; include_type_doc::Bool=false)
         exported=exported,
         package=pkg,
         source_path=src,
+        empty=empty
     )
 end
 
@@ -335,6 +340,18 @@ function doc_info(name::AbstractString; exported_only::Bool=false)
     return doc_info(sym; exported_only=exported_only)
 end
 
+function sanitize_source(infos)
+    root = "https://github.com/PoisotLab/SpeciesDistributionToolkit.jl/blob/main/"
+    if infos.package != "SpeciesDistributionToolkit"
+        root *= "$(infos.package)/"
+    end
+    root *= "src/"
+    _, stem = split(infos.source_path, Regex("/$(infos.package)/\\w+/src/"))
+    stem, line_number = split(stem, ':')
+    root *= "$(stem)#L$(line_number)"
+    return root
+end
+
 function format_docstring_typst(info::NamedTuple)
     safe_title = replace(info.prototype, "\"" => "\\\"")
     cleaned_output = info.body
@@ -343,7 +360,8 @@ function format_docstring_typst(info::NamedTuple)
     safe_source = if isnothing(info.source_path)
         ""
     else
-        replace(string(info.source_path), "\"" => "\\\"")
+        url = sanitize_source(info)
+        replace(url, "\"" => "\\\"")
     end
 
     kind_val = if hasproperty(info, :kind) && !isnothing(info.kind)
@@ -355,15 +373,18 @@ function format_docstring_typst(info::NamedTuple)
     end
 
     kind_arg = isnothing(kind_val) ? "kind: none" : "kind: \"$(replace(kind_val, "\"" => "\\\""))\""
+    empty_arg = info.empty ? "empty: true" : "empty: false"
     exported_arg = "exported: $(info.exported)"
     source_arg = isempty(safe_source) ? "" : ", source: \"$(safe_source)\""
 
-    return "#docstring(title: [$(safe_title)], $(kind_arg), $(exported_arg), package: [$(safe_pkg)]$(source_arg))[$(cleaned_output)]"
+    return "#docstring(title: [$(safe_title)], $(kind_arg), $(exported_arg), $(empty_arg), package: [$(safe_pkg)]$(source_arg))[$(cleaned_output)]"
 end
 
 function format_docstring_typst(infos::Tuple)
     template = String(read(joinpath(dirname(Base.active_project()), "assets", "docstring-template.typ")))
-    println(template * "\n" * join((format_docstring_typst(i) for i in infos), "\n\n"))
+    infos = sort([infos...], by = (x) -> x.empty)
+    docstrings = (format_docstring_typst(i) for i in infos)
+    println(template * "\n" * join(docstrings, "\n\n"))
 end
 
 docstring(target; kwargs...) = format_docstring_typst(doc_info(target; kwargs...))

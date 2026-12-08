@@ -21,6 +21,16 @@ details.docstring summary {
     border-radius: var(--radius);
 }
 
+
+details.without-docstring {
+    border-style: dotted;
+}
+
+details.without-docstring summary {
+    background-color: color-mix(in srgb, var(--color-muted) 1%, transparent);
+    color: var(--color-muted);
+}
+
 details.docstring[open] summary {
     margin-bottom: 1rem;
     border-radius: var(--radius) var(--radius) 0 0;
@@ -62,6 +72,10 @@ details.docstring[open] summary::before {
     margin-top: 0;
 }
 
+.without-docstring .docstring-text {
+    color: var(--color-semi);
+}
+
 .docstring .docstring-text code {
     font-weight: 400;
 }
@@ -79,6 +93,10 @@ details.docstring[open] summary::before {
     background-color: color-mix(in oklab, var(--color-border) 5%, var(--surface-background) 90%);
     border-top: 1px solid var(--color-border);
     border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.without-docstring .docstring-meta {
+    border-top-style: dotted;
 }
 
 .docstring .docstring-meta i,

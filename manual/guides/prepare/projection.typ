@@ -53,7 +53,8 @@ We can check that the layer has been projected:
 #calepin.chunk(
   label: "fig-oregon-projection",
   fig-device-format: "png",
-  fig-caption: [TK.],
+  fig-caption: [Reprojected environmental layer for Oregon.],
+  fig-alt-text: "Heat map showing environmental data layer reprojected to a local coordinate system",
 )[
   ```julia
   heatmap(P)
@@ -79,7 +80,8 @@ All polygon objects are accepted by `reproject`:
 #calepin.chunk(
   label: "fig-oregon-projection-full",
   fig-device-format: "png",
-  fig-caption: [TK.],
+  fig-caption: [Reprojected environmental layer with occurrence points and landmass boundary.],
+  fig-alt-text: "Heat map showing reprojected environmental data with black dots for occurrence points and black lines for landmass",
 )[
   ```julia
   f = Figure()

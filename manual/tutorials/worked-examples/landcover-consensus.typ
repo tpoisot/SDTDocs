@@ -93,7 +93,8 @@ We can now create our plot:
 #calepin.chunk(
   label: "fig-consensus-landcover",
   fig-device-format: "png",
-  fig-caption: [Consensus landcover map for the Alps, generated from the `EarthEnv` landcover data.]
+  fig-caption: [Consensus landcover classification for the Alps region synthesized from the `EarthEnv` landcover dataset.],
+  fig-alt-text: "Heat map showing different landcover types across the Alps region with color gradient representing different categories",
 )[
 ```julia
 fig = Figure(; size = (900, 700))

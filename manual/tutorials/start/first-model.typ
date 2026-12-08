@@ -191,7 +191,8 @@ When a model has georefenced information, we can plot it directly. This is very 
 
 #calepin.chunk(
   label: "fig-first-model-scatter",
-  fig-caption: [Overview of the model training instances, with presences in green, and pseudo-absences in grey.],
+  fig-caption: [Spatial distribution of model training instances for _Hypomyces lactifluorum_ (lobster mushroom) in Mexico. Green dots represent presence locations from GBIF observations, while grey dots indicate pseudo-absence locations generated from the background distribution. The study area boundary is shown in black dashed lines.],
+  fig-alt-text: "Map of Mexico showing model training instances with green dots for presences and grey dots for pseudo-absences",
   fig-device-format: "png",
 )[
 ```julia
@@ -277,7 +278,8 @@ We can generate an explanation of the effect of this variable on the model, in o
 
 #calepin.chunk(
   label: "fig-first-model-explanation",
-  fig-caption: [Partial dependence of the model prediction to the most important variable.],
+  fig-caption: [Partial dependence plot showing the marginal effect of the most influential environmental variable on model predictions. This visualization demonstrates how the model scores changes across the range of this variable.],
+  fig-alt-text: "Line plot showing how the model's prediction varies with the most important environmental variable",
   fig-device-format: "png",
 )[
 ```julia
@@ -304,7 +306,8 @@ Without a `threshold` argument, this will return the predicted range, but we can
 
 #calepin.chunk(
   label: "fig-first-model-spatial-prediction",
-  fig-caption: [Prediction of the model in space, after selection of variables. Higher values indicate a higher score associated to the presence of the species.],
+  fig-caption: [Predicted species distribution for _Hypomyces lactifluorum_ in Mexico based on the trained logistic regression model with selected environmental variables. Warmer colors (yellow-orange) indicate higher predicted suitability for species presence, while cooler colors indicate lower suitability. The species' known range is concentrated in central and southern Mexico, with high suitability in mountainous regions.],
+  fig-alt-text: "Heat map of Mexico showing model predictions with color gradient from low to high probability of species presence",
   fig-device-format: "png",
 )[
 ```julia
@@ -350,7 +353,8 @@ This will generate @fig-first-model-future-prediction, which uses the same color
 
 #calepin.chunk(
   label: "fig-first-model-future-prediction",
-  fig-caption: [Future prediction of the model in space (SSP2-RCP4.5 around 2070), after selection of variables. Higher values indicate a higher score associated to the presence of the species.],
+  fig-caption: [Projected distribution of _Hypomyces lactifluorum_ under future climate conditions (2061-2080) using the SSP2-RCP4.5 emissions scenario and EC-Earth3-Veg global climate model. The comparison with present-day predictions reveals shifts in suitable habitat distribution in response to anticipated climate change.],
+  fig-alt-text: "Heat map of Mexico showing projected future (2070) model predictions with color gradient indicating species presence probability",
   fig-device-format: "png",
 )[
 ```julia
@@ -397,7 +401,8 @@ In @fig-first-model-gainloss, we look at the contraction in the habitat (in oran
 
 #calepin.chunk(
   label: "fig-first-model-gainloss",
-  fig-caption: [Gain (teal), loss (orange), and maintenance (black) of habitat between the current and future predicted ranges.],
+  fig-caption: [Range dynamics of _Hypomyces lactifluorum_ between current and projected future climate conditions. Black areas represent stable habitat where suitable conditions persist across both time periods. Orange areas indicate range contraction or loss of suitable habitat.],
+  fig-alt-text: "Map of Mexico showing habitat changes with orange areas for loss, black for maintained habitat, and teal for gained habitat",
   fig-device-format: "png",
 )[
 ```julia

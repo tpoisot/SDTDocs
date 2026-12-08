@@ -57,7 +57,8 @@ We can have a little look at this dataset by checking the density of the values 
 #calepin.chunk(
   label: "fig-distribution-precipitation",
   fig-device-format: "png",
-  fig-caption: [Consensus landcover map for the Alps, generated from the `EarthEnv` landcover data.]
+  fig-caption: [Distribution of historical annual precipitation values across the Laurentides region.],
+  fig-alt-text: "Histogram showing the distribution of precipitation values across the study area with grey colored bars",
 )[
 ```julia
 f, ax, plt = hist(
@@ -144,7 +145,8 @@ Because we have stored the information about the smallest possible distance dire
 #calepin.chunk(
   label: "fig-euclidean-novelty",
   fig-device-format: "png",
-  fig-caption: [Consensus landcover map for the Alps, generated from the `EarthEnv` landcover data.]
+  fig-caption: [Climate novelty index across the Laurentides region, computed as Euclidean distance from historical climate conditions (1979–2010) to the nearest climate state in GFDL-ESM4 projections under SSP3-7.0 by 2081–2100. Larger values indicate areas where future climate conditions will be more dissimilar from the recent past.],
+  fig-alt-text: "Heat map showing climate novelty index for the Alps region with color gradient and black boundary line",
 )[
 ```julia
 fig, ax, hm = heatmap(

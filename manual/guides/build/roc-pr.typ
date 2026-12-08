@@ -29,7 +29,8 @@ The PR and ROC curves themselves are presented in @fig-pr-roc.
 #calepin.chunk(
   label: "fig-pr-roc",
   fig-device-format: "png",
-  fig-caption: [ROC (left) and PR (right) curves.],
+  fig-caption: [Comparison of model performance evaluation metrics averaged across all cross-validation folds. The receiver operating characteristic (ROC) curve (left) plots true positive rate against false positive rate across decision thresholds. The precision-recall (PR) curve (right) is often more informative for imbalanced datasets and displays precision against recall. Both curves indicate strong model performance with area under curve values approaching unity.],
+  fig-alt-text: "Two side-by-side curves showing model performance: ROC curve on left and Precision-Recall curve on right",
 )[
 ```julia
 f = Figure()
@@ -56,7 +57,8 @@ This is the curve averaged across all folds, but of course one can produce the c
 #calepin.chunk(
   label: "fig-pr-roc-split",
   fig-device-format: "png",
-  fig-caption: [ROC (left) and PR (right) curves.],
+  fig-caption: [Performance evaluation curves stratified by individual cross-validation folds to assess model stability across data partitions. Each grey line represents a single fold's ROC or PR curve, with the variation among lines indicating the consistency of model performance. The overlap and clustering of curves demonstrates robust performance across different training-validation splits.],
+  fig-alt-text: "Side-by-side curves showing model performance across multiple cross-validation folds with grey lines for each fold",
 )[
 ```julia
 f = Figure()

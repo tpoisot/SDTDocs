@@ -36,7 +36,8 @@ Note that the first argument is a STAC asset, but the usual keywords arguments t
 #calepin.chunk(
   label: "fig-gbif-hexbin",
   fig-device-format: "png",
-  fig-caption: [TK],
+  fig-caption: [Environmental layer from STAC catalogue with area of interest boundary.],
+  fig-alt-text: "Heat map showing environmental layer from STAC data with tempo color gradient and black boundary line",
 )[
 ```julia
 f = Figure()

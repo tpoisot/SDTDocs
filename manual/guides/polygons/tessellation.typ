@@ -61,7 +61,8 @@ Note here that the tesselation is returned as a `FeatureCollection`, so plotting
 #calepin.chunk(
   label: "fig-tessellation-first",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Tessellation of Switzerland using hexagonal tiles with a nominal radius of approximately 17.5 km (equivalent to 300 km² area per hexagon). The green polygons overlay the Swiss boundary (black line) within the broader European context (grey boundaries). This default hexagonal tessellation demonstrates complete spatial coverage where tiles remain aligned with their flat side horizontal orientation.],
+  fig-alt-text: "Map showing a polygon tessellated into tiles with green overlay and boundaries",
 )[
   ```julia
   f = Figure()
@@ -85,7 +86,8 @@ The distance given as the second argument to `tessellate` is handled in the same
 #calepin.chunk(
   label: "fig-tessellation-squares",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Square tessellation of Switzerland using the same 300 km² area per tile as the hexagonal example. The square tiles (shown in green) provide an alternative geometric approach that often simplifies certain analyses. Comparison with the hexagonal tessellation illustrates how different tile geometries maintain identical area coverage while affecting boundary adjacency relationships.],
+  fig-alt-text: "Map showing a polygon tessellated into square tiles with green overlay",
 )[
   ```julia
   T = tessellate(pol, r; tile = :squares)
@@ -114,7 +116,8 @@ The output is now given in @fig-tessellation-proj. Note that the coordinates are
 #calepin.chunk(
   label: "fig-tessellation-proj",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Square tessellation of Switzerland generated using an equal-area projection (EPSG:2056, Swiss LV95). Using a projection appropriate to the region ensures that tile sizes maintain consistent actual ground area. This approach is particularly important for analyses requiring accurate spatial representation in regions where distortion at standard projections becomes problematic.],
+  fig-alt-text: "Map showing tessellated polygon tiles with green coloring on projected geometry",
 )[
   ```julia
   f = Figure()
@@ -140,7 +143,8 @@ All tessellations are returned as a `FeatureCollection` with different propertie
 #calepin.chunk(
   label: "fig-tessellation-centroids",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Tessellation of Switzerland showing the centroid location (green dots) for each hexagonal tile. The centroid position is automatically calculated as the geometric center of mass for each polygon. These centroids are essential reference points for zonal statistics, allowing efficient aggregation of environmental or occurrence data to tile-based summaries.],
+  fig-alt-text: "Map showing tessellated polygon with green dots marking the centroid of each tile",
 )[
   ```julia
   centroids = uniqueproperties(T)["__centroid"]
@@ -166,7 +170,8 @@ This value is stored in the `"__cells"` property. This information is extremely 
 #calepin.chunk(
   label: "fig-tessellation-cells",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Tessellation of Switzerland based on temperature layer data, with each hexagonal tile colored according to the number of raster cells it contains. Tiles generated from layer data automatically include a cell count property, as tiles extend beyond the layer boundary to ensure complete coverage. This visualization reveals spatial variation in cell density influenced by both tile geometry and underlying raster resolution.],
+  fig-alt-text: "Map showing tessellated polygon with individual cells outlined",
 )[
   ```julia
   f = Figure()
@@ -201,7 +206,8 @@ When generated from a collection of occurrences, the tiles wil get a `"__presenc
 #calepin.chunk(
   label: "fig-tessellation-presences",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Hexagonal tessellation of Switzerland colored by species occurrence counts in each tile. The tessellation was generated from GBIF occurrence records, with each tile receiving automatic properties for presence counts (shown here) and absence counts. The spatial variation in green coloring reflects sampling intensity and species distribution patterns across the study area.],
+  fig-alt-text: "Map showing tessellated hexagons with color representing presence counts in each tile",
 )[
   ```julia
   f = Figure()
@@ -246,7 +252,8 @@ In @fig-tessellation-keeprelevant, we overlay the original tessellation with the
 #calepin.chunk(
   label: "fig-tessellation-keeprelevant",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Refined tessellation showing only tiles that contain at least one occurrence record, displayed with a green color gradient representing presence counts. The green outline shows the original complete tessellation, while the colored hexagons represent tiles retained by the keeprelevant operation. This filtering approach produces a sparse tessellation optimized for analysis of specific occurrence datasets.],
+  fig-alt-text: "Map showing original tessellation overlay with selected tiles containing at least one occurrence highlighted",
 )[
   ```julia
   f = Figure()
@@ -284,7 +291,8 @@ In @fig-tessellation-zonal, we show the average temperature within each tile.
 #calepin.chunk(
   label: "fig-tessellation-zonal",
   fig-device-format: "png",
-  fig-caption: [Result of intersecting multiple polygons.],
+  fig-caption: [Zonal statistics summary of mean temperature values aggregated to each square tile across Switzerland. The heatmap displays temperature estimates for each tessellation unit, computed using the mosaic function that applies a statistical function (mean) to raster data grouped by tessellation polygons. This approach enables efficient spatial aggregation of continuous environmental variables for downstream analyses.],
+  fig-alt-text: "Heat map showing tessellated squares with color representing average temperature values in each tile",
 )[
   ```julia
   f = Figure()

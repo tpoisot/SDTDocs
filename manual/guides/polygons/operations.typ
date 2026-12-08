@@ -28,6 +28,7 @@ In @fig-polygon-add, we can see the output of this operation:
   label: "fig-polygon-add",
   fig-device-format: "png",
   fig-caption: [Result of adding two polygons. Note that the limit between the two is added to the figure, but only for illustration.],
+  fig-alt-text: "Map showing two merged polygon regions in tan color with internal boundary shown as grey line",
 )[
 ```julia
 f, ax, pl = poly(tex_and_ok; color = :moccasin)
@@ -62,6 +63,7 @@ In @fig-polygon-vcat, we can see that the boundaries between the items have been
   label: "fig-polygon-vcat",
   fig-device-format: "png",
   fig-caption: [Result of merging three polygons. The boundaries between polygons are conserved.],
+  fig-alt-text: "Map showing three merged polygon regions in tan color with internal boundaries preserved and shown in orange",
 )[
 ```julia
 f, ax, pl = poly(merged; color = :moccasin)
@@ -90,6 +92,7 @@ The output is presented in @fig-polygon-subtract. Note that the addition of poly
   label: "fig-polygon-subtract",
   fig-device-format: "png",
   fig-caption: [Result of subtracting polygons.],
+  fig-alt-text: "Map showing Texas polygon in tan with two removed areas (cities) shown in grey",
 )[
 ```julia
 f, ax, pl = poly(rural_texas; color = :moccasin)
@@ -124,6 +127,7 @@ The output of this is presented in @fig-polygon-intersect.
   label: "fig-polygon-intersect",
   fig-device-format: "png",
   fig-caption: [Result of intersecting multiple polygons.],
+  fig-alt-text: "Map showing multiple ecoregion polygons in Texas colored with different colors and black boundary lines",
 )[
 ```julia
 c = cgrad(:batlow10, length(tx_ecoregions); categorical = true)
@@ -156,6 +160,7 @@ The output is in @fig-polygon-clip.
   label: "fig-polygon-clip",
   fig-device-format: "png",
   fig-caption: [Result of intersecting multiple polygons, then clipping to a boundingbox.],
+  fig-alt-text: "Map showing clipped ecoregion polygons in Texas with different colors within a bounded area",
 )[
 ```julia
 c = cgrad(:batlow10, length(tx_clip); categorical = true)

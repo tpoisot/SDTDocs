@@ -44,7 +44,8 @@ We can make a map with a subset of these observations:
 #calepin.chunk(
   label: "fig-gbif-hexbin",
   fig-device-format: "png",
-  fig-caption: [TK],
+  fig-caption: [Hexagonal binning visualization of _Procyon lotor_ occurrences from GBIF.],
+  fig-alt-text: "Hexagonal binned density map showing distribution of raccoon occurrence records with log-scale color mapping",
 )[
   ```julia
   coast = getpolygon(PolygonData(NaturalEarth, Land))

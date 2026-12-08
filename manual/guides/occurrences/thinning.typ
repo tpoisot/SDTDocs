@@ -24,7 +24,8 @@ In @fig-thin-diagnostic, we can see that the observations are _very_ clustered, 
 #calepin.chunk(
   label: "fig-thin-diagnostic",
   fig-device-format: "png",
-  fig-caption: [Result of adding two polygons. Note that the limit between the two is added to the figure, but only for illustration.],
+  fig-caption: [Spatial distribution of sasquatch sightings across the continental United States showing extreme spatial clustering. Dark green points indicate individual occurrence records, while the grey boundary delineates the study area polygon. The highly non-random aggregation of observations suggests pronounced sampling bias that necessitates spatial thinning to reduce spatial autocorrelation.],
+  fig-alt-text: "Map showing dense clustering of occurrence points before spatial thinning",
 )[
 ```julia
 f = Figure(; size=(600, 300))
@@ -52,7 +53,8 @@ The points we get after this step should respect the spatial structure of the da
 #calepin.chunk(
   label: "fig-thin-final",
   fig-device-format: "png",
-  fig-caption: [Result of adding two polygons. Note that the limit between the two is added to the figure, but only for illustration.],
+  fig-caption: [Comparison of sasquatch occurrence data before and after spatial thinning with a 60 km distance threshold. Light grey points represent the original approx. 2000 spatially clustered observations, while dark green points show the resulting approx. 150 thinned records where no two occurrences fall within 60 km of each other. This reduction substantially decreases spatial autocorrelation while preserving the overall geographic pattern of sightings. It also results in a lighter model.],
+  fig-alt-text: "Map showing original dense occurrences in grey and thinned subset in dark green after applying spatial filtering",
 )[
 ```julia
 f = Figure(; size=(600, 300))

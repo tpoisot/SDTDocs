@@ -4,6 +4,7 @@
 #set document(title: [Occurrence data from GBIF])
 #show: usecase.with(
   related: (
+    "GBIF.download",
     "taxon",
     "occurrences",
     "occurrences!",

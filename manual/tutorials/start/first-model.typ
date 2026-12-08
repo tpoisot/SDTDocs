@@ -447,7 +447,7 @@ All that is left to do is a little bit of dictionary creation, in order to btain
 
 ```julia
 fraction_lost = Dict{String,Float64}()
-for region in keys(total_kept)
+for region in keys(current_surface)
     is_lost = lost_surface[region] / current_surface[region]
     if !isnan(is_lost)
         fraction_lost[region] = is_lost

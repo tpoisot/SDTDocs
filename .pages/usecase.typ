@@ -46,7 +46,6 @@
     ),
     CairoMakie=(; px_per_unit=3),
   );
-
   ```
 
   title()

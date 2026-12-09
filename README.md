@@ -47,6 +47,7 @@
 - [ ] Pseudo-absences
 - [x] Spatial thinning
 - [ ] Occurrences from layers
+- [ ] Adding extra variables (layer stack prepation / tick-deer use case)
 
 ### Build and validate models
 - [ ] Pipeline

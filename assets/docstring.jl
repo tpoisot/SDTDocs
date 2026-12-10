@@ -424,8 +424,7 @@ function docstring(target; level=2, kwargs...)
         template *= "="^level * " $(cln)\n\n"
     end
     template *= format_docstring_typst(doc_info(target; kwargs...))
-    #println(template)
-    return nothing
+    println(template)
 end
 
 function pkgdoc(n; level=2)

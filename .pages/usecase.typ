@@ -39,8 +39,6 @@
 
     // Now we loop through everything that is listed as a related documentation, and we turn it into a typst text
     for ds in related {
-      heading(level: 2)[#raw(ds)]
-
       raw(
         "#| label: \"lst-docstring-"
           + ds

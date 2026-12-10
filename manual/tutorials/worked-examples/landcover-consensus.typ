@@ -39,7 +39,7 @@ SimpleSDMDatasets.url(dataprovider)
 
 = Downloading and masking the data
 
-We can grab all the layers in a single call, as `UInt8` data. Note that we pass the polygon as the second argument here, in which case the boundigbox will be extracted automatically.
+We can grab all the layers in a single call, as `UInt8` data. Note that we pass the polygon as the second argument here, in which case the bounding box will be extracted automatically.
 
 ```julia
 stack = Vector{SDMLayer{UInt8}}(dataprovider, aoi; layers = eachindex(landcover_types), full = false)

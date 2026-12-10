@@ -107,7 +107,7 @@ MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials
 - [ ] Datasets and polygon provider pages (existing)
 - [x] Building a new transformer
 - [x] Building a new classifier
-- [ ] Internals (existing but external)
+- [x] Internals (existing but external)
 - [ ] Cheat sheets
-- [ ] Demo datasets
+- [x] Demo datasets
 - [ ] Docstrings (by alphabetical order)

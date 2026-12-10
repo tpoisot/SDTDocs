@@ -54,3 +54,5 @@ lines!(ax, aoi, color=:black)
 current_figure()
 ```
 ]
+
+Finally, the `SDMLayer` constructor, when used this way, accepts keyword arguments like the `crs` of the layer, as well as its `x` and `y` fields. This is important if you want to ensure that the generated data can be overlaid on an actual layer with coordinates and projections.

@@ -105,7 +105,7 @@ current_figure()
 This rotation function can then be applied to the `shiftandrotate` function, in order to create a modified version of the original layer. We can now apply this transformation to the original (full resolution) data. We will start by trimming the layers to the extent of the area of interest:
 
 ```julia
-X = trim.(mask(L, aoi));
+X =[trim(l) for l in mask(L, aoi)];
 ```
 
 We now generate the shifted and rotated version:

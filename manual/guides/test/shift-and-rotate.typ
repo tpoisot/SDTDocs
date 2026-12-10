@@ -11,7 +11,6 @@
   ),
 )
 
-
 In this tutorial, we will apply the "Shift and Rotate" technique #cite(<ridd24gener>) to generate realistic maps of predictors to provide a null sample for the performance of an SDM. We will also look at the quantile mapping function, which ensures that the null sample has the exact same distribution of values compared to the original data.
 
 ```julia
@@ -101,7 +100,7 @@ current_figure()
 ```
 ]
 
-= Shift and rotatwe
+= Shift and rotate
 
 This rotation function can then be applied to the `shiftandrotate` function, in order to create a modified version of the original layer. We can now apply this transformation to the original (full resolution) data. We will start by trimming the layers to the extent of the area of interest:
 

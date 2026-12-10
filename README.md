@@ -64,7 +64,7 @@
 - [ ] Fauxcurrences
 - [ ] Virtual species
 - [ ] Neutral landscapes
-- [ ] Shift and rotate **do this one next**
+- [x] Shift and rotate
 
 ### Interpret models
 - [ ] Feature importance

@@ -83,6 +83,7 @@ We can now create our plot:
   fig-alt-text: "Heat map showing different landcover types across the Alps region with color gradient representing different categories",
 )[
 ```julia
+landcover_types = layers(RasterData(EarthEnv, LandCover))
 fig = Figure(; size = (900, 700))
 panel = Axis(
     fig[1, 1];

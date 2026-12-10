@@ -24,19 +24,19 @@ Zonal statistics require that we define a property which will be used for the ag
 uniqueproperties(ecoregions)
 ```
 
-In addition, we will grab a layer for cultivated and managed vegetation #cite(<tuan14globa>):
+In addition, we will grab a layer for cultivated and managed vegetation #cite(<tuan14globa>). This layer is coming from the #link("https://geobon.org/")[GEO BON] STAC catalogue:
 
 ```julia
-l = 7
-L = SDMLayer(RasterData(EarthEnv, LandCover), ecoregions; layer=l, full=false)
-layers(RasterData(EarthEnv, LandCover))[l]
+using STAC
+biab = STAC.Catalog("https://stac.geobon.org/")
+L = SDMLayer(olm["earthenv_landcover"].items["class_7"].assets["class_7"]; SDT.boundingbox(aoi)...)
+mask!(L, aoi)
 ```
 
-As this is a large layer, for the sake of illustration, we will coarsen it quite considerably:
+As this is a large layer, for the sake of illustration, we will coarsen it quite considerably, and put it in a regionally appropriate CRS:
 
 ```julia
-L = coarsen(Statistics.mean, L, (14, 14))
-mask!(L, ecoregions)
+L = interpolate(L; dest="EPSG:32631", newsize=(250, 250))
 ```
 
 = Polygon-aware mosaic
@@ -60,13 +60,13 @@ This information is visualized in @fig-zonal-mosaic.
   label: "fig-zonal-mosaic",
   fig-device-format: "png",
   fig-caption: [Mosaic of mean cultivated vegetation coverage aggregated by ecoregion across Namibia and Botswana. Each ecoregion polygon is colored according to the average proportion of cultivated and managed vegetation within its boundaries (green color gradient). The black polygon boundaries delineate individual ecoregions from the `Resolve` dataset, allowing visualization of vegetation patterns across distinct ecological zones.],
-  fig-alt-text: "Heat map showing zones with green color gradient and black ecoregion boundary lines",
+  fig-alt-text: "Heat map showing zones with green color gradient and black ecoregion boundary lines.",
 )[
 ```julia
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 hm = heatmap!(ax, zones, colormap=:Greens)
-lines!(ax, ecoregions, color=:black)
+lines!(ax, reproject(ecoregions, L.crs), color=:black)
 Colorbar(f[1,2], hm)
 hidespines!(ax)
 hidedecorations!(ax)

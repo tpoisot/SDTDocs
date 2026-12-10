@@ -42,7 +42,7 @@ We will interpolate it so that each cell is about 25 times as large as before, a
 At this point, we can collect the actual area that we want to replace with shifted and rotated values:
 
 ```julia
-C = trim(mask(P, aoi))
+C = SDT.trim(mask(P, aoi))
 ```
 
 The current state of our dataset is presented in @fig-snr-firstmap.
@@ -102,16 +102,16 @@ current_figure()
 
 = Shift and rotate
 
-This rotation function can then be applied to the `shiftandrotate` function, in order to create a modified version of the original layer. We can now apply this transformation to the original (full resolution) data. We will start by trimming the layers to the extent of the area of interest:
+This rotation function can then be applied to the `shiftandrotate` function, in order to create a modified version of the original layer. We can now apply this transformation to the original (full resolution) data. We will start by trimming the layer to the extent of the area of interest:
 
 ```julia
-X =[trim(l) for l in mask(L, aoi)];
+<
 ```
 
 We now generate the shifted and rotated version:
 
 ```julia
-M = shiftandrotate(X, L, 𝑹);
+M = shiftandrotate(X, L, 𝑹)
 ```
 
 We can check the version of the shifted and rotated layer in its full resolution:
@@ -127,7 +127,7 @@ f = Figure()
 ax = Axis(f[1, 1]; aspect = DataAspect())
 heatmap!(ax, P; colormap = Reverse(:batlowW), alpha = 0.5)
 lines!(ax, landmass; color = :grey50)
-hm = heatmap!(ax, M[1]; colormap = Reverse(:batlowW), colorrange = extrema(P))
+hm = heatmap!(ax, M; colormap = Reverse(:batlowW), colorrange = extrema(P))
 lines!(ax, aoi; color = :black)
 Colorbar(f[1, 2], hm; label = "Average temperature")
 current_figure()
@@ -151,7 +151,7 @@ f = Figure()
 ax = Axis(f[1, 1])
 density!(
     ax,
-    X[1];
+    X;
     label = "True values",
     color = :grey80,
     strokecolor = :black,
@@ -160,7 +160,7 @@ density!(
 )
 density!(
     ax,
-    M[1];
+    M;
     label = "Shift and rotate",
     color = :transparent,
     strokecolor = :orange,
@@ -198,7 +198,7 @@ f = Figure()
 ax = Axis(f[1, 1])
 density!(
     ax,
-    X[1];
+    X;
     label = "True values",
     color = :grey80,
     strokecolor = :black,
@@ -207,7 +207,7 @@ density!(
 )
 density!(
     ax,
-    M[1];
+    M;
     label = "Shift and rotate",
     color = :transparent,
     strokecolor = :orange,
@@ -216,7 +216,7 @@ density!(
 )
 density!(
     ax,
-    Q[1];
+    Q;
     label = "After transfer",
     color = :transparent,
     strokecolor = :red,

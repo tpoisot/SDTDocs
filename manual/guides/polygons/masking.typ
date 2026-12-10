@@ -4,16 +4,13 @@
 #set document(title: [Masking and trimming])
 #show: usecase.with(related: ("mask", "mask!", "trim"))
 
-We can use polygons to mask layers and occurrence records.
+We can use polygons to mask layers and occurrence records. We will use landcover data from the #link("https://geobon.org/")[GEO BON] STAC catalogue, specifically, the shrubland cover #cite(<tuan14globa>).
 
 ```julia
 aoi = getpolygon(PolygonData(OpenStreetMap, Places); place = "Idaho")
-provider = RasterData(EarthEnv, LandCover)
-layer = SDMLayer(
-    provider, aoi;
-    layer = "Shrubs",
-    full = false
-)
+using STAC
+biab = STAC.Catalog("https://stac.geobon.org/");
+layer = SDMLayer(olm["earthenv_landcover"].items["class_5"].assets["class_5"]; SDT.boundingbox(aoi; padding=2.0)...)
 ```
 
 We can check that this polygon is larger than the area we want, in @fig-polymask-first.
@@ -21,7 +18,7 @@ We can check that this polygon is larger than the area we want, in @fig-polymask
 #calepin.chunk(
   label: "fig-polymask-first",
   fig-device-format: "png",
-  fig-caption: [EarthEnv shrubland coverage layer for Idaho extracted at 30 arcsecond resolution. The heatmap displays the proportion of shrubs in each pixel with a green color gradient, while the black polygon boundary indicates the region of interest from OpenStreetMap. The layer extent is significantly larger than the target study area, necessitating masking and trimming operations.],
+  fig-caption: [Shrubland coverage layer for Idaho extracted at 30 arcsecond resolution. The heatmap displays the proportion of shrubs in each pixel with a green color gradient, while the black polygon boundary indicates the region of interest from OpenStreetMap. The layer extent is significantly larger than the target study area, necessitating masking and trimming operations.],
   fig-alt-text: "Heat map showing environmental layer with green gradient and polygon boundary in black",
 )[
   ```julia
@@ -93,7 +90,7 @@ The result is given in @fig-polymask-occurrences.
 )[
   ```julia
   f, ax, plt = heatmap(
-      SpeciesDistributionToolkit.trim(layer);
+      trim(layer);
       colormap = :Greens,
       axis = (; aspect = DataAspect()),
   )

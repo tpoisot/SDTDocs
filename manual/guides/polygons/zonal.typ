@@ -28,7 +28,7 @@ In addition, we will grab a layer for cultivated and managed vegetation #cite(<t
 
 ```julia
 using STAC
-biab = STAC.Catalog("https://stac.geobon.org/")
+biab = STAC.Catalog("https://stac.geobon.org/");
 L = SDMLayer(olm["earthenv_landcover"].items["class_7"].assets["class_7"]; SDT.boundingbox(aoi)...)
 mask!(L, aoi)
 ```

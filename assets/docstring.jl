@@ -151,6 +151,11 @@ function _md_to_typst_body(md::Markdown.MD)
     raw_md = Markdown.plain(md)
     # This line is important so that Calepin does not attempt to render something that is included _after_ the compilation
     raw_md = replace(raw_md, "```julia" => "```")
+    # This is because some docstrings are fucked up and will need to be fixed eventually
+    raw_md = replace(raw_md, "`` " => "` ")
+    raw_md = replace(raw_md, "`y." => "`y`.")
+    raw_md = replace(raw_md, "``` k``" => "`k`")
+    raw_md = replace(raw_md, "```k`" => "`k`")
     ast = parser(raw_md)
     return strip(CommonMark.typst(ast))
 end
@@ -160,6 +165,13 @@ function format_method_sig(m::Method)
 end
 
 function _clean_prototype(prototype::AbstractString)
+    # We need to check whether the prototype contains `var"##fname#dd"`
+    prototype = replace(prototype, r"var\"##([^\s]+)#\d+\"" => s"\1")
+    prototype = replace(prototype, r"##([^\s]+)#\d+" => s"\1")
+    prototype = replace(prototype, r"#([^\s]+)#\d+" => s"\1")
+    prototype = replace(prototype, r"#([^\s]+)" => s"\1")
+    # We need to check whether the prototype contains `var"#ctor-self#"`
+    prototype = replace(prototype, "var\"#ctor-self#\"" => "")
     # We need to check whether the prototype contains `var"#\d\d"`
     matches = findall(r"var\"\#s\d+\"", prototype)
     if !isempty(matches)
@@ -169,6 +181,8 @@ function _clean_prototype(prototype::AbstractString)
             prototype = replace(prototype, r => letters[i])
         end
     end
+    # We espace the underscores
+    prototype = replace(prototype, "_" => "\\_")
     # We return here
     return prototype
 end
@@ -201,7 +215,7 @@ function _entry_from_docstr(docstr, fallback_sig::String, kind_str::String, expo
         exported=exported,
         package=pkg,
         source_path=src,
-        empty=false
+        empty=_md_to_typst_body(body_md) == "empty docstring"
     )
 end
 
@@ -400,7 +414,46 @@ function format_docstring_typst(infos::Tuple)
     template = String(read(joinpath(dirname(Base.active_project()), "assets", "docstring-template.typ")))
     infos = sort([infos...], by=(x) -> x.empty)
     docstrings = (format_docstring_typst(i) for i in infos)
-    println(template * "\n" * join(docstrings, "\n\n"))
+    return (template * "\n" * join(docstrings, "\n\n"))
 end
 
-docstring(target; kwargs...) = format_docstring_typst(doc_info(target; kwargs...))
+function docstring(target; level=2, kwargs...)
+    template = "\n"
+    if level > 0
+        cln = _clean_prototype(string(target))
+        template *= "="^level * " $(cln)\n\n"
+    end
+    template *= format_docstring_typst(doc_info(target; kwargs...))
+    #println(template)
+    return nothing
+end
+
+function pkgdoc(n; level=2)
+    # Step 1 - we generate a dict with cleaned names only
+    cleaned = Dict{String,Tuple}()
+    for p in n
+        c = _clean_prototype(string(p))
+        d = doc_info(p)
+        d = filter(i -> (!i.empty), d)
+        if !isempty(d)
+            d = tuple(d...)
+            if haskey(cleaned, c)
+                cleaned[c] = (cleaned[c]..., d...)
+            else
+                cleaned[c] = d
+            end
+        end
+    end
+    # Step 2 - we go through the list of keys and we print the docstrings
+    template = String(read(joinpath(dirname(Base.active_project()), "assets", "docstring-template.typ")))
+    for (k, v) in cleaned
+        template *= "\n"
+        if level > 0
+            template *= "="^level * " $(k)\n\n"
+        end
+        docstrings = format_docstring_typst.(v)
+        template = template * "\n" * join(docstrings, "\n\n")
+    end
+    # Now we print?
+    println(template)
+end

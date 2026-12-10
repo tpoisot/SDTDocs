@@ -1,11 +1,12 @@
 #import "/.calepin/calepin.typ" as calepin
+#import "/assets/docstring-template.typ": docstring
 
 #calepin.setup(
   echo: true,
   eval: true,
   results: "verbatim",
   fig-device-format: "png",
-  fig-width: "100%",
+  fig-width: "auto",
   fenced-chunks: true,
 )
 
@@ -13,40 +14,16 @@
 
 #let usecase(
   related: (),
+  document: false,
   body,
 ) = {
-  ```julia
-    #|results: "hidden"
-    #|echo: false
-    import Random; Random.seed!(1312)
-    using SpeciesDistributionToolkit
-    const SDT = SpeciesDistributionToolkit
-    using CairoMakie
 
-    # This now sets the theme for CairoMakie
-    update_theme!(;
-    backgroundcolor=:transparent,
-    fontsize=13,
-    Figure=(;
-      backgroundcolor=:transparent
-    ),
-    Axis=(;
-      backgroundcolor=:transparent,
-      xlabelpadding=8,
-      ylabelpadding=8,
-      xlabelsize=14,
-      ylabelsize=14,
-      xticklabelsize=13,
-      yticklabelsize=13,
-      xgridstyle=:dot,
-      ygridstyle=:dot,
-      titlealign=:left,
-      titlesize=15,
-      titlegap=9,
-    ),
-    CairoMakie=(; px_per_unit=3),
-  );
-  ```
+  // This is loading the docstring generator, which is a code block we need in order to turn the markdown documentation into typst content. The script it stored in assets, and exports a single function called docstring.
+  if (related.len() > 0) or document [
+    #raw(read("/assets/docstring.jl"), block: true, lang: "julia")
+  ]
+
+  raw(read("/assets/setup.jl"), block: true, lang: "julia")
 
   title()
 
@@ -58,10 +35,6 @@
   if related.len() > 0 {
     [
       = Related documentation
-
-      // This is loading the docstring generator, which is a code block we need in order to turn the markdown documentation into typst content. The script it stored in assets, and exports a single function called docstring.
-      #raw(read("/assets/docstring.jl"), block: true, lang: "julia")
-
     ]
 
     // Now we loop through everything that is listed as a related documentation, and we turn it into a typst text
@@ -69,7 +42,11 @@
       heading(level: 2)[#raw(ds)]
 
       raw(
-        "#| label: \"lst-docstring-" + ds + "\"\n#|results: \"typst\"\n#|echo: false\ndocstring(" + ds + ")",
+        "#| label: \"lst-docstring-"
+          + ds
+          + "\"\n#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\ndocstring("
+          + ds
+          + ")",
         lang: "julia",
         block: true,
       )

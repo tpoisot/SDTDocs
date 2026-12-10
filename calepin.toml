@@ -127,6 +127,10 @@ glob = "manual/explanations/*.typ"
 [[sidebar.section]]
 title = "Reference"
 [[sidebar.section.section]]
+title = "Packages"
+[[sidebar.section.section.item]]
+glob = "manual/reference/packages/*.typ"
+[[sidebar.section.section]]
 title = "Transformers"
 [[sidebar.section.section.item]]
 glob = "manual/reference/transformers/*.typ"

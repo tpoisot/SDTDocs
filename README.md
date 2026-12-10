@@ -30,11 +30,12 @@
 - [ ] Reclassification
 - [x] Coarsening
 - [x] Sliding windows
-- [ ] splitting and tiling
-- [ ] Masking and nodata
+- [ ] Splitting and tiling
+- [ ] Nodata
 - [x] Projection
 - [ ] Multivariate transformations
 - [ ] Clustering
+- [ ] burnin!
 
 ### Work with polygons
 - [x] Polygon operations

@@ -140,6 +140,9 @@ title = "Classifiers"
 glob = "manual/reference/classifiers/*.typ"
 [[sidebar.section.section]]
 title = "Polygon datasets"
-label = "{icon:lucide:map-pinned}"
 [[sidebar.section.section.item]]
 glob = "manual/reference/polygons/*.typ"
+[[sidebar.section.section]]
+title = "Raster datasets"
+[[sidebar.section.section.item]]
+glob = "manual/reference/rasters/*.typ"

@@ -17,32 +17,18 @@ The first step is to download a polygon that represents out study area. This is 
 aoi = getpolygon(PolygonData(OpenStreetMap, Places); place = "Alps")
 ```
 
-= Checking available layers
-
-We define our data provider #cite(<tuan14globa>), composed of a data source (`EarthEnv`) and a dataset (`LandCover`).
-
-```julia
-dataprovider = RasterData(EarthEnv, LandCover)
-```
-
-It is good practice to check which layers are provided:
-
-```julia
-landcover_types = layers(dataprovider)
-```
-
-For more information, you can also refer to the URL of the original dataset:
-
-```julia
-SimpleSDMDatasets.url(dataprovider)
-```
-
 = Downloading and masking the data
 
-We can grab all the layers in a single call, as `UInt8` data. Note that we pass the polygon as the second argument here, in which case the bounding box will be extracted automatically.
+We can grab all the layers from a STAC catalogue:
 
 ```julia
-stack = Vector{SDMLayer{UInt8}}(dataprovider, aoi; layers = eachindex(landcover_types), full = false)
+using STAC
+biab = STAC.Catalog("https://stac.geobon.org/");
+n_layers = length(biab["earthenv_landcover"].items)
+stack = SDMLayer{Float32}[
+  SDMLayer(biab["earthenv_landcover"].items["class_$(i)"].assets["class_$(i)"]; SDT.boundingbox(aoi)...)
+  for i in 1:n_layers
+]
 ```
 
 The name of the variable (`stack`) is a little misleading, as the packages have no concept of what a stack of raster is. We use this as a shorthand, but stacks of layers are simply vectors or layers.

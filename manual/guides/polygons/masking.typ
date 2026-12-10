@@ -10,7 +10,7 @@ We can use polygons to mask layers and occurrence records. We will use landcover
 aoi = getpolygon(PolygonData(OpenStreetMap, Places); place = "Idaho")
 using STAC
 biab = STAC.Catalog("https://stac.geobon.org/");
-layer = SDMLayer(olm["earthenv_landcover"].items["class_5"].assets["class_5"]; SDT.boundingbox(aoi; padding=2.0)...)
+layer = SDMLayer(biab["earthenv_landcover"].items["class_5"].assets["class_5"]; SDT.boundingbox(aoi; padding=2.0)...)
 ```
 
 We can check that this polygon is larger than the area we want, in @fig-polymask-first.

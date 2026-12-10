@@ -10,10 +10,11 @@
 
 The purpose of this vignette is to show how to train and cross-validate `SDeMo` models.
 
-Layers can be manipulated as any other objects on which you can perform arithmetic. In other words, you can substract, add, multiply, and divide layers, either with other layers or with numbers. We will illustrate this by creating a resistance map for a functional connectivity analysis #cite(<land21omnis>), based on landcover information #cite(<tuan14globa>) over the island of Corsica.
+Layers can be manipulated as any other objects on which you can perform arithmetic. In other words, you can substract, add, multiply, and divide layers, either with other layers or with numbers. We will illustrate this by creating a resistance map for a functional connectivity analysis #cite(<land21omnis>), based on landcover information #cite(<tuan14globa>) over the island of Corsica. This dataset is coming from the #link("https://geobon.org/")[GEO BON] STAC catalogue.
 
 ```julia
-dataprovider = RasterData(EarthEnv, LandCover)
+using STAC
+biab = STAC.Catalog("https://stac.geobon.org/");
 aoi = getpolygon(PolygonData(OpenStreetMap, Places); place="Corsica")
 ```
 
@@ -29,7 +30,11 @@ resistance = resistance ./ sum(resistance)
 We retrieve the layers:
 
 ```julia
-landuse = Vector{SDMLayer{Float32}}(dataprovider, aoi; full = false)
+n_layers = length(biab["earthenv_landcover"].items)
+landuse = SDMLayer{Float32}[
+  SDMLayer(biab["earthenv_landcover"].items["class_$(i)"].assets["class_$(i)"]; SDT.boundingbox(aoi)...)
+  for i in 1:n_layers
+]
 mask!(landuse, aoi)
 ```
 

@@ -42,7 +42,7 @@ SimpleSDMDatasets.url(dataprovider)
 We can grab all the layers in a single call, as `UInt8` data. Note that we pass the polygon as the second argument here, in which case the boundigbox will be extracted automatically.
 
 ```julia
-stack = Vector{SDMLayer{UInt8}}(dataprovider, aoi; layers = eachindex(landcover_types), full = true)
+stack = Vector{SDMLayer{UInt8}}(dataprovider, aoi; layers = eachindex(landcover_types), full = false)
 ```
 
 The name of the variable (`stack`) is a little misleading, as the packages have no concept of what a stack of raster is. We use this as a shorthand, but stacks of layers are simply vectors or layers.

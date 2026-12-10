@@ -28,7 +28,7 @@ In addition, we will grab a layer for cultivated and managed vegetation #cite(<t
 
 ```julia
 l = 7
-L = SDMLayer(RasterData(EarthEnv, LandCover), ecoregions; layer=l)
+L = SDMLayer(RasterData(EarthEnv, LandCover), ecoregions; layer=l, full=false)
 layers(RasterData(EarthEnv, LandCover))[l]
 ```
 

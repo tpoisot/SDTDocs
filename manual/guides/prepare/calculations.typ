@@ -29,7 +29,7 @@ resistance = resistance ./ sum(resistance)
 We retrieve the layers:
 
 ```julia
-landuse = Vector{SDMLayer{Float32}}(dataprovider, aoi; full = true)
+landuse = Vector{SDMLayer{Float32}}(dataprovider, aoi; full = false)
 mask!(landuse, aoi)
 ```
 

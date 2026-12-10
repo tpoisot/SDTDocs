@@ -11,7 +11,8 @@ aoi = getpolygon(PolygonData(OpenStreetMap, Places); place = "Idaho")
 provider = RasterData(EarthEnv, LandCover)
 layer = SDMLayer(
     provider, aoi;
-    layer = "Shrubs"
+    layer = "Shrubs",
+    full = false
 )
 ```
 

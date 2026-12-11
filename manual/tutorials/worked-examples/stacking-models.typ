@@ -5,6 +5,7 @@
 #show: usecase
 
 ```d2
+#| echo: false
 vars: {
   d2-config: {
     layout-engine: tala

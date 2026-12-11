@@ -17,6 +17,7 @@ A model from spatial data requires three pieces of information: a series of laye
 The initial step is to download the layers to the correct extent, using the following flowchart:
 
 ```d2
+#| echo: false
 direction: right
 
 vars: {

@@ -1,5 +1,5 @@
 #import "/.calepin/calepin.typ" as calepin
-#import "/.pages/usecase.typ": usecase
+#import "/assets/usecase.typ": usecase
 
 #set document(title: [Fauxcurrences])
 #show: usecase.with(document: true)

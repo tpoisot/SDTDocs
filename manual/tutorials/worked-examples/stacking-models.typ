@@ -8,37 +8,11 @@ In this vignette, we will build a model for the distribution of _Juniperus ashei
 
 Our workflow for this vignette is as follows:
 
-```d2
-#| echo: false
-vars: {
-  d2-config: {
-    layout-engine: tala
-  }
-}
-
-direction: right
-
-gbif: "GBIF data" {
-  tree: "Tree obs."
-  bird: "Bird obs."
-}
-
-prediction: "Predictions" {
-  tree: "P(tree)"
-  bird: "P(bird)"
-}
-
-clim: "Climate data"
-treemod: "Tree SDM"
-birdmod: "Bird SDM"
-clim -> treemod
-gbif.tree -> treemod
-treemod -> prediction.tree
-prediction.tree -> birdmod
-clim -> birdmod
-gbif.bird -> birdmod
-birdmod -> prediction.bird
-```
+#raw(
+  read("/manual/tutorials/worked-examples/stacking-models-flowchart.d2"),
+  block: true,
+  lang: "d2"
+)
 
 = Loading the data
 

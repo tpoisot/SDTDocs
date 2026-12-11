@@ -1,0 +1,30 @@
+#| echo: false
+
+vars: {
+  d2-config: {
+    layout-engine: tala
+  }
+}
+
+direction: right
+
+gbif: "GBIF data" {
+  tree: "Tree obs."
+  bird: "Bird obs."
+}
+
+prediction: "Predictions" {
+  tree: "P(tree)"
+  bird: "P(bird)"
+}
+
+clim: "Climate data"
+treemod: "Tree SDM"
+birdmod: "Bird SDM"
+clim -> treemod
+gbif.tree -> treemod
+treemod -> prediction.tree
+prediction.tree -> birdmod
+clim -> birdmod
+gbif.bird -> birdmod
+birdmod -> prediction.bird

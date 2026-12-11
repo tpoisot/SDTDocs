@@ -76,7 +76,7 @@ With the two layers, we will now attempt to identify a shift and a rotation. Con
 This output represents the rotation as a shift in latitude and longitude, and then a rotation around the axis. It is returned as a tuple, which can be passed to the `rotator` closure, which handles the actual rotation:
 
 ```julia
-𝑹 = rotator(θ...)
+R0 = rotator(θ...)
 ```
 
 The shift in latitude and longitude can be done in any order, but the rotation is done last. Internally, the functions will always perform these steps in the same order. @fig-snr-rotation shows the original layer, as well as the coordinates of the points from which its replacement values will be drawn.
@@ -94,7 +94,7 @@ hm = heatmap!(ax, P; colormap = Reverse(:batlowW), alpha = 0.4)
 lines!(ax, landmass; color = :grey50)
 poly!(ax, aoi; color = :orange, alpha = 0.5)
 lines!(ax, aoi; color = :orange)
-scatter!(ax, 𝑹(lonlat(C)); color = :black, markersize = 4, alpha = 0.5)
+scatter!(ax, R0(lonlat(C)); color = :black, markersize = 4, alpha = 0.5)
 Colorbar(f[1, 2], hm; label = "Average temperature")
 current_figure()
 ```
@@ -105,13 +105,13 @@ current_figure()
 This rotation function can then be applied to the `shiftandrotate` function, in order to create a modified version of the original layer. We can now apply this transformation to the original (full resolution) data. We will start by trimming the layer to the extent of the area of interest:
 
 ```julia
-<
+X = trim(mask(L, aoi))
 ```
 
 We now generate the shifted and rotated version:
 
 ```julia
-M = shiftandrotate(X, L, 𝑹)
+M = shiftandrotate(X, L, R0)
 ```
 
 We can check the version of the shifted and rotated layer in its full resolution:
@@ -176,7 +176,7 @@ current_figure()
 At this stage, we can ensure that although the spatial structure of this layer has changed, it will have the same distribution of values as the original layer. This can be done with the quantile transfer function:
 
 ```julia
-Q = quantiletransfer(M, X);
+Q = quantiletransfer(M, X)
 ```
 
 This function will first calculate the quantiles of every cell in the first (target) layer, then replace by the value corresponding to this quantile in the second (reference) layer. As a result, the distribution of the target layer is updated to become that of the reference layer.

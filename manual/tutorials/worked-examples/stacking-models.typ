@@ -14,7 +14,7 @@ vars: {
 
 gbif: "GBIF data" {
   tree: "Tree obs."
-  bird: "Bird occ."
+  bird: "Bird obs."
 }
 
 prediction: "Predictions" {
@@ -32,4 +32,5 @@ prediction.tree -> birdmod
 clim -> birdmod
 gbif.bird -> birdmod
 birdmod -> prediction.bird
+
 ```

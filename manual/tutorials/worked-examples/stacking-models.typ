@@ -294,7 +294,7 @@ vnames = [
 ]
 
 n = length(S)
-c = Makie.wong_colors()[1:n]
+c = Makie.categorical_colors(:tab20, n)
 
 m = mosaic(argmax, S)
 ```

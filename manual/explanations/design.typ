@@ -35,7 +35,7 @@ $ bold(X), bold(y) = mat(
 +; +; -
 ) $
 
-In practice, this is rarely a concern as the models will check that the data are built correctly, and the information is uaully accessed with the `features`, `instances`, and `labels` methods.
+In practice, this is rarely a concern as the models will check that the data are built correctly, and the information is uaully accessed with the `features` and `labels` methods.
 
 Finally, this is also more efficient in terms of execution, as matrices are column-major in Julia.
 

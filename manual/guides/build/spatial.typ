@@ -6,7 +6,7 @@
   related: (
     "SDM",
     "labels",
-    "instances"
+    "features"
   ),
 )
 

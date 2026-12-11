@@ -6,7 +6,7 @@
   related: (
     "SDM",
     "labels",
-    "instances"
+    "features"
   ),
 )
 
@@ -75,7 +75,7 @@ The `predict` function can also take a vector (prediction for a single instance)
 predict(model, X[:,2]; threshold=false)
 ```
 
-Note that we can access the data from the model with the `labels` and `instances` functions.
+Note that we can access the data from the model with the `labels` and `features` functions.
 
 = Modifying a model
 

@@ -29,6 +29,13 @@
 
   body
 
+  // Bibliography BEFORE docstrings
+  context {
+    if query(cite).len() > 0 {
+      bibliography("/references.bib", style: "frontiers")
+    }
+  }
+
   // This block will render the related docstrings -- this is not the most
   // elegant solution, but this essentially get the docstring as markdown, and
   // then converts them to a typst output which is shown as is
@@ -51,9 +58,4 @@
     }
   }
 
-  context {
-    if query(cite).len() > 0 {
-      bibliography("/references.bib", style: "frontiers")
-    }
-  }
 }

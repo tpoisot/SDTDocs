@@ -53,7 +53,7 @@
 ### Build and validate models
 - [x] Pipeline
 - [x] Spatial prediction
-- [ ] Bagging
+- [x] Bagging
 - [ ] Ensembles
 - [x] Cross-validation
 - [x] Variable selection

@@ -51,15 +51,16 @@
 - [ ] Adding extra variables (layer stack prepation / tick-deer use case)
 
 ### Build and validate models
-- [ ] Pipeline
+- [x] Pipeline
+- [x] Spatial prediction
+- [ ] Bagging
 - [ ] Ensembles
-- [x] cross-validation
-- [x] variable selection
-- [x] hyper-parameters
-- [ ] spatial cross-validation
+- [x] Cross-validation
+- [x] Variable selection
+- [x] Hyper-parameters
+- [ ] Spatial cross-validation
 - [x] PR and ROC curves
-- [ ] calibration
-- [ ] spatial prediction
+- [ ] Calibration
 
 ### Test models
 - [ ] Fauxcurrences

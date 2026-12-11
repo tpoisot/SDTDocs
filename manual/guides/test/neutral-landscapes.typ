@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/assets/usecase.typ": usecase
 
-#set document(title: [Shift and rotate])
+#set document(title: [Neutral landscapes])
 #show: usecase
 
 The purpose of this vignette is to demonstrate how we can use the `NeutralLandscapes` package to generate random spatial structures #cite(<with97appli>). This functionality is supported through an extension, which is only active when the `NeutralLandscapes` package is loaded. This package is similar to `nlmpy` #cite(<ethe15nlmpy>).

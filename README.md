@@ -9,7 +9,7 @@
 ### Worked examples
 - [ ] Using testing data
 - [ ] Predicting probabilities (AdaBoost)
-- [ ] Conformal prediction
+- [x] Conformal prediction
 - [x] Climate novelty and covariaye shift
 - [x] Landcover consensus
 

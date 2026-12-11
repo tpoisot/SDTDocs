@@ -13,7 +13,8 @@
 Models can be aggregated into homogeneous ensembles, by using them as arguments to the `Bagging` function.
 
 ```julia
-tree = SDM(PCATransform, DecisionTree, SDeMo.__demodata()...)
+X, y, c = SDeMo.__demodata()
+tree = SDM(PCATransform, DecisionTree, X, y, c)
 forest = Bagging(tree, 50)
 ```
 

@@ -17,25 +17,25 @@
 
 ### Get data
 - [ ] GBIF API, GBIF downloads, local GBIF files
-- [x] STAC catalogues
-- [ ] List raster layers, list polygon information
 - [ ] Getting layers now and in the future
+- [ ] List raster layers, list polygon information
 - [x] Reading own layers
 - [x] Reading own occurrences
 - [x] Reading own polygons
+- [x] STAC catalogues
 
 ### Prepare and manipulate layers
 - [ ] Bounding boxes, reading part of a layer
-- [x] Arithmetic, statistics
-- [ ] Reclassification
-- [x] Coarsening
-- [x] Sliding windows
-- [ ] Splitting and tiling
-- [ ] Nodata
-- [x] Projection
-- [ ] Multivariate transformations
-- [ ] Clustering
 - [ ] burnin!
+- [ ] Clustering
+- [ ] Multivariate transformations
+- [ ] Nodata
+- [ ] Reclassification
+- [ ] Splitting and tiling
+- [x] Arithmetic, statistics
+- [x] Coarsening
+- [x] Projection
+- [x] Sliding windows
 
 ### Work with polygons
 - [x] Polygon operations
@@ -51,16 +51,16 @@
 - [ ] Adding extra variables (layer stack prepation / tick-deer use case)
 
 ### Build and validate models
-- [x] Pipeline
-- [x] Spatial prediction
-- [x] Bagging
-- [ ] Ensembles
-- [x] Cross-validation
-- [x] Variable selection
-- [x] Hyper-parameters
-- [ ] Spatial cross-validation
-- [x] PR and ROC curves
 - [ ] Calibration
+- [ ] Ensembles
+- [ ] Spatial cross-validation
+- [x] Bagging
+- [x] Cross-validation
+- [x] Hyper-parameters
+- [x] Pipeline
+- [x] PR and ROC curves
+- [x] Spatial prediction
+- [x] Variable selection
 
 ### Test models
 - [ ] Fauxcurrences
@@ -70,11 +70,11 @@
 
 ### Interpret models
 - [ ] Feature importance
-- [x] conformal
 - [ ] interpretability
-- [x] counterfactuals
-- [ ] Variograms
 - [ ] Spatial boundaries
+- [ ] Variograms
+- [x] conformal
+- [x] counterfactuals
 
 ### Visualize
 - [ ] Layers, occurrences, polygons, models (all in a single page)
@@ -106,10 +106,10 @@ MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials
 - [ ] Provenance, licensing, and citation of data
 
 ## Reference
-- [ ] Datasets and polygon provider pages (existing)
-- [x] Building a new transformer
-- [x] Building a new classifier
-- [x] Internals (existing but external)
 - [ ] Cheat sheets
+- [ ] Datasets and polygon provider pages (existing)
+- [x] Building a new classifier
+- [x] Building a new transformer
 - [x] Demo datasets
-- [ ] Docstrings (by alphabetical order)
+- [x] Docstrings (by alphabetical order)
+- [x] Internals (existing but external)

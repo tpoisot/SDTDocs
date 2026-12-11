@@ -124,7 +124,7 @@ uns = polygonize(unsure)
 We can now visualize the part of the landscape where the model is confident about presence (dark green), where the outcome is uncertain (shaded area), and the areas where the model is certain about absence (light grey):
 
 #calepin.chunk(
-  label: "fig-conformal-prediction",
+  label: "fig-conformal-areas",
   fig-device-format: "png",
   fig-caption: [Identification of the uncertain and certain areas.],
   fig-alt-text: "Identification of the uncertain and certain areas.",
@@ -191,10 +191,10 @@ With this function written, we can get the summary of how many models return the
 B = predict(bagged, L; threshold = false, consensus = isunsure)
 ```
 
-This layer is shown in @fig-conformal-boostrap.
+This layer is shown in @fig-conformal-bootstrap.
 
 #calepin.chunk(
-  label: "fig-conformal-boostrap",
+  label: "fig-conformal-bootstrap",
   fig-device-format: "png",
   fig-caption: [Identification of the uncertain and certain areas. following non-parametric boostrap.],
   fig-alt-text: "Identification of the uncertain and certain areas. following non-parametric boostrap.",

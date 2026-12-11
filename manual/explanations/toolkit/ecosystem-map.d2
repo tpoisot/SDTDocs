@@ -1,0 +1,40 @@
+#| echo: false
+
+vars: {
+  d2-config: {
+    layout-engine: tala
+  }
+}
+
+direction: down
+
+repr:"Data representation" {
+    occ:"OccurrencesInterface"
+    ssl:"SimpleSDMLayers"
+}
+
+data:"Data acquisition" {
+    ssp:"SimpleSDMPolygons"
+    ssd:"SimpleSDMDatasets"
+    gbif:"GBIF"
+}
+
+prep:"Data preparation" {
+    faux:"Fauxcurrences"
+    pa:"PseudoAbsences"
+}
+
+sdt:"SpeciesDistributionToolkit"
+phylo:"Phylopic"
+
+repr.ssl -> prep.pa
+repr.ssl -> prep.faux
+repr.occ -> data.gbif
+repr.occ -> prep.faux
+repr.occ -> prep.pa
+data.ssp -> data.ssd
+
+repr -> sdt
+data -> sdt
+prep -> sdt
+phylo -> sdt

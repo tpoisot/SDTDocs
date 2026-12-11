@@ -121,8 +121,14 @@ glob = "manual/guides/visualize/*.typ"
 
 [[sidebar.section]]
 title = "Explanations"
-[[sidebar.section.item]]
-glob = "manual/explanations/*.typ"
+[[sidebar.section.section]]
+title = "Concepts"
+[[sidebar.section.section.item]]
+glob = "manual/explanations/concepts/*.typ"
+[[sidebar.section.section]]
+title = "Toolkit"
+[[sidebar.section.section.item]]
+glob = "manual/explanations/toolkit/*.typ"
 
 [[sidebar.section]]
 title = "Reference"

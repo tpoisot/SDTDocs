@@ -444,7 +444,7 @@ function pkgdoc(n; level=2)
         end
     end
     # Step 2 - we go through the list of keys and we print the docstrings
-    template = String(read(joinpath(dirname(Base.active_project()), "assets", "docstring-template.typ")))
+    template = "#import \"/assets/docstring-template.typ\": docstring\n"
     for (k, v) in cleaned
         template *= "\n"
         if level > 0

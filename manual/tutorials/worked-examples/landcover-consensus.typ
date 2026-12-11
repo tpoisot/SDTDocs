@@ -4,7 +4,6 @@
 #set document(title: [Landcover consensus])
 #show: usecase.with(
   related: (
-    "layers",
     "mosaic",
   ),
 )

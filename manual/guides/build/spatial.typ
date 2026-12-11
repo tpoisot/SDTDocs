@@ -40,3 +40,50 @@ aoi = getpolygon(PolygonData(NaturalEarth, Countries); resolution = 10)["Switzer
 L = Vector{SDMLayer{Float32}}(RasterData(CHELSA2, BioClim), aoi)
 mask!(L, aoi)
 ```
+
+The next step is to collect some occurrences:
+
+```julia
+records = Occurrences(mask(GBIF.download("10.15468/dl.wye52h"), aoi))
+length(records)
+```
+
+We can now turn this information into a layer of presences:
+
+```julia
+presencelayer = mask(first(L), records)
+```
+
+This layer is now used to generate the pseudo-absences:
+
+```julia
+background = sqrt.(pseudoabsencemask(DistanceToEvent, presencelayer))
+absencelayer = backgroundpoints(
+    nodata(background, x -> !(sqrt(4.0) <= x <= sqrt(30.0))),
+    2sum(presencelayer),
+)
+```
+
+The model can now be declared with the usual syntax:
+
+```julia
+model = SDM(RawData, DecisionTree, L, presencelayer, absencelayer)
+```
+
+We can check that this model is geo-referenced:
+
+```julia
+isgeoreferenced(model)
+```
+
+And train it:
+
+```julia
+train!(model)
+```
+
+All models, whether trained on spatial data or not, can make spatial predictions, when the input given is a vector of layers. The prediction is returned as a layer:
+
+```julia
+predict(model, L; threshold=false)
+```

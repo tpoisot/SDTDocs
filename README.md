@@ -45,7 +45,7 @@
 
 ### Prepare occurrence and training data
 - [ ] Layers and occurrences
-- [ ] Pseudo-absences
+- [x] Pseudo-absences
 - [x] Spatial thinning
 - [ ] Occurrences from layers
 - [ ] Adding extra variables (layer stack prepation / tick-deer use case)

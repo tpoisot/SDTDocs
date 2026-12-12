@@ -297,7 +297,7 @@ Legend(
     ],
     vnames;
     orientation=:horizontal,
-    nbanks=1
+    nbanks=2
 )
 current_figure()
 ```

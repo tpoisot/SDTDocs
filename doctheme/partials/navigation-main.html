@@ -8,42 +8,65 @@
 
     {% if site.sidebar_sections %}
     {% for section in site.sidebar_sections %}
-    <li class="menu-text{% if section.label %} has-section-icon{% endif %}">
-        {{ section.title }}
-        {% if section.label %}
-        <i class="section-icon" data-lucide="{{ section.label }}" aria-hidden="true"></i>
-        {% endif %}
-    </li>
-
+    {% set active_section = false %}
     {% if section.items %}
     {% for item in section.items %}
-    <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}" {% if
-            item.active %} aria-current="page" {% endif %}>{{ item.label_html }}{% if item.active %}<i
-                class="nav-active-indicator" aria-hidden="true"></i>{% endif %}</a></li>
+    {% if item.active %}
+    {% set active_section = true %}
+    {% endif %}
     {% endfor %}
     {% endif %}
 
     {% if section.sections %}
     {% for subsection in section.sections %}
-    {% set active_subsection = false %}
     {% for item in subsection.items %}
     {% if item.active %}
-    {% set active_subsection = true %}
-    {%endif%}
+    {% set active_section = true %}
+    {% endif %}
     {%endfor%}
-    <li>
-        <a href="#">{{ subsection.title }}<i class="submenu-indicator" data-lucide="chevron-right"
-                aria-hidden="true"></i></a>
-        <ul class="menu vertical nested {% if active_subsection %}is-active{% endif%}">
-            {% for item in subsection.items %}
-            <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}"
-                    {% if item.active %} aria-current="page" {% endif %}>{{ item.label_html }}{% if item.active %}<i
-                        class="nav-active-indicator" aria-hidden="true"></i>{% endif %}</a></li>
-            {% endfor %}
-        </ul>
-    </li>
     {% endfor %}
     {% endif %}
+
+    <li {% if active_section %}class="is-active" {% endif %}>
+        <a href="#" class="section-title">
+            {{ section.title }}
+            {% if section.label %}
+            <i class="section-icon" data-lucide="{{ section.label }}" aria-hidden="true"></i>
+            {% endif %}
+            <i class="submenu-indicator" data-lucide="chevron-right" aria-hidden="true"></i>
+        </a>
+        <ul class="menu vertical nested {% if active_section %}is-active{% endif %}">
+            {% if section.items %}
+            {% for item in section.items %}
+            <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}" {% if
+                    item.active %} aria-current="page" {% endif %}>{{ item.label_html }}{% if item.active %}<i
+                        class="nav-active-indicator" aria-hidden="true"></i>{% endif %}</a></li>
+            {% endfor %}
+            {% endif %}
+
+            {% if section.sections %}
+            {% for subsection in section.sections %}
+            {% set active_subsection = false %}
+            {% for item in subsection.items %}
+            {% if item.active %}
+            {% set active_subsection = true %}
+            {%endif%}
+            {%endfor%}
+            <li>
+                <a href="#" class="subsection-title">{{ subsection.title }}<i class="submenu-indicator" data-lucide="chevron-right"
+                        aria-hidden="true"></i></a>
+                <ul class="menu vertical nested {% if active_subsection %}is-active{% endif%}">
+                    {% for item in subsection.items %}
+                    <li {% if item.active %}class="is-active" {%endif%}><a href="{{ item.href }}" aria-label="{{ item.label }}"
+                            {% if item.active %} aria-current="page" {% endif %}>{{ item.label_html }}{% if item.active %}<i
+                                class="nav-active-indicator" aria-hidden="true"></i>{% endif %}</a></li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endfor %}
+            {% endif %}
+        </ul>
+    </li>
 
     {% endfor %}
     {% endif %}

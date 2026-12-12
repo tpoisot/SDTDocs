@@ -1,12 +1,4 @@
 <style>
-    /* Category label: not a link, same side padding as the rest of the navbar */
-    .site-menu .menu>li.menu-text {
-        padding: 2rem var(--nav-pad) var(--nav-vert-pad);
-        border-bottom: 1px solid var(--color-border);
-        color: var(--color-active);
-        font-variation-settings: var(--variant-navbar-section-title);
-    }
-
     .site-menu .menu>li.menu-text.has-section-icon {
         position: relative;
         padding-right: calc(var(--nav-pad) + 18px);
@@ -28,10 +20,6 @@
         font-variation-settings: var(--variant-heading-navbar);
     }
 
-    #site-nav a {
-        color: var(--color-muted);
-    }
-
     #site-nav a:hover {
         color: var(--color-semi);
     }
@@ -49,6 +37,20 @@
     #site-nav li.is-active a {
         color: var(--color-active);
         font-weight: 400;
+    }
+
+    li:has(.section-title) {
+        margin-top: 0.5rem;
+    }
+
+    a.section-title {
+        color: var(--color-active) !important;
+        font-variation-settings: var(--variant-navbar-section-title) !important;
+    }
+
+    a.subsection-title {
+        color: var(--color-semi) !important;
+        font-variation-settings: var(--variant-navbar-subsection-title) !important;
     }
 
     #site-nav li.is-active a[aria-current="page"] {
@@ -100,7 +102,7 @@
         stroke-width: 1.5;
     }
 
-    .on-page .accordion-item.is-active > .accordion-title .toc-toggle-icon {
+    .on-page .accordion-item.is-active>.accordion-title .toc-toggle-icon {
         transform: translateY(-50%) rotate(180deg);
     }
 
@@ -109,7 +111,7 @@
             transform: translateY(-50%) rotate(180deg);
         }
 
-        .on-page .accordion-item.is-active > .accordion-title .toc-toggle-icon {
+        .on-page .accordion-item.is-active>.accordion-title .toc-toggle-icon {
             transform: translateY(-50%);
         }
     }
@@ -222,5 +224,4 @@
         padding-top: var(--nav-vert-pad);
         padding-bottom: var(--nav-vert-pad);
     }
-
 </style>

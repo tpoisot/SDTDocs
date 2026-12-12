@@ -27,8 +27,8 @@
 - [x] STAC catalogues
 
 ### Prepare and manipulate layers
-- [ ] burnin!
-- [ ] Dealing with misaligned layers
+- [ ] burnin! **do this one next**
+- [ ] Dealing with misaligned layers **do this one next**
 - [ ] Multivariate transformations
 - [ ] Reading parts of a layer
 - [ ] Reclassification

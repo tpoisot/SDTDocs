@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/assets/usecase.typ": usecase
 
-#set document(title: [The packages ecosystem])
+#set document(title: [The SDT ecosystem])
 #show: usecase
 
 `SpeciesDistributionToolkit` is built as a collection of packages, which are all dedicated to doing one "family" of things. The ecosystem as it currently exists is described in the following flowchart:

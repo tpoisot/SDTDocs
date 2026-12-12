@@ -146,7 +146,7 @@ Because we have stored the information about the smallest possible distance dire
   label: "fig-euclidean-novelty",
   fig-device-format: "png",
   fig-caption: [Climate novelty index across the Laurentides region, computed as Euclidean distance from historical climate conditions (1979–2010) to the nearest climate state in GFDL-ESM4 projections under SSP3-7.0 by 2081–2100. Larger values indicate areas where future climate conditions will be more dissimilar from the recent past.],
-  fig-alt-text: "Heat map showing climate novelty index for the Alps region with color gradient and black boundary line",
+  fig-alt-text: "Heat map showing climate novelty index for the Laurentides region with color gradient and black boundary line",
 )[
   ```julia
   fig, ax, hm = heatmap(

@@ -18,7 +18,8 @@
 ### Get data
 - [ ] GBIF API, GBIF downloads, local GBIF files
 - [ ] Getting layers now and in the future
-- [ ] List raster layers, list polygon information
+- [ ] List raster layers
+- [ ] List polygon information
 - [x] Reading own layers
 - [x] Reading own occurrences
 - [x] Reading own polygons
@@ -29,11 +30,11 @@
 - [ ] burnin!
 - [ ] Clustering
 - [ ] Multivariate transformations
-- [ ] Nodata
 - [ ] Reclassification
 - [ ] Splitting and tiling
 - [x] Arithmetic, statistics
 - [x] Coarsening
+- [x] Nodata
 - [x] Projection
 - [x] Sliding windows
 
@@ -77,11 +78,11 @@
 - [x] counterfactuals
 
 ### Visualize
+- [ ] Bivariate
 - [ ] Layers, occurrences, polygons, models (all in a single page)
-- [ ] graticules **do this one next**
-- [ ] bivariate
-- [ ] VSUP
 - [ ] Phylopic
+- [ ] VSUP
+- [x] Graticules
 
 MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials)
 

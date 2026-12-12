@@ -10,7 +10,14 @@
   ),
 )
 
-The purpose of this vignette is to present the ways to train and predict with a model. This is not a complete overview of the features of the package, but rather a compendium of the ways to declare, train, and predict with a model.
+The purpose of this vignette is to present the ways to train and predict with a model. This is not a complete overview of the features of the package, but rather a compendium of the ways to declare, train, and predict with a model. These steps are only a small (but crucial!) part of building a model, a process which we approximate in the following flowchart:
+
+
+#raw(
+  read("/manual/guides/build/pipeline/overview.d2"),
+  block: true,
+  lang: "d2"
+)
 
 = Input data
 

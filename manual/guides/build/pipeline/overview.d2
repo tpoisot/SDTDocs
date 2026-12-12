@@ -1,0 +1,68 @@
+# | echo: false
+
+vars: {
+  d2-config: {
+    layout-engine: tala
+  }
+}
+
+direction: right
+
+I: "Inputs" {
+  labels: "Labels"
+  feat: "Features"
+  xy: "Coordinates"
+}
+
+I -> U.sdm
+I -> U.sdm
+I -> U.sdm
+
+M: "Model choice" {
+  trf: "Transformer"
+  cls: "Classifier"
+}
+
+M -> U.sdm
+
+U: "Fundamentals" {
+  sdm: "Untrained model"
+  cv: "Cross-validation"
+  var: "Feature selection"
+}
+
+sdm: "Trained model"
+predict: "Prediction"
+
+U.sdm -> U.var
+U.var -> U.cv
+U.cv -> U.var
+U.var -> sdm
+
+sdm -> predict
+
+predict.shape: parallelogram
+U.sdm.shape: oval
+sdm.shape: oval
+
+E: "Interpretation" {
+  fimp: "Feature importance"
+  expl: "Model explanations"
+}
+
+sdm -> E.fimp
+sdm -> E.expl
+
+Q: "Uncertainty" {
+  conformal: "Conformal prediction"
+  counterfactual: "Counterfactuals"
+}
+
+sdm -> Q.conformal
+sdm -> Q.counterfactual
+
+I.labels.shape: stored_data
+I.feat.shape: stored_data
+I.xy.shape: stored_data
+U.var.shape: step
+U.cv.shape: step

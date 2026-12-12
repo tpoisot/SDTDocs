@@ -30,8 +30,8 @@ no_extreme = nodata(temperature, v -> !(m <= v <= M))
 When using a function, the pixels for which it evaluates as `true` will be turned off, so this behaves as the opposite of a function like `filter`.
 
 ```julia
-#| label: "fig-nodata-quantiles",
-#| fig-device-format: "png",
+#| label: "fig-nodata-quantiles"
+#| fig-device-format: "png"
 #| fig-caption: "Map with all pixels in the extreme 10% of the distribution turned off."
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
@@ -51,8 +51,8 @@ missing_value = nodata(temperature, rand(unique(temperature)))
 ```
 
 ```julia
-#| label: "fig-nodata-value",
-#| fig-device-format: "png",
+#| label: "fig-nodata-value"
+#| fig-device-format: "png"
 #| fig-caption: "Map with all pixels in the extreme 10% of the distribution turned off."
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())

@@ -32,6 +32,7 @@
 - [ ] Multivariate transformations
 - [ ] Reclassification
 - [ ] Splitting and tiling
+- [ ] Dealing with misaligned layers
 - [x] Arithmetic, statistics
 - [x] Coarsening
 - [x] Nodata

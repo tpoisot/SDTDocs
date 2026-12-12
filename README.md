@@ -26,14 +26,14 @@
 - [x] STAC catalogues
 
 ### Prepare and manipulate layers
-- [ ] Bounding boxes, reading part of a layer
 - [ ] burnin!
-- [ ] Clustering
+- [ ] Dealing with misaligned layers
 - [ ] Multivariate transformations
+- [ ] Reading parts of a layer
 - [ ] Reclassification
 - [ ] Splitting and tiling
-- [ ] Dealing with misaligned layers
 - [x] Arithmetic, statistics
+- [x] Clustering
 - [x] Coarsening
 - [x] Nodata
 - [x] Projection

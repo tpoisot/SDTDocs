@@ -139,7 +139,7 @@ glob = "manual/guides/interpret/*.typ"
 [[sidebar.section.section]]
 title = "Visualize"
 [[sidebar.section.section.item]]
-glob = "manual/guides/visualize/*.typ"
+target = "manual/guides/visualize/graticules/index.typ"
 
 [[sidebar.section]]
 title = "Explanations"
@@ -152,9 +152,9 @@ glob = "manual/explanations/concepts/*.typ"
 [[sidebar.section.section]]
 title = "Toolkit"
 [[sidebar.section.section.item]]
-target = "manual/explanations/toolkit/ecosystem.typ"
+target = "manual/explanations/toolkit/ecosystem/index.typ"
 [[sidebar.section.section.item]]
-target = "manual/explanations/toolkit/design.typ"
+target = "manual/explanations/toolkit/design/index.typ"
 
 [[sidebar.section]]
 title = "Reference"

@@ -7,7 +7,7 @@
 `SpeciesDistributionToolkit` is built as a collection of packages, which are all dedicated to doing one "family" of things. The ecosystem as it currently exists is described in the following flowchart:
 
 #raw(
-  read("/manual/explanations/toolkit/ecosystem-map.d2"),
+  read("/manual/explanations/toolkit/ecosystem/map.d2"),
   block: true,
   lang: "d2"
 )

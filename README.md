@@ -12,6 +12,7 @@
 - [x] Conformal prediction
 - [x] Climate novelty and covariaye shift
 - [x] Landcover consensus
+- [x] Stacking models
 
 ## Guides
 
@@ -47,10 +48,9 @@
 
 ### Prepare occurrence and training data
 - [ ] Layers and occurrences
+- [ ] Occurrences from layers
 - [x] Pseudo-absences
 - [x] Spatial thinning
-- [ ] Occurrences from layers
-- [ ] Adding extra variables (layer stack prepation / tick-deer use case)
 
 ### Build and validate models
 - [ ] Calibration

@@ -147,7 +147,7 @@ title = "Explanations"
 [[sidebar.section.section]]
 title = "Concepts"
 [[sidebar.section.section.item]]
-glob = "manual/explanations/concepts/*.typ"
+target = "manual/explanations/concepts/sdm/index.typ"
 
 [[sidebar.section.section]]
 title = "Toolkit"

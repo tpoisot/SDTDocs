@@ -49,6 +49,15 @@ cv = crossvalidate(model, folds);
   The `crossvalidate` function will always return a tuple, with two fields: `training` and `validation`. Each of these fields have a `Vector` of `ConfusionMatrix`, each of which is associated to the folds that were specified when splitting the dataset.
 ]
 
+In practice, you can assemble the dataset for cross-validation in any way you want, as long as it is formatted as a vector, where each element is a tuple, and the tuple has two elements that are vectors of integers. In other words, the type for `folds` is:
+
+```julia
+#| eval: false
+Vector{Tuple{Vector{Int},Vector{Int}}}
+```
+
+The first vector is the indices of instances to be used for training; the second vector is the indices of instances to be used for validation. It is generally accepted that the two sets will be non-overlapping, and that the union of the two sets should be all the indices of the training data.
+
 = Measuring the performance
 
 We can get the average of a specific performance measure directly:

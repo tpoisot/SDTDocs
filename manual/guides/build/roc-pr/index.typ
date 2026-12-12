@@ -8,7 +8,7 @@
   ),
 )
 
-ROC curves are a mediocre way to evaluate a model (at best), but may reviewers will insist they be presented. This vignette will walk you through this, and also show how to plot the vastly superior PR curve.
+ROC curves are a mediocre way to evaluate a model (at best), but many reviewers will insist they be presented. This vignette will walk you through this painful process, but also show how to plot the vastly superior PR curve. You can't always get what you want.
 
 We will work on the demo data from `SDeMo`:
 

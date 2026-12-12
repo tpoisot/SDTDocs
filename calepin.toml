@@ -73,12 +73,14 @@ fold = false
 
 [[sidebar.section]]
 title = "Tutorials"
+
 [[sidebar.section.section]]
 title = "Start here"
 [[sidebar.section.section.item]]
 target = "manual/tutorials/start/installation.typ"
 [[sidebar.section.section.item]]
 target = "manual/tutorials/start/first-model.typ"
+
 [[sidebar.section.section]]
 title = "Worked examples"
 [[sidebar.section.section.item]]
@@ -86,34 +88,54 @@ glob = "manual/tutorials/worked-examples/*.typ"
 
 [[sidebar.section]]
 title = "Guides"
+
 [[sidebar.section.section]]
 title = "Get data"
 [[sidebar.section.section.item]]
 glob = "manual/guides/get/*.typ"
+
 [[sidebar.section.section]]
 title = "Prepare and manipulate layers"
 [[sidebar.section.section.item]]
 glob = "manual/guides/prepare/*.typ"
+
 [[sidebar.section.section]]
 title = "Work with polygons"
 [[sidebar.section.section.item]]
 glob = "manual/guides/polygons/*.typ"
+
 [[sidebar.section.section]]
 title = "Prepare occurrence data"
 [[sidebar.section.section.item]]
 glob = "manual/guides/occurrences/*.typ"
+
 [[sidebar.section.section]]
 title = "Build and validate models"
 [[sidebar.section.section.item]]
-glob = "manual/guides/build/*.typ"
+target = "manual/guides/build/pipeline/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/build/spatial/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/build/cross-validation/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/build/feature-selection/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/build/hyperparameters/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/build/bagging/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/build/roc-pr/index.typ"
+
 [[sidebar.section.section]]
 title = "Test models"
 [[sidebar.section.section.item]]
 glob = "manual/guides/test/*.typ"
+
 [[sidebar.section.section]]
 title = "Interpret models"
 [[sidebar.section.section.item]]
 glob = "manual/guides/interpret/*.typ"
+
 [[sidebar.section.section]]
 title = "Visualize"
 [[sidebar.section.section.item]]
@@ -121,10 +143,12 @@ glob = "manual/guides/visualize/*.typ"
 
 [[sidebar.section]]
 title = "Explanations"
+
 [[sidebar.section.section]]
 title = "Concepts"
 [[sidebar.section.section.item]]
 glob = "manual/explanations/concepts/*.typ"
+
 [[sidebar.section.section]]
 title = "Toolkit"
 [[sidebar.section.section.item]]
@@ -134,22 +158,27 @@ target = "manual/explanations/toolkit/design.typ"
 
 [[sidebar.section]]
 title = "Reference"
+
 [[sidebar.section.section]]
 title = "Packages"
 [[sidebar.section.section.item]]
 glob = "manual/reference/packages/*.typ"
+
 [[sidebar.section.section]]
 title = "Transformers"
 [[sidebar.section.section.item]]
 glob = "manual/reference/transformers/*.typ"
+
 [[sidebar.section.section]]
 title = "Classifiers"
 [[sidebar.section.section.item]]
 glob = "manual/reference/classifiers/*.typ"
+
 [[sidebar.section.section]]
 title = "Polygon datasets"
 [[sidebar.section.section.item]]
 glob = "manual/reference/polygons/*.typ"
+
 [[sidebar.section.section]]
 title = "Raster datasets"
 [[sidebar.section.section.item]]

@@ -28,7 +28,7 @@ This package is now used in #link("https://boninabox.geobon.org/index")[pipeline
 
 = Contents of the manual
 
-This documentation is organized accordingto the #link("https://diataxis.fr/")[Diátaxis] principles, and this comes with a _suggested_ reading order.
+This documentation is organized according to the #link("https://diataxis.fr/")[Diátaxis] principles, and this comes with a _suggested_ reading order.
 
 The _tutorials_ provide an overview of actual analyses and worked-out examples enabled by the package. The first section of the tutorials is called "Start here", and we suggest you do! This will walk you through the installation, citation practices, and important advice about version management. After this, we will build our first model, to get a rapid overview of what working with `SpeciesDistributionToolkit` feels like.
 

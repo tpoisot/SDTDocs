@@ -88,7 +88,7 @@ If there are too many or too few ticks, you can use the `minticks`, `ticks`, and
 #| fig-device-format: "png"
 #| fig-caption: "Graticule grid with the number of ticks on the x axis changed."
 graticulegrid(
-    itemp;
+    temperature_projected;
     dms = true,
     backgroundcolor = :skyblue,
     alpha = 0.2,

@@ -201,7 +201,6 @@ current_figure()
 
 The rest is a simple application of finishing touches:
 
-
 ```julia
 #| label: "fig-graticule-full",
 #| fig-device-format: "png",

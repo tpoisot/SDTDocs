@@ -32,7 +32,7 @@ We will set up our study area, as well as the rest of the surrounding landmass:
 aoi = getpolygon(PolygonData(OpenStreetMap, Places); place="Texas")
 landmass = clip(
     getpolygon(PolygonData(NaturalEarth, Land)),
-    SDT.boundingbox(aoi)
+    SDT.boundingbox(aoi; padding=2.0)
 )
 aoi = intersect(aoi, landmass)
 ```

@@ -94,11 +94,10 @@
 
 ### Concepts
 - [ ] What an SDM is, and what it can and cannot say
-- [ ] Presence-only data and the role of pseudo-absences
-- [ ] Chosing pseudo-absences
+- [ ] Presence-only data, pseudo-absences, incl. chosing pseudo-absences
 - [ ] Spatial autocorrelation, data leakage, and spatial CV
 - [ ] Thresholds, calibration, and probabilities
-- [ ] Novelty, extrapolation, and covariate shift
+- [ ] Novelty and extrapolation
 - [ ] Uncertainty and conformal prediction
 - [ ] Interpretability versus explanation
 - [ ] Coordinates, projections, and resolution trade-offs

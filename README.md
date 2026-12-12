@@ -72,7 +72,7 @@
 
 ### Interpret models
 - [ ] Feature importance
-- [ ] interpretability
+- [ ] Interpretability
 - [ ] Spatial boundaries
 - [ ] Variograms
 - [x] conformal
@@ -84,8 +84,6 @@
 - [ ] Phylopic
 - [ ] VSUP
 - [x] Graticules
-
-MAYBE: Maxent (MOVE to another section - split into ref + use in other tutorials)
 
 ## Explanations
 

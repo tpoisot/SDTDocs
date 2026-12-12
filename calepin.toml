@@ -128,7 +128,9 @@ glob = "manual/explanations/concepts/*.typ"
 [[sidebar.section.section]]
 title = "Toolkit"
 [[sidebar.section.section.item]]
-glob = "manual/explanations/toolkit/*.typ"
+target = "manual/explanations/toolkit/ecosystem.typ"
+[[sidebar.section.section.item]]
+target = "manual/explanations/toolkit/design.typ"
 
 [[sidebar.section]]
 title = "Reference"

@@ -24,7 +24,7 @@ We can look at the outcome of the tiling (each tile gets its own colormap) in @f
 ```julia
 #| label: "fig-tiles"
 #| fig-device-format: "png"
-#| fig-caption: "Projection of the input layers after the PCA."
+#| fig-caption: "Overview of the tiles, where each tile is given its own colorscheme in order to identify where the original layer was split."
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 c = Makie.categorical_colors(:tab20, length(t))

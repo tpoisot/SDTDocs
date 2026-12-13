@@ -113,6 +113,10 @@ target = "manual/guides/prepare/projection/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/prepare/nodata/index.typ"
 [[sidebar.section.section.item]]
+target = "manual/guides/prepare/burnin/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/prepare/misaligned/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/prepare/clustering/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/prepare/sliding-window/index.typ"

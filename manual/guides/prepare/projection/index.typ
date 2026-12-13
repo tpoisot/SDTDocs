@@ -48,6 +48,8 @@ In order to bring this to a locally relevant projection (#link("https://epsg.io/
 P = interpolate(L; dest="EPSG:2292")
 ```
 
+Instead of a string, we can also use the output of `projection` on a layer in the CRS we want to project to.
+
 We can check that the layer has been projected:
 
 #calepin.chunk(

@@ -13,10 +13,6 @@ L = SDMLayer(dataprovider, aoi)
 mask!(L, aoi)
 ```
 
-#calepin.elements.callout(kind: "warning", title: [Bug])[
-  There is currently a bug that results in the wrong bounding boxes for the tiles. This will be solved soon.
-]
-
 The `tile` function simple takes an argument which is the number of tiles to generate alongside either axis:
 
 ```julia

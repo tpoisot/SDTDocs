@@ -15,8 +15,8 @@ Pkg.add("SpeciesDistributionToolkit")
 
 This will automatically install all the sub-packages.
 
-#calepin.elements.callout(kind: "warning", title: [Julia compatibility])[
-  This package relies on `GeoJSON`. Until it is re-written to use the modern Julia JSON toolkit, we are limited to Julia v. 1.12. There is an issue on this problem #link("https://github.com/JuliaGeo/GeoJSON.jl/issues/105")[here].
+#calepin.elements.callout(kind: "important", title: [Julia compatibility])[
+  This package relies on `GeoJSON`. Until it is re-written to use the modern Julia JSON toolkit, installation with Julia v. 1.12 is a lot more straightforward. There is an issue on this problem #link("https://github.com/JuliaGeo/GeoJSON.jl/issues/105")[here].
 ]
 
 = Citation

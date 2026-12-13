@@ -9,7 +9,7 @@ In this vignette, we will build a model for the distribution of _Juniperus ashei
 Our workflow for this vignette is as follows:
 
 #raw(
-  read("/manual/tutorials/worked-examples/stacking-models-flowchart.d2"),
+  read("/manual/tutorials/worked-examples/stacking-models/flowchart.d2"),
   block: true,
   lang: "d2"
 )

@@ -77,14 +77,20 @@ title = "Tutorials"
 [[sidebar.section.section]]
 title = "Start here"
 [[sidebar.section.section.item]]
-target = "manual/tutorials/start/installation.typ"
+target = "manual/tutorials/start/installation/index.typ"
 [[sidebar.section.section.item]]
-target = "manual/tutorials/start/first-model.typ"
+target = "manual/tutorials/start/first-model/index.typ"
 
 [[sidebar.section.section]]
 title = "Worked examples"
 [[sidebar.section.section.item]]
-glob = "manual/tutorials/worked-examples/*.typ"
+target = "manual/tutorials/worked-examples/landcover-consensus/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/tutorials/worked-examples/climate-novelty/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/tutorials/worked-examples/stacking-models/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/tutorials/worked-examples/mapping-uncertainty/index.typ"
 
 [[sidebar.section]]
 title = "Guides"
@@ -92,22 +98,44 @@ title = "Guides"
 [[sidebar.section.section]]
 title = "Get data"
 [[sidebar.section.section.item]]
-glob = "manual/guides/get/*.typ"
+target = "manual/guides/get/own-data/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/get/gbif/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/get/stac/index.typ"
 
 [[sidebar.section.section]]
 title = "Prepare and manipulate layers"
 [[sidebar.section.section.item]]
-glob = "manual/guides/prepare/*.typ"
+target = "manual/guides/prepare/calculations/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/prepare/projection/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/prepare/nodata/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/prepare/clustering/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/prepare/sliding-window/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/prepare/coarsening/index.typ"
 
 [[sidebar.section.section]]
 title = "Work with polygons"
 [[sidebar.section.section.item]]
-glob = "manual/guides/polygons/*.typ"
+target = "manual/guides/polygons/operations/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/polygons/zonal/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/polygons/masking/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/polygons/tessellation/index.typ"
 
 [[sidebar.section.section]]
 title = "Prepare occurrence data"
 [[sidebar.section.section.item]]
-glob = "manual/guides/occurrences/*.typ"
+target = "manual/guides/occurrences/thinning/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/occurrences/pseudo-absences/index.typ"
 
 [[sidebar.section.section]]
 title = "Build and validate models"
@@ -129,12 +157,16 @@ target = "manual/guides/build/roc-pr/index.typ"
 [[sidebar.section.section]]
 title = "Test models"
 [[sidebar.section.section.item]]
-glob = "manual/guides/test/*.typ"
+target = "manual/guides/test/neutral-landscapes/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/test/shift-and-rotate/index.typ"
 
 [[sidebar.section.section]]
 title = "Interpret models"
 [[sidebar.section.section.item]]
-glob = "manual/guides/interpret/*.typ"
+target = "manual/guides/interpret/counterfactuals/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/interpret/conformal/index.typ"
 
 [[sidebar.section.section]]
 title = "Visualize"

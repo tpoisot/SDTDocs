@@ -50,7 +50,7 @@ We can now come up with a map of slope categories, in @fig-reclassify-slope.
 #| label: "fig-reclassify-slope"
 #| fig-device-format: "png"
 #| fig-caption: "Reclassified map of slope, where ranges of grade have been assigned a discrete category."
-colors = cgrad(:linear_wcmr_100_45_c42_n256, 5, categorical = true)
+colors = cgrad(:amp, 5, categorical = true)
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 heatmap!(ax, classes, colorrange=(0, 4), colormap=colors)

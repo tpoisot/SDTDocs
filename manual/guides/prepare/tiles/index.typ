@@ -33,5 +33,7 @@ for i in eachindex(t)
   heatmap!(ax, t[i], colormap=[:white, c[i]], colorrange=extrema(L))
 end
 lines!(ax, aoi, color=:black)
+hidespines!(ax)
+hidedecorations!(ax)
 current_figure()
 ```

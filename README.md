@@ -27,7 +27,6 @@
 - [x] STAC catalogues
 
 ### Prepare and manipulate layers
-- [ ] Multivariate transformations
 - [ ] Reading parts of a layer
 - [ ] Splitting and tiling
 - [x] Arithmetic, statistics
@@ -35,6 +34,7 @@
 - [x] Clustering
 - [x] Coarsening
 - [x] Dealing with misaligned layers
+- [x] Multivariate transformations
 - [x] Nodata
 - [x] Projection
 - [x] Reclassification

@@ -119,6 +119,8 @@ target = "manual/guides/prepare/misaligned/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/prepare/clustering/index.typ"
 [[sidebar.section.section.item]]
+target = "manual/guides/prepare/multivariate/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/prepare/sliding-window/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/prepare/coarsening/index.typ"

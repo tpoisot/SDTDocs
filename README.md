@@ -29,7 +29,6 @@
 ### Prepare and manipulate layers
 - [ ] Multivariate transformations
 - [ ] Reading parts of a layer
-- [ ] Reclassification
 - [ ] Splitting and tiling
 - [x] Arithmetic, statistics
 - [x] burnin!
@@ -38,6 +37,7 @@
 - [x] Dealing with misaligned layers
 - [x] Nodata
 - [x] Projection
+- [x] Reclassification
 - [x] Sliding windows
 
 ### Work with polygons

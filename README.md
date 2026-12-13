@@ -28,7 +28,6 @@
 
 ### Prepare and manipulate layers
 - [ ] Reading parts of a layer
-- [ ] Splitting and tiling
 - [x] Arithmetic, statistics
 - [x] burnin!
 - [x] Clustering
@@ -39,6 +38,7 @@
 - [x] Projection
 - [x] Reclassification
 - [x] Sliding windows
+- [x] Tiling
 
 ### Work with polygons
 - [x] Polygon operations

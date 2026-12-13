@@ -126,6 +126,8 @@ target = "manual/guides/prepare/sliding-window/index.typ"
 target = "manual/guides/prepare/coarsening/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/prepare/reclassify/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/prepare/tiles/index.typ"
 
 [[sidebar.section.section]]
 title = "Work with polygons"

@@ -7,10 +7,10 @@
         margin-bottom: 2rem;
         margin-top: 2rem;
         color: var(--color-active);
+        font-variant: var(--variant-callout-content);
     }
 
     .calepin-callout-title {
-        font-weight: 400;
         margin: -1rem;
         margin-bottom: 1rem;
         padding: 0.5rem 1rem;
@@ -18,11 +18,16 @@
         border-radius: var(--radius) var(--radius) 0 0;
         display: flex;
         align-items: center;
+        font-variant: var(--variant-callout-title);
+    }
+
+    .calepin-callout-title::before {
+        font-variant: var(--variant-callout-type);
+        margin-right: 0.5rem;
     }
 
     .calepin-callout-title:after {
         height: 1em;
-        font-weight: 400;
         vertical-align: -0.25em;
         display: inline-block !important;
         flex-shrink: 0;
@@ -37,11 +42,6 @@
 
     .calepin-callout-note .calepin-callout-title {
         background-color: color-mix(in oklab, var(--callout-note) 5%, var(--surface-background) 90%);
-    }
-
-    .calepin-callout-title::before {
-        font-weight: 600;
-        margin-right: 0.5rem;
     }
 
     .calepin-callout-note .calepin-callout-title::before {

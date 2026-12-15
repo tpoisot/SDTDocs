@@ -37,8 +37,8 @@ classes = keys(Dict(collect(biab["earthenv_landcover"].items)))
 STAC catalogues can be organized in a variety of ways (and in fact, so can datasets within a catalogue). This datastet uses the following convention: items are `"class_xx"`, and each class layer is in the data field with the same access key. Accessing class 3 would therefore be
 
 ```julia
-earthenv = biab["earthenv_landcover"]
-earthenv.items["class_3"].assets["class_3"]
+earthenv = biab["earthenv_landcover"];
+earthenv.items["class_3"].assets["class_3"];
 ```
 
 This object can be directly given to `SDMLayer`, but before we do so, let's look at the properties for this data item:

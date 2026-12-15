@@ -124,7 +124,7 @@ At this point, we have our occurrences data in hands, and are ready to start the
 
 = Preparing raster data
 
-Before we jump into modeling, we will collect information about the environment for our study area. We start by defining a raster data provider, here the CHELSA v. 2 BioClim variables #cite(<karg17clima>).
+Before we jump into modeling, we will collect information about the environment for our study area. We start by defining a raster data provider, here the CHELSA v. 2 BioClim variables #cite(<karg17clima>). Throughout this tutorial, we use the pre-packages datasets from the `SimpleSDMDatasets` component package, but `SDT` supports interacting with STAC catalogues, which is usually the right way to get access to a lot more data.
 
 ```julia
 rasterdata = RasterData(CHELSA2, BioClim)

@@ -15,8 +15,8 @@ Pkg.add("SpeciesDistributionToolkit")
 
 This will automatically install all the sub-packages.
 
-#calepin.elements.callout(kind: "important", title: [Julia compatibility])[
-  This package relies on `GeoJSON`. Until it is re-written to use the modern Julia JSON toolkit, installation with Julia v. 1.12 is a lot more straightforward. There is an issue on this problem #link("https://github.com/JuliaGeo/GeoJSON.jl/issues/105")[here].
+#calepin.elements.callout(kind: "important", title: [GeoJSON compatibility])[
+  SDT relies on `GeoJSON`. Until it is re-written to use the modern Julia JSON toolkit instead of the deprecated `JSON3` package, installation with Julia v. 1.12 is a lot more straightforward. There is an issue on this problem #link("https://github.com/JuliaGeo/GeoJSON.jl/issues/105")[here]. SDT works with all Julia releases starting from the current long-term supported version, but in order to avoid dependency conflict, we recommend to add it to the project _before_ any other packages.
 ]
 
 = Citation

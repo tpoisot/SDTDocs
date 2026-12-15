@@ -21,14 +21,48 @@ aoi = vcat(lanaudiere, laurentides, mauricie)
 
 = Downloading and masking the data
 
-We can grab all the layers from a STAC catalogue:
+We can grab all the layers from a STAC catalogue. As this is an important mechanism to get access to a lot of geospatial data, we will expand this section a little. The catalogue we use is maintained by GEO BON for the #link("https://boninabox.geobon.org/")[Bon in a BOX] project #cite(<grif26bon>), and we will use it to download the landcover data from _EarthEnv_ #cite(<tuan14globa>).
 
 ```julia
 using STAC
 biab = STAC.Catalog("https://stac.geobon.org/");
-n_layers = length(biab["earthenv_landcover"].items)
+```
+
+The collection for landcover is `"earthenv_landcover"`, and we will retrieve the different items:
+
+```julia
+classes = keys(Dict(collect(biab["earthenv_landcover"].items)))
+```
+
+STAC catalogues can be organized in a variety of ways (and in fact, so can datasets within a catalogue). This datastet uses the following convention: items are `"class_xx"`, and each class layer is in the data field with the same access key. Accessing class 3 would therefore be
+
+```julia
+earthenv = biab["earthenv_landcover"]
+earthenv.items["class_3"].assets["class_3"]
+```
+
+This object can be directly given to `SDMLayer`, but before we do so, let's look at the properties for this data item:
+
+```julia
+earthenv.items["class_3"].data["properties"]
+```
+
+We can now figure out the correct name for each class, which is an information we will use very soon.
+
+```julia
+n_layers = length(classes)
+class_names = [
+  earthenv.items["class_$(n)"].data["properties"]["description"]
+  for n in Base.OneTo(n_layers)
+]
+```
+
+With all of this information in hands, we can bulk-retrieve our data:
+
+```julia
+n_layers = length(classes)
 stack = SDMLayer{Float32}[
-  SDMLayer(biab["earthenv_landcover"].items["class_$(i)"].assets["class_$(i)"], aoi)
+  SDMLayer(earthenv.items["class_$(i)"].assets["class_$(i)"], aoi)
   for i in 1:n_layers
 ]
 ```
@@ -85,7 +119,6 @@ We can now create our plot:
   fig-alt-text: "Heat map showing different landcover types across the Laurentides region (and two other less beautiful regions) with color gradient representing different categories of land-use.",
 )[
 ```julia
-landcover_types = layers(RasterData(EarthEnv, LandCover))
 fig = Figure(; size = (900, 700))
 panel = Axis(
     fig[1, 1];
@@ -98,16 +131,18 @@ hidespines!(panel)
 heatmap!(
     panel,
     consensus;
-    colormap = landcover_colors[repr],
+    colormap = landcover_colors,
+    colorrange=(1, length(landcover_colors))
 )
 lines!(panel, aoi; color = :black)
 Legend(
     fig[2, 1],
     [
-        PolyElement(; color = landcover_colors[repr][i]) for
-        i in eachindex(landcover_colors[repr])
+        PolyElement(; color = landcover_colors[i]) for
+        i in eachindex(landcover_colors) if
+        i in repr
     ],
-    landcover_types[repr];
+    class_names[repr];
     orientation = :horizontal,
     nbanks = 4,
 )

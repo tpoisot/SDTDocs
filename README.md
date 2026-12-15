@@ -2,7 +2,8 @@
 
 ## TODO
 
-- [ ] Port all examples to BIAB for consistency, and expand the STAC vignette
+- [ ] Port all examples to BIAB for consistency
+- [x] Expand the STAC vignette
 
 ## Tutorials
 

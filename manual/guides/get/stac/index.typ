@@ -9,7 +9,10 @@ The purpose of this vignette is to demonstrate how we can use the `STAC` package
 ```julia
 using STAC
 ```
-The support is currently very bare-bones, and can return a layer when given an asset. To demonstrate, we will get data from the #link("https://stac.openlandmap.org")[OpenLandMap STAC catalogue]. More public instances of STAC catalogues are available through the #link("https://stacindex.org")[STAC Index]. The OLM catalog contains quite a lot of information, and for this analysis we will grab a layer about human pressure:
+
+The support for STAC is by design very bare-bones, and limited to returning a layer when given an asset (and optionally a polygon). This is because the catalogues themselves can be organized in different ways, and when using STAC data, it behooves the user to understand how the data are organized.
+
+To demonstrate, we will get data from the #link("https://stac.openlandmap.org")[OpenLandMap STAC catalogue]. More public instances of STAC catalogues are available through the #link("https://stacindex.org")[STAC Index]. The OLM catalog contains quite a lot of information, and for this analysis we will grab a layer about human pressure:
 
 ```julia
 olm = STAC.Catalog("https://s3.eu-central-1.wasabisys.com/stac/openlandmap/catalog.json");
@@ -18,7 +21,7 @@ wild_item = wild_collection.items["wilderness_li2022.human.footprint_20180101_20
 wild_assets = wild_item.assets["wilderness_li2022.human.footprint_p_1km_s"];
 ```
 
-This asset can be passed as the first argument to `SDMLayer`:
+This asset can be passed as the first argument to `SDMLayer`, and we if we want to restrict to a specific area, we can additionally give a polygon:
 
 ```julia
 countries = getpolygon(PolygonData(NaturalEarth, Countries); resolution=10)

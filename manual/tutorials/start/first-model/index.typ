@@ -389,8 +389,8 @@ Note that the modification is done in-place, and we can now pass these two range
 
 ```julia
 gl = gainloss(
-    future_range,
-    current_range
+    current_range,
+    future_range
 )
 ```
 

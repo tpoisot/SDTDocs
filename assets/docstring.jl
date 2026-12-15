@@ -445,7 +445,8 @@ function pkgdoc(n; level=2)
     end
     # Step 2 - we go through the list of keys and we print the docstrings
     template = "#import \"/assets/docstring-template.typ\": docstring\n"
-    for (k, v) in cleaned
+    for k in sort(collect(keys(cleaned)))
+        v = cleaned[k]
         template *= "\n"
         if level > 0
             template *= "="^level * " $(k)\n\n"

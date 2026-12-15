@@ -98,11 +98,11 @@ title = "Guides"
 [[sidebar.section.section]]
 title = "Get data"
 [[sidebar.section.section.item]]
-target = "manual/guides/get/own-data/index.typ"
-[[sidebar.section.section.item]]
 target = "manual/guides/get/gbif/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/get/stac/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/get/own-data/index.typ"
 
 [[sidebar.section.section]]
 title = "Prepare and manipulate layers"

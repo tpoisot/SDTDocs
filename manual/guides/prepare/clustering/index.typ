@@ -85,7 +85,7 @@ Each layer represents the membership of a pixel to each of the fuzzy clusters. I
 ```julia
 #| label: "fig-clustering-cmeans"
 #| fig-device-format: "png"
-#| fig-caption: "Output of the clustering with 3 clusters and a fuzzyness parameter of 2."
+#| fig-caption: "Membership of each pixel to the first of three fuzzy clusters, with a fuzzyness parameter of 2."
 fig = Figure()
 ax = Axis(fig[1,1], aspect=DataAspect())
 hm = heatmap!(ax, f[1], colormap=Reverse(:navia), colorrange=(0, 1))

@@ -1,5 +1,9 @@
 # SDT documentation overhaul
 
+## TODO
+
+- [ ] Port all examples to BIAB for consistency, and expand the STAC vignette
+
 ## Tutorials
 
 ### Start here

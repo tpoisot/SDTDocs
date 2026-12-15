@@ -104,10 +104,16 @@ landcover_colors = [
 ];
 ```
 
-We can check which categories are actually represented in the consensus map:
+We can check which categories are not actually represented in the consensus map:
 
 ```julia
 repr = sort(unique(values(consensus)))
+not_repr = [
+  class_names[i]
+  for i in eachindex(class_names)
+  if !(i in repr)
+]
+println(join(not_repr, "\n"))
 ```
 
 We can now create our plot:

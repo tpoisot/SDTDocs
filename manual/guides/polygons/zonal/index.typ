@@ -29,7 +29,7 @@ In addition, we will grab a layer for cultivated and managed vegetation #cite(<t
 ```julia
 using STAC
 biab = STAC.Catalog("https://stac.geobon.org/");
-L = SDMLayer(biab["earthenv_landcover"].items["class_7"].assets["class_7"]; SDT.boundingbox(aoi)...)
+L = SDMLayer(biab["earthenv_landcover"].items["class_7"].assets["class_7"], aoi)
 mask!(L, aoi)
 ```
 
@@ -66,7 +66,7 @@ This information is visualized in @fig-zonal-mosaic.
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 hm = heatmap!(ax, zones, colormap=:Greens)
-lines!(ax, reproject(ecoregions, L.crs), color=:black)
+lines!(ax, reproject(ecoregions, projection(L)), color=:black)
 Colorbar(f[1,2], hm)
 hidespines!(ax)
 hidedecorations!(ax)

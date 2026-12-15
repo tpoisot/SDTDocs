@@ -16,7 +16,7 @@ In practice, this approach is very useful to define categorical areas of habitat
 using STAC
 biab = STAC.Catalog("https://stac.geobon.org/");
 aoi = getpolygon(PolygonData(OpenStreetMap, Places); place="Vermont")
-slope = SDMLayer(biab["earthenv_topography"].items["slope"].assets["slope"]; SDT.boundingbox(aoi)...)
+slope = SDMLayer(biab["earthenv_topography"].items["slope"].assets["slope"], aoi)
 mask!(slope, aoi)
 ```
 

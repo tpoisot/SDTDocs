@@ -17,7 +17,7 @@ We will illustrate this with a layer of elevation data over the Lanaudière rég
 using STAC
 biab = STAC.Catalog("https://stac.geobon.org/");
 aoi = getpolygon(PolygonData(OpenStreetMap, Places); place="Lanaudière")
-elev = SDMLayer(biab["earthenv_topography"].items["elevation"].assets["elevation"]; SDT.boundingbox(aoi)...)
+elev = SDMLayer(biab["earthenv_topography"].items["elevation"].assets["elevation"], aoi)
 mask!(elev, aoi)
 ```
 

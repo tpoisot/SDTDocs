@@ -75,6 +75,12 @@ reproject(records, "EPSG:2292") |> first
 
 Only the points are returned, but they are returned in the order in which the occurrences themselves are stored. If a model is georeferenced, it can be used as an argument to `reproject` and its projected coordinates will be returned.
 
+Note that if we have a layer already, we can achieve the same result with:
+
+```julia
+reproject(records, projection(P)) |> first
+```
+
 = Reprojection of polygon data
 
 All polygon objects are accepted by `reproject`:

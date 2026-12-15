@@ -32,7 +32,7 @@ We retrieve the layers:
 ```julia
 n_layers = length(biab["earthenv_landcover"].items)
 landuse = SDMLayer{Float32}[
-  SDMLayer(biab["earthenv_landcover"].items["class_$(i)"].assets["class_$(i)"]; SDT.boundingbox(aoi)...)
+  SDMLayer(biab["earthenv_landcover"].items["class_$(i)"].assets["class_$(i)"], aoi)
   for i in 1:n_layers
 ]
 mask!(landuse, aoi)

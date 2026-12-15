@@ -26,10 +26,8 @@ aoi = add(
   countries["Ireland"],
   countries["United Kingdom"]
 )
-L = SDMLayer(wild_assets; SDT.boundingbox(aoi, padding=1.0)...)
+L = SDMLayer(wild_assets, aoi)
 ```
-
-#calepin.elements.callout(kind: "note", title: [Polygons and STAC])[As of now, reading from a STAC catalogue will not take a geometry as the second argument.]
 
 Note that the first argument is a STAC asset, but the usual keywords arguments to crop a layer apply here. The ability to crop is important, because the STAC layers can be very, very large. Information about the resolution and extent of the assets is provided by the STAC catalogue / API.
 

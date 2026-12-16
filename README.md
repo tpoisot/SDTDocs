@@ -20,13 +20,13 @@
 - [ ] Getting layers now and in the future
 - [ ] List raster layers
 - [ ] List polygon information
+- [ ] Reading parts of a layer
 - [x] Reading own layers
 - [x] Reading own occurrences
 - [x] Reading own polygons
 - [x] STAC catalogues
 
 ### Prepare and manipulate layers
-- [ ] Reading parts of a layer
 - [x] Arithmetic, statistics
 - [x] burnin!
 - [x] Clustering

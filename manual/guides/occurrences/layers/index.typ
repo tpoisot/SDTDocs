@@ -87,7 +87,8 @@ mask(temperature, records, Float16) / cellarea(temperature)
 Occurrences can be re-generated from a layer with type `SDMLayer{Bool}`, in which case cells with `true` get turned into an occurrence, and cells with `false` will be turned into an absence. This 
 
 ```julia
-pres = Occurrences(mask(temperature, records); entity="Bigfoot")
+pres = Occurrences(nodata(mask(temperature, records), false); entity="Bigfoot")
+length(pres)
 ```
 
 This approach is useful if you want to get the center of each cell that is occupied by a given type of observation. Note that there is a second way to generate this information by passing it _two_ layers (one where sites with presences are valued, one where sites with absences are valued).

@@ -1,10 +1,5 @@
 # SDT documentation overhaul
 
-## TODO
-
-- [ ] Port all examples to BIAB for consistency
-- [x] Expand the STAC vignette
-
 ## Tutorials
 
 ### Start here
@@ -12,7 +7,6 @@
 - [x] Getting started
 
 ### Worked examples
-- [ ] Using testing data
 - [ ] Predicting probabilities (AdaBoost)
 - [x] Conformal prediction
 - [x] Climate novelty and covariaye shift
@@ -52,8 +46,8 @@
 - [x] Masking with polygons
 
 ### Prepare occurrence and training data
-- [ ] Layers and occurrences
-- [ ] Occurrences from layers
+- [x] Layers and occurrences
+- [x] Occurrences from layers
 - [x] Pseudo-absences
 - [x] Spatial thinning
 

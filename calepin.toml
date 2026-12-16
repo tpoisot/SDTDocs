@@ -143,6 +143,8 @@ target = "manual/guides/polygons/tessellation/index.typ"
 [[sidebar.section.section]]
 title = "Prepare occurrence data"
 [[sidebar.section.section.item]]
+target = "manual/guides/occurrences/layers/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/occurrences/thinning/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/occurrences/pseudo-absences/index.typ"

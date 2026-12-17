@@ -2,9 +2,7 @@
 #import "/assets/usecase.typ": usecase
 
 #set document(title: [Neural Network classifier])
-#show: usecase.with(
-  related: ("NeuralNetwork",),
-)
+#show: usecase
 
 A neural network classifier (multi-layer perceptron, with only dense layers) predicts species occurrence by passing environmental variables through connected layers. Each layer combines outputs from the previous one to capture non-linear relationships and variable interactions directly from the data. They are very good at predicting complex relationships, but also very prone to overfitting.
 

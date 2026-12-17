@@ -45,7 +45,7 @@ The package will very flexibly work with an EPSG identifier (`"EPSG:XXXX"`), an 
 In order to bring this to a locally relevant projection (#link("https://epsg.io/2992")[EPSG:2292]), we need to interpolate this layer:
 
 ```julia
-P = interpolate(L; dest="EPSG:2292")
+P = interpolate(L, "EPSG:2292")
 ```
 
 Instead of a string, we can also use the output of `projection` on a layer in the CRS we want to project to.

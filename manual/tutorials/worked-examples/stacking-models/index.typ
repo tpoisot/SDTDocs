@@ -64,7 +64,7 @@ We can now retrieve the layers.
 
 ```julia
 L = Vector{SDMLayer{Float32}}(RasterData(CHELSA2, BioClim), aoi)
-L = [interpolate(l, dest=l.crs, newsize=(300, 300)) for l in L]
+L = [interpolate(l, projection(l); newsize=(300, 300)) for l in L]
 mask!(L, aoi)
 ```
 

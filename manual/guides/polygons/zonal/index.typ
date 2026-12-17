@@ -36,7 +36,7 @@ mask!(L, aoi)
 As this is a large layer, for the sake of illustration, we will coarsen it quite considerably, and put it in a regionally appropriate CRS:
 
 ```julia
-L = interpolate(L; dest="EPSG:32631", newsize=(250, 250))
+L = interpolate(L, "EPSG:32631"; newsize=(250, 250))
 ```
 
 = Polygon-aware mosaic

@@ -216,7 +216,11 @@ glob = "manual/reference/transformers/*.typ"
 [[sidebar.section.section]]
 title = "Classifiers"
 [[sidebar.section.section.item]]
-glob = "manual/reference/classifiers/*.typ"
+target = "manual/reference/classifiers/NeuralNetwork/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/reference/classifiers/Logistic/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/reference/classifiers/NaiveBayes/index.typ"
 
 [[sidebar.section.section]]
 title = "Polygon datasets"

@@ -4,7 +4,7 @@
 #set document(title: [Clustering])
 #show: usecase
 
-The purpose of this vignette is to demonstrate how we can use the `Clustering` package to apply k-means or fuzzy C-means on layers.
+The purpose of this vignette is to demonstrate how we can use the `Clustering` package to apply k-means, DBSCAN, or fuzzy C-means on layers.
 
 This functionality is supported through an extension, which is only active when the `Clustering` package is loaded.
 

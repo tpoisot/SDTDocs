@@ -312,7 +312,7 @@ We can now check the outcome:
 ```julia
 #| label: "fig-first-model-overfitting"
 #| fig-device-format: "png"
-#| fig-caption: "Learning curve for the model with a neural network."
+#| fig-caption: "Learning curve for the model with a neural network. In real life, this might call for a slightly lower learning rate."
 f = Figure()
 ax = Axis(f[1,1]; xlabel="Epoch", ylabel="Loss")
 lines!(ax, classifier(model).history.training, color=:black, label="Training")

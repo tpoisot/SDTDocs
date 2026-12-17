@@ -1,10 +1,10 @@
-// #import "/.calepin/calepin.typ" as calepin
-// #import "/assets/usecase.typ": usecase
+#import "/.calepin/calepin.typ" as calepin
+#import "/assets/usecase.typ": usecase
 
 #set document(title: [Neural Network classifier])
-// #show: usecase.with(
-//   related: ("NeuralNetwork",),
-// )
+#show: usecase.with(
+  related: ("NeuralNetwork",),
+)
 
 A neural network classifier (multi-layer perceptron, with only dense layers) predicts species occurrence by passing environmental variables through connected layers. Each layer combines outputs from the previous one to capture non-linear relationships and variable interactions directly from the data. They are very good at predicting complex relationships, but also very prone to overfitting.
 
@@ -111,7 +111,7 @@ $
 The momentum optimizer (`:momentum`) performs velocity-damped updates using only `:β₁`:
 
 $
-  m_t & = beta_1 m_(t-1) + g_t \
+      m_t & = beta_1 m_(t-1) + g_t \
   theta_t & = theta_(t-1) - eta dot m_t
 $
 

@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/assets/usecase.typ": usecase
 
-#set document(title: [Pseudo-absences and background])
+#set document(title: [Pseudo-absences])
 #show: usecase.with(related: ("pseudoabsencemask", "backgroundpoints",))
 
 n this vignette, we will generate some background points (pseudo-absences) using the different algorithms present in the package. The pseudo-absences are generated through the `PseudoAbsences` component package.

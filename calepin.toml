@@ -178,6 +178,8 @@ target = "manual/guides/test/shift-and-rotate/index.typ"
 [[sidebar.section.section]]
 title = "Interpret models"
 [[sidebar.section.section.item]]
+target = "manual/guides/interpret/responses/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/interpret/counterfactuals/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/interpret/conformal/index.typ"

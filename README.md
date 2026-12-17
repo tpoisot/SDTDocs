@@ -71,11 +71,11 @@
 
 ### Interpret models
 - [ ] Feature importance
-- [ ] Interpretability
 - [ ] Spatial boundaries
 - [ ] Variograms
-- [x] conformal
-- [x] counterfactuals
+- [x] Conformal
+- [x] Counterfactuals
+- [x] Interpretability
 
 ### Visualize
 - [ ] Bivariate

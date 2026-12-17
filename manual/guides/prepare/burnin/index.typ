@@ -39,4 +39,4 @@ elev_ft = burnin(elev, m)
 
 This gives us a layer where the values are updated. If you are not sure about the order in which values should be entered, this is the order returned by `findall(layer.indices)`.
 
-Using `burnin` is extremely useful when we want to lift numerical values out of a layer to perform a calculation that does not require spatial information.
+Using `burnin` is extremely useful when we want to lift numerical values out of a layer to perform a calculation that does not require spatial information. One of our most common uses cases is to rely on more advanced ML frameworks for prediction (like `Flux`, `BetaML`, or our curently unreleased `BART` package), and then re-inject the prediction into a layer.

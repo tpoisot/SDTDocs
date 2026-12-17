@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/assets/usecase.typ": usecase
 
-#set document(title: [Naive Bayes classifier])
+#set document(title: [Naive Bayes])
 #show: usecase.with(
   related: ("NaiveBayes",),
 )

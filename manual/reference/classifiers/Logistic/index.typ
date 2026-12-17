@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/assets/usecase.typ": usecase
 
-#set document(title: [Logistic classifier])
+#set document(title: [Logistic])
 #show: usecase.with(
   related: ("Logistic",),
 )

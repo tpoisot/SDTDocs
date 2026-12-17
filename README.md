@@ -65,7 +65,7 @@
 
 ### Test models
 - [ ] Fauxcurrences
-- [ ] Virtual species
+- [x] Virtual species
 - [x] Neutral landscapes
 - [x] Shift and rotate
 

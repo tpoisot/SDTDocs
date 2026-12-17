@@ -4,7 +4,7 @@
 #set document(title: [Pseudo-absences])
 #show: usecase.with(related: ("pseudoabsencemask", "backgroundpoints",))
 
-n this vignette, we will generate some background points (pseudo-absences) using the different algorithms present in the package. The pseudo-absences are generated through the `PseudoAbsences` component package.
+In this vignette, we will generate some background points (pseudo-absences) using the different algorithms present in the package. The pseudo-absences are generated through the `PseudoAbsences` component package.
 
 Pseudo-absence generation requires occurrences super-imposed on a layer, so we will collect a few occurrences, an area of interest, and a layer:
 

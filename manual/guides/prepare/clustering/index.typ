@@ -8,7 +8,6 @@ The purpose of this vignette is to demonstrate how we can use the `Clustering` p
 
 This functionality is supported through an extension, which is only active when the `Clustering` package is loaded.
 
-
 ```julia
 using Clustering
 ```

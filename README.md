@@ -52,10 +52,10 @@
 - [x] Spatial thinning
 
 ### Build and validate models
-- [ ] Calibration
 - [ ] Ensembles
 - [ ] Spatial cross-validation
 - [x] Bagging
+- [x] Calibration
 - [x] Cross-validation
 - [x] Hyper-parameters
 - [x] Pipeline

@@ -2,7 +2,7 @@
 #import "/assets/usecase.typ": usecase
 
 #set document(title: [Pseudo-absences])
-#show: usecase.with(related: ("pseudoabsencemask", "backgroundpoints",))
+#show: usecase.with(related: ("pseudoabsencemask", "backgroundpoints"))
 
 In this vignette, we will generate some background points (pseudo-absences) using the different algorithms present in the package. The pseudo-absences are generated through the `PseudoAbsences` component package.
 
@@ -49,17 +49,17 @@ The pseudo-absence mask that we generate with this line is shown in @fig-pa-degr
   fig-caption: [Area in which pseudo-absences can be sampled, which are guaranteed to be at least 0.5 degrees away from a grid cell that contains at least one occurrence.],
   fig-alt-text: "Map of 0.5 degrees away for pseudo-absences",
 )[
-```julia
-f = Figure()
-ax = Axis(f[1,1]; aspect=DataAspect())
-poly!(ax, landmass, color=:grey90)
-lines!(ax, landmass, color=:black)
-heatmap!(ax, pamask; colormap = cgrad([:transparent, :white]; alpha = 0.3))
-scatter!(ax, records; color = :black)
-hidespines!(ax)
-hidedecorations!(ax)
-current_figure()
-```
+  ```julia
+  f = Figure()
+  ax = Axis(f[1,1]; aspect=DataAspect())
+  poly!(ax, landmass, color=:grey90)
+  lines!(ax, landmass, color=:black)
+  heatmap!(ax, pamask; colormap = cgrad([:transparent, :white]; alpha = 0.3))
+  scatter!(ax, records; color = :black)
+  hidespines!(ax)
+  hidedecorations!(ax)
+  current_figure()
+  ```
 ]
 
 We can also generate pseudo-absence masks within a given range of radius from any observation #cite(<voll19bunch>). Note that the distance here is given in kilometers, but see `BetweenDegrees`.
@@ -76,20 +76,95 @@ This mask is shown in @fig-pa-between.
   fig-caption: [Area in which pseudo-absences can be sampled, within a range of distances.],
   fig-alt-text: "Map of rings around occurrences",
 )[
+  ```julia
+  f = Figure()
+  ax = Axis(f[1,1]; aspect=DataAspect())
+  poly!(ax, landmass, color=:grey90)
+  lines!(ax, landmass, color=:black)
+  heatmap!(ax, pamask; colormap = cgrad([:transparent, :white]; alpha = 0.3))
+  scatter!(ax, records; color = :black)
+  hidespines!(ax)
+  hidedecorations!(ax)
+  current_figure()
+  ```
+]
+
+In order to generate _background points_, the `pseudoabsencemask` function can take the keyword `background=true`, in which case occupied cells can also be used in the pseudo-absences layer. This is mostly used with Maxent.
+
+= Weighted selection of pseudo-absences
+
+The pseudo-absence mask can be generated as a layer of floating point values, in which case the cells will be sampled proportionally to their value. A common example is to use `DistanceToEvent`, which returns the distance to the nearest cell that contains an observation:
+
 ```julia
+dte = pseudoabsencemask(DistanceToEvent, presencelayer)
+```
+
+This is shown in @fig-pa-dte
+
+```julia
+#| label: "fig-pa-dte"
+#| fig-device-format: "png"
+#| fig-caption: "Pseudo-absence weighted mask."
 f = Figure()
 ax = Axis(f[1,1]; aspect=DataAspect())
 poly!(ax, landmass, color=:grey90)
 lines!(ax, landmass, color=:black)
-heatmap!(ax, pamask; colormap = cgrad([:transparent, :white]; alpha = 0.3))
+heatmap!(ax, dte; colormap = Reverse(:Greys))
 scatter!(ax, records; color = :black)
 hidespines!(ax)
 hidedecorations!(ax)
 current_figure()
 ```
-]
 
-In order to generate _background points_, the `pseudoabsencemask` function can take the keyword `background=true`, in which case occupied cells can also be used in the pseudo-absences layer. This is mostly used with Maxent.
+We can specify the function that is used by the mask; this function gets _all_ the distances to all cells with an event, and must return a scalar. By default, this is `minimum`, but we can use the same approach to look over more occurrences. When using the distance to an event, the pseudo-absence mask is sensitive to isolated occurrences. We can minimise this effect by looking at the average distance of the 5 nearest neighbors:
+
+```julia
+import Statistics
+function nearestfive(x::Vector{<:Real})
+  return Statistics.mean(x[partialsortperm(x, 1:5)])
+end
+dte5 = pseudoabsencemask(DistanceToEvent, presencelayer; f=nearestfive)
+```
+
+Compare the output of this, shown in @fig-pa-dte-five, to the version that considered all cells individually in @fig-pa-dte; this is likely to minimize the impact of very isolated observations.
+
+```julia
+#| label: "fig-pa-dte-five"
+#| fig-device-format: "png"
+#| fig-caption: "Pseudo-absence weighted mask by looking at the average distance over the five nearest cells."
+f = Figure()
+ax = Axis(f[1,1]; aspect=DataAspect())
+poly!(ax, landmass, color=:grey90)
+lines!(ax, landmass, color=:black)
+heatmap!(ax, dte5; colormap = Reverse(:Greys))
+scatter!(ax, records; color = :black)
+hidespines!(ax)
+hidedecorations!(ax)
+current_figure()
+```
+
+One common use-case of this approach is to limit the surface available for pseudo-absences to a radius away from observation, or more complex pseudo-absence schemes #cite(<voll19bunch>):
+
+```julia
+dtemask = nodata(dte5, d -> (90. >= d)) .> 0
+```
+
+The version with averaged distance over the closest five observations, as well as a minimum buffer of 90km, is shown in @fig-pa-dte-five-buffer.
+
+```julia
+#| label: "fig-pa-dte-five-buffer"
+#| fig-device-format: "png"
+#| fig-caption: "Pseudo-absence weighted mask with a buffer of 90km around the nearest cluster of five observations."
+f = Figure()
+ax = Axis(f[1,1]; aspect=DataAspect())
+poly!(ax, landmass, color=:grey90)
+lines!(ax, landmass, color=:black)
+heatmap!(ax, dtemask; colormap = cgrad([:white, :white]; alpha = 0.3))
+scatter!(ax, records; color = :black)
+hidespines!(ax)
+hidedecorations!(ax)
+current_figure()
+```
 
 = Selection of pseudo-absences
 
@@ -107,16 +182,16 @@ The outcome of this step is shown in @fig-pa-pa. We have generated two pseudo-ab
   fig-caption: [Area in which pseudo-absences can be sampled, within a range of distances, and an illustration of the sampled pseudo-absences.],
   fig-alt-text: "Map of rings around occurrences with pseudo-absences",
 )[
-```julia
-f = Figure()
-ax = Axis(f[1,1]; aspect=DataAspect())
-poly!(ax, landmass, color=:grey90)
-lines!(ax, landmass, color=:black)
-heatmap!(ax, pamask; colormap = cgrad([:transparent, :white]; alpha = 0.3))
-scatter!(ax, records; color = :black)
-scatter!(ax, absencelayer; color = :red)
-hidespines!(ax)
-hidedecorations!(ax)
-current_figure()
-```
+  ```julia
+  f = Figure()
+  ax = Axis(f[1,1]; aspect=DataAspect())
+  poly!(ax, landmass, color=:grey90)
+  lines!(ax, landmass, color=:black)
+  heatmap!(ax, pamask; colormap = cgrad([:transparent, :white]; alpha = 0.3))
+  scatter!(ax, records; color = :black)
+  scatter!(ax, absencelayer; color = :red)
+  hidespines!(ax)
+  hidedecorations!(ax)
+  current_figure()
+  ```
 ]

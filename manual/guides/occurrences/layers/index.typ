@@ -7,7 +7,7 @@
 In this vignette, we will illustrate how layers and occurrences can interact. We will look at some of the demonstration data from the `OccurrencesInterface` package, which are Sasquatch sightings.
 
 ```julia
-aoi = getpolygon(PolygonData(OpenStreetMap, Places); place="Nevada")
+aoi = getpolygon(PolygonData(OpenStreetMap, Places); place="Idaho")
 records = OccurrencesInterface.__demodata()
 records = Occurrences(mask(records, aoi));
 ```

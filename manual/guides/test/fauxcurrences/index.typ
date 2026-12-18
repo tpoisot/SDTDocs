@@ -238,6 +238,7 @@ We can also look at the per-matrix score, out of all the distance bins (set as a
 The observations are in grey, the intra-specific distances use the colors from the map, and the inter-specific distances are in black.
 
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax1 = Axis(f[2, 1])
 ax2 = Axis(f[1, 1])

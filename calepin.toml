@@ -206,6 +206,8 @@ title = "Explanations"
 title = "Concepts"
 [[sidebar.section.section.item]]
 target = "manual/explanations/concepts/sdm/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/explanations/concepts/pseudoabsences/index.typ"
 
 [[sidebar.section.section]]
 title = "Toolkit"

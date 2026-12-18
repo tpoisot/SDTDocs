@@ -44,13 +44,7 @@
     }
 
     .sourceCode:not(.figure-code-collapsed) .figure-code-toggle {
-        display: block;
-        box-sizing: border-box;
-        width: calc(100% + 2rem);
-        margin: 1rem -1rem -1rem;
-        padding: 0.5rem 1rem;
-        background-color: color-mix(in oklab, var(--color-border) 5%, var(--surface-background) 90%);
-        border-radius: 0 0 var(--radius) var(--radius);
+        padding-top: 1rem;
     }
 
     .sourceCode.figure-code-collapsed pre,
@@ -84,8 +78,10 @@
             const isFigure = nextSibling?.matches('figure');
             const isWrappedFigure = nextSibling?.classList.contains('calepin-figure') || 
                                    Array.from(nextSibling?.classList || []).some(cls => cls.startsWith('calepin-figure'));
+            const isFigureWidthImage = nextSibling?.matches('div') &&
+                                       nextSibling.querySelector('img.calepin-figure-width');
 
-            if (isFigure || isWrappedFigure) {
+            if (isFigure || isWrappedFigure || isFigureWidthImage) {
                 container.classList.add('figure-code-collapsed');
 
                 const toggle = document.createElement('button');

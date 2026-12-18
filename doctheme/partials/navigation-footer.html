@@ -8,7 +8,15 @@
         </a>
         {% endfor %}
     </div>
-    <button class="dark-mode-toggle" id="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <i class="toggle-icon" data-lucide="lightbulb" aria-hidden="true"></i>
-    </button>
+    <div class="footer-controls">
+        {% if site.pagefind %}
+        <button class="search-icon-toggle" type="button" aria-label="Search documentation"
+            title="Search" aria-haspopup="dialog" data-manual-search-trigger>
+            <i data-lucide="search" aria-hidden="true"></i>
+        </button>
+        {% endif %}
+        <button class="dark-mode-toggle" id="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <i class="toggle-icon" data-lucide="lightbulb" aria-hidden="true"></i>
+        </button>
+    </div>
 </footer>

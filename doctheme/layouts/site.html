@@ -15,6 +15,18 @@
 
     {% if site.pagefind %}
     <pagefind-modal></pagefind-modal>
+    <dialog class="manual-website-search-dialog" aria-label="Search documentation" data-manual-search-dialog>
+        <form class="manual-website-search" role="search" data-manual-search-form>
+            <input class="manual-website-search-input" type="search" placeholder="Search documentation"
+                aria-label="Search documentation" role="combobox" aria-autocomplete="list"
+                aria-haspopup="listbox" aria-controls="manual-search-results" aria-expanded="false"
+                autocomplete="off" spellcheck="false" data-manual-search-input>
+            <button class="manual-website-search-close" type="button" aria-label="Close search"
+                data-manual-search-close>&times;</button>
+        </form>
+        <div class="manual-website-search-results" id="manual-search-results" role="listbox"
+            aria-label="Search results" hidden data-manual-search-results></div>
+    </dialog>
     {% endif %}
 
     {% include "partials/content-main.html" %}

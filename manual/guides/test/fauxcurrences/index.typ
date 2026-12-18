@@ -189,7 +189,7 @@ end
 
 The call to `step!` is pretty lengthy. The reason for this is very simple: `step!` will update as much information as it can in place when a change is made. This means that there are no objects created (only changed). The downside is that the function needs to be given a lot of information.
 
-Depending on the number of species (and the structure of the weight matrix), this step will be taking a little while. This is because, assuming we want $n$ points for $r$ species, each step has a complexity on the order of $rn^2$, which isn't terribly good.
+Depending on the number of species (and the structure of the weight matrix), this step will be taking a little while. This is because, assuming we want $n$ points for $r$ species, each step has a complexity on the order of $r n^2$, which isn't terribly good.
 
 = Analyzing the quality of fauxcurrences
 

@@ -1,9 +1,4 @@
 {% if site.pagefind %}
-<div class="manual-website-search-item">
-    <form class="manual-website-search" role="search" data-manual-search-form>
-        <input class="manual-website-search-input" type="text" placeholder="Search" aria-label="Search documentation"
-            aria-haspopup="listbox" aria-expanded="false" autocomplete="off" spellcheck="false"
-            data-manual-search-input>
-    </form>
-</div>
+<button class="manual-website-search-item" type="button" aria-haspopup="dialog"
+    data-manual-search-trigger>Search</button>
 {% endif %}

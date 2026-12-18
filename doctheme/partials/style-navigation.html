@@ -70,16 +70,30 @@
     }
 
     .on-page {
-        background: color-mix(in srgb, var(--color-nav-secondary) 92%, transparent);
-        backdrop-filter: blur(12px);
+        background: transparent;
     }
 
-    .on-page .accordion,
+    .on-page .accordion {
+        --on-page-border-width: 1px;
+        box-sizing: border-box;
+        border: var(--on-page-border-width) solid var(--color-border-muted);
+        border-radius: var(--radius);
+        background: var(--surface-background);
+    }
+
     .on-page .accordion-content,
     .on-page .accordion ul,
     .on-page .accordion li,
-    .on-page .accordion a {
+    .on-page .accordion a,
+    .on-page .accordion-item>.accordion-title:hover,
+    .on-page .accordion-item>.accordion-title:focus,
+    .on-page .accordion-item.is-active>.accordion-content {
         background: none;
+    }
+
+    .on-page .accordion-item:last-child>.accordion-title,
+    .on-page .accordion-item:last-child>.accordion-content:last-child {
+        border: 0;
     }
 
     .on-page .accordion-title {
@@ -97,23 +111,13 @@
         top: 50%;
         width: 18px;
         height: 18px;
-        transform: translateY(-50%);
+        transform: translateY(-50%) rotate(180deg);
         transition: transform 0.15s;
         stroke-width: 1.5;
     }
 
     .on-page .accordion-item.is-active>.accordion-title .toc-toggle-icon {
-        transform: translateY(-50%) rotate(180deg);
-    }
-
-    @media (min-width: 64em) {
-        .on-page .toc-toggle-icon {
-            transform: translateY(-50%) rotate(180deg);
-        }
-
-        .on-page .accordion-item.is-active>.accordion-title .toc-toggle-icon {
-            transform: translateY(-50%);
-        }
+        transform: translateY(-50%);
     }
 
     #site-nav .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle)>a {
@@ -150,6 +154,14 @@
         gap: 1rem;
     }
 
+    .footer-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-left: auto;
+    }
+
+    .search-icon-toggle,
     .dark-mode-toggle {
         display: flex;
         align-items: center;
@@ -160,7 +172,23 @@
         cursor: pointer;
         color: var(--color-muted);
         transition: all 0.3s ease;
+    }
+
+    .dark-mode-toggle {
         margin-left: auto;
+    }
+
+    .search-icon-toggle {
+        color: var(--palette-leaf);
+    }
+
+    .search-icon-toggle:hover {
+        color: var(--palette-clay);
+    }
+
+    .search-icon-toggle:focus-visible {
+        outline: 2px solid var(--color-link-active);
+        outline-offset: 2px;
     }
 
     .dark-mode-toggle:hover {
@@ -171,7 +199,8 @@
         transform: scale(0.95);
     }
 
-    .dark-mode-toggle .toggle-icon {
+    .dark-mode-toggle .toggle-icon,
+    .search-icon-toggle svg {
         width: 16px;
         height: 16px;
         stroke-width: 2;

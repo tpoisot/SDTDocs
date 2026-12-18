@@ -3,116 +3,129 @@
         display: flex;
         align-items: center;
         flex: none;
-        padding: var(--nav-vert-pad) var(--nav-pad);
+        box-sizing: border-box;
+        width: calc(100% - var(--nav-pad));
+        height: 2.75rem;
+        margin: .5rem calc(var(--nav-pad) / 2) 0;
+        padding: 0 calc(var(--nav-pad) / 2);
+        border: 1px solid var(--color-border-muted);
+        border-radius: var(--radius);
         color: var(--color-muted);
-        font-size: .85rem;
+        background: transparent;
+        font-size: 1rem;
         font-weight: 400;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .manual-website-search-item:focus-visible,
+    .manual-website-search-close:focus-visible {
+        outline: 2px solid var(--color-link-active);
+        outline-offset: 2px;
+    }
+
+    @media (min-width: 64em) {
+        .manual-website-search-item {
+            display: none;
+        }
+    }
+
+    .manual-website-search-dialog {
+        position: fixed;
+        inset: 0;
+        box-sizing: border-box;
+        width: min(40rem, calc(100% - 2rem));
+        max-width: none;
+        max-height: 70vh;
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--color-border-muted);
+        border-radius: var(--radius);
+        background: var(--surface-background);
+        color: var(--text-primary);
+        overflow: hidden;
+    }
+
+    .manual-website-search-dialog[open] {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .manual-website-search-dialog::backdrop {
+        background: rgb(0 0 0 / 18%);
     }
 
     .manual-website-search {
         display: flex;
         align-items: center;
-        width: 100%;
+        flex: none;
+        gap: .75rem;
         margin: 0;
+        padding: .5rem 1rem;
+        border-bottom: 1px solid var(--color-border-muted);
     }
 
-    input.manual-website-search-input {
-        -webkit-appearance: none !important;
-        appearance: none !important;
-        box-sizing: border-box;
-        width: 100%;
+    input.manual-website-search-input,
+    input.manual-website-search-input:focus {
+        flex: 1;
+        min-width: 0;
+        height: 2.5rem;
         margin: 0;
         padding: 0;
-        background: transparent !important;
-        background-color: transparent !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        outline: none !important;
-        transition: border-color 0.2s ease;
-        color: var(--color-active);
-        font-size: inherit;
-        font-weight: inherit;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--text-primary);
+        font-size: 1rem;
     }
 
     input.manual-website-search-input::placeholder {
         color: var(--color-muted);
-        opacity: 1;
     }
 
-    @media (min-width: 64em) {
-        .manual-website-search-item {
-            height: var(--footer-height);
-            box-sizing: border-box;
-            padding: 0 var(--nav-pad);
-            border-top: 1px solid var(--color-border);
-            background: color-mix(in srgb, var(--color-nav-secondary) 92%, transparent);
-            backdrop-filter: blur(12px);
-            color: #8a8a8a;
-            font-size: .75rem;
-            font-weight: 700;
-        }
-
-        .manual-website-search,
-        input.manual-website-search-input {
-            height: 100%;
-        }
+    input.manual-website-search-input::-webkit-search-cancel-button {
+        -webkit-appearance: none;
     }
 
-    input.manual-website-search-input:focus,
-    input.manual-website-search-input:focus-visible,
-    input.manual-website-search-input:active {
-        background: transparent !important;
-        background-color: transparent !important;
-        border-bottom-color: #111 !important;
-        box-shadow: none !important;
-        outline: none !important;
+    .manual-website-search-close {
+        flex: none;
+        width: 2rem;
+        height: 2rem;
+        border: 0;
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--color-muted);
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
     }
 
-    input.manual-website-search-input:-webkit-autofill,
-    input.manual-website-search-input:-webkit-autofill:hover,
-    input.manual-website-search-input:-webkit-autofill:focus,
-    input.manual-website-search-input:-webkit-autofill:active {
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: #111 !important;
-        transition: background-color 5000s ease-in-out 0s;
-        box-shadow: none !important;
+    .manual-website-search-close:hover {
+        color: var(--text-primary);
     }
 
     .manual-website-search-results {
-        position: fixed;
-        width: 60%;
-        max-width: 900px;
-        max-height: 50%;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius);
-        background: color-mix(in srgb, var(--color-nav-secondary) 92%, transparent);
-        backdrop-filter: blur(6px);
-        z-index: 10000;
-        padding: calc(var(--nav-pad) * 0.5);
-        overflow: scroll;
+        min-height: 0;
+        padding: .5rem;
+        overflow-y: auto;
     }
 
-    @media (max-width: 63.99em) {
-        .manual-website-search-results {
-            width: 90%;
-            max-width: none;
-            max-height: 70vh;
-        }
+    .manual-website-search-empty {
+        margin: 0;
+        padding: .75rem;
+        color: var(--color-muted);
     }
 
     a.manual-website-search-result,
     a.manual-website-search-subresult {
-        padding: calc(var(--nav-pad) * 0.5);
-        color: var(--color-semi);
         display: block;
+        padding: .75rem;
+        color: var(--color-semi);
+        border-radius: var(--radius);
     }
 
     a.manual-website-search-subresult {
-        padding-left: var(--nav-pad);
+        margin-left: .75rem;
         font-size: 90%;
     }
 
@@ -124,16 +137,20 @@
 
     span.manual-website-search-result-excerpt,
     span.manual-website-search-subresult-excerpt {
-        font-weight: 300;
+        display: -webkit-box;
+        margin-top: .25rem;
+        overflow: hidden;
+        color: var(--color-muted);
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
     }
 
-
     a.manual-website-search-result:hover,
-    a.manual-website-search-subresult:hover {
+    a.manual-website-search-result:focus-visible,
+    a.manual-website-search-subresult:hover,
+    a.manual-website-search-subresult:focus-visible {
         color: var(--color-active);
-        font-weight: 700 !important;
         background-color: color-mix(in srgb, var(--palette-clay) 5%, transparent);
-        border-radius: var(--radius);
     }
 </style>
 
@@ -338,21 +355,32 @@
         }
 
         function initNavbarSearch() {
+            const triggers = document.querySelectorAll("[data-manual-search-trigger]");
+            const dialog = document.querySelector("[data-manual-search-dialog]");
             const input = document.querySelector("[data-manual-search-input]");
-            if (!input) return;
+            if (!triggers.length || !dialog || !input) return;
             const form = input.closest("[data-manual-search-form]");
             const results = document.querySelector("[data-manual-search-results]");
+            const closeButton = dialog.querySelector("[data-manual-search-close]");
 
             let opening = false;
             let searchTimer = 0;
             let searchToken = 0;
+            const openSearch = () => {
+                if (!dialog.open) dialog.showModal();
+                input.focus();
+            };
             const openFromInput = async () => {
                 if (opening) return;
+                if (typeof pagefindModal()?.open !== "function") {
+                    results?.querySelector("a")?.focus();
+                    return;
+                }
                 opening = true;
                 try {
-                    const opened = await openPagefindSearch(input.value.trim());
-                    if (opened) input.value = "";
-                    if (opened && results) clearSearchResults(input, results);
+                    const query = input.value.trim();
+                    dialog.close();
+                    await openPagefindSearch(query);
                 } finally {
                     opening = false;
                 }
@@ -368,6 +396,7 @@
                     return;
                 }
 
+                renderSearchMessage(input, results, "Searching...");
                 searchTimer = window.setTimeout(async () => {
                     try {
                         const pagefind = await loadPagefindModule();
@@ -389,22 +418,33 @@
                 openFromInput();
             });
 
-            input.addEventListener("input", scheduleSuggestions);
-            input.addEventListener("focus", scheduleSuggestions);
-            input.addEventListener("keydown", (event) => {
-                if (event.key === "Enter") {
-                    event.preventDefault();
-                    openFromInput();
-                } else if (event.key === "Escape") {
-                    if (results) clearSearchResults(input, results);
-                    input.blur();
+            triggers.forEach((trigger) => trigger.addEventListener("click", openSearch));
+            closeButton?.addEventListener("click", () => dialog.close());
+            results?.addEventListener("click", (event) => {
+                if (event.target.closest("a")) dialog.close();
+            });
+            dialog.addEventListener("close", () => {
+                window.clearTimeout(searchTimer);
+                searchToken++;
+                if (results) clearSearchResults(input, results);
+            });
+            dialog.addEventListener("keydown", (event) => {
+                if (event.key !== "Escape") return;
+                event.preventDefault();
+                event.stopPropagation();
+                dialog.close();
+            });
+            dialog.addEventListener("click", (event) => {
+                if (event.target !== dialog) return;
+                const bounds = dialog.getBoundingClientRect();
+                if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                    event.clientY < bounds.top || event.clientY > bounds.bottom) {
+                    dialog.close();
                 }
             });
 
-            document.addEventListener("click", (event) => {
-                if (!results || form?.contains(event.target)) return;
-                clearSearchResults(input, results);
-            });
+            input.addEventListener("input", scheduleSuggestions);
+            input.addEventListener("focus", scheduleSuggestions);
 
             document.addEventListener("keydown", (event) => {
                 const modifier = /Mac|iPhone|iPad|iPod/.test(window.navigator.platform)
@@ -421,7 +461,7 @@
                 }
 
                 event.preventDefault();
-                input.focus();
+                openSearch();
             });
         }
 

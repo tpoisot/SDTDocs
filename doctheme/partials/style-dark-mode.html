@@ -10,12 +10,14 @@
 
             --surface-page: #111;
             --surface-background: #1a1a1a;
+            --surface-nav-controls: #2d2d2d;
             --surface-code: #242424;
 
             --color-nav-primary: #1a1a1a;
             --color-nav-secondary: #242424;
 
             --color-border: #333;
+            --color-border-muted: #292929;
             --color-border-strong: #444;
 
             --color-link-active: #64b5f6;
@@ -45,12 +47,14 @@
 
         --surface-page: #111;
         --surface-background: #1a1a1a;
+        --surface-nav-controls: #2d2d2d;
         --surface-code: #242424;
 
         --color-nav-primary: #1a1a1a;
         --color-nav-secondary: #242424;
 
         --color-border: #333;
+        --color-border-muted: #292929;
         --color-border-strong: #444;
 
         --color-link-active: #64b5f6;
@@ -90,12 +94,6 @@
         background-color: color-mix(in srgb, var(--palette-clay) 20%, transparent);
     }
 
-    /* On-page menu border in dark mode */
-    html.dark-mode .on-page {
-        border-bottom-color: var(--color-border);
-        border-top-color: var(--color-border);
-    }
-
     /* Menu toggle icon visibility in dark mode */
     html.dark-mode .nav-toggle {
         color: #e0e0e0;
@@ -106,6 +104,7 @@
         filter: brightness(0) invert(1) brightness(1.1);
     }
 
+    html.dark-mode img.calepin-figure-width,
     html.dark-mode .calepin-figure-width figure img {
         filter: invert(100%);
     }

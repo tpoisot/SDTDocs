@@ -22,8 +22,7 @@
         });
     })();
 
-    // Magellan: offsets depend on the breakpoint (fixed top bar + "On this page"
-    // strip on mobile, nothing on large screens), and the title follows the active section.
+    // Magellan: account for the fixed top bar on mobile and track the active section.
     (function () {
         var $toc = $('#on-page-menu');
         var magellan = $toc.data('zfPlugin');
@@ -33,8 +32,7 @@
 
         function setOffsets() {
             if (!magellan) return;
-            var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-            var px = large.matches ? 0 : Math.round(6.25 * rem);   // 3.5rem + 2.75rem
+            var px = large.matches ? 0 : Math.round(document.querySelector('#site-nav .brand').getBoundingClientRect().height);
             magellan.options.offset = px;       // where a clicked heading lands
             magellan.options.barOffset = px;    // when a section counts as "current"
             if (typeof magellan.calcPoints === 'function') magellan.calcPoints();

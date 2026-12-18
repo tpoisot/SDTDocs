@@ -1,16 +1,17 @@
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Geist:ital,wght@0,100..900;1,100..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
     :root {
 
         /* fonts */
-        --font-main: "Geist";
-        --font-mono: "Geist Mono";
+        --font-main: "Inter";
+        --font-mono: "JetBrains Mono";
 
         /* Font Variants using font-variation-settings */
         --variant-body: "wght" 410;
         --variant-callout-type: "wght" 500;
-        --variant-callout-title: "wght" 480;
+        --variant-callout-title: "wght" 550;
         --variant-callout-content: "wght" 400;
         --variant-body-bold: "wght" 520;
         --variant-body-italic: "ital" 1, "wght" 410;
@@ -24,16 +25,19 @@
         --variant-brand-tagline: "wght" 500;
         --variant-navbar-section-title: "wght" 500;
         --variant-navbar-subsection-title: "wght" 450;
-        --variant-code-inline: "wght" 460;
-        --variant-code-block: "wght" 450;
-        --variant-code-block-output: "wght" 400;
+        --variant-code-inline: "wght" 480;
+        --variant-code-block: "wght" 420;
+        --variant-code-block-output: "wght" 380;
 
         /* dimensions */
         --nav-width: 20rem;
         --nav-pad: 1.5rem;
+        --site-shell-width: 70rem;
+        --site-shell-offset: max(0px, calc((100vw - var(--site-shell-width)) / 2));
+        --article-width: 80ch;
 
         --nav-vert-pad: .55rem;
-        --radius: 0px;
+        --radius: .25rem;
 
         /* single left/right padding used by everything in the navbar */
         --logo-size: 2rem;
@@ -50,6 +54,7 @@
         --breakpoint-large: 64em;
 
         --color-border: #d6d6d6;
+        --color-border-muted: #f8f8f8;
         --color-border-strong: #c6c6c6;
 
         /* palette */
@@ -75,6 +80,7 @@
 
         /* surfaces */
         --surface-background: #fff;
+        --surface-nav-controls: #fcfcfc;
         --surface-code: #fcfcfc;
         --surface-page: #fff;
 

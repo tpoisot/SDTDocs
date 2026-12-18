@@ -1,6 +1,6 @@
 <style>
     html {
-        scroll-padding-top: calc(var(--bar-height) + var(--toc-height));
+        scroll-padding-top: var(--bar-height);
         font-variation-settings: var(--variant-body);
     }
 
@@ -72,7 +72,7 @@
     }
 
     main h3 {
-        color: var(--color-semi);
+        color: var(--color-active);
         font-size: 1.25rem;
         margin-top: 3rem;
     }
@@ -112,7 +112,7 @@
         left: 0;
         right: 0;
         z-index: 1000;
-        background: var(--color-nav-primary);
+        background: var(--surface-page);
         border-bottom: 1px solid var(--color-border);
     }
 
@@ -158,19 +158,24 @@
         display: none;
     }
 
-    /* ---------- ON THIS PAGE: accordion under the top bar ---------- */
+    /* ---------- ON THIS PAGE: accordion at the bottom ---------- */
     .on-page {
         position: fixed;
-        top: var(--bar-height);
-        left: 0;
-        right: 0;
+        bottom: .75rem;
+        left: 1rem;
+        right: 1rem;
         z-index: 900;
         /* below the nav so the open menu covers it */
-        border-bottom: 1px solid var(--color-border);
+        border: 0;
     }
 
     .on-page .accordion {
         margin: 0;
+    }
+
+    .on-page .accordion-item {
+        display: flex;
+        flex-direction: column-reverse;
     }
 
     .on-page .accordion-title {
@@ -232,6 +237,6 @@
 
     /* ---------- MAIN: fluid ---------- */
     .site-main {
-        padding: calc(var(--bar-height) + var(--toc-height) + 1rem) 1rem 2rem;
+        padding: calc(var(--bar-height) + 1rem) 1rem calc(var(--toc-height) + 2rem);
     }
 </style>

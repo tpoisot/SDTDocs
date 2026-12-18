@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/assets/usecase.typ": usecase
 
-#set document(title: [Response curves])
+#set document(title: [Model responses])
 #show: usecase
 
 The purpose of this vignette is to show how to generate explanations from `SDeMo` models, using partial responses, partial dependence plots, and Shapley values.

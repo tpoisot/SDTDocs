@@ -71,7 +71,7 @@
 
 ### Interpret models
 - [ ] Feature importance
-- [ ] Spatial boundaries
+- [x] Spatial boundaries
 - [ ] Variograms
 - [x] Conformal
 - [x] Counterfactuals

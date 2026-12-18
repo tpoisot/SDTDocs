@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/assets/usecase.typ": usecase
 
-#set document(title: [Reclassifying values in a layer])
+#set document(title: [Reclassifying layers])
 #show: usecase.with(
   related: (
     "reclassify",

@@ -9,7 +9,7 @@ The purpose of this vignette is to show how to generate explanations from `SDeMo
 Let's grab the demonstration data, and feed them to a simple multi-layer perceptron:
 
 ```julia
-model = SDM(RawData, NeuralNetwork, SDeMo.__demodata()...)
+model = SDM(PCATransform, Logistic, SDeMo.__demodata()...)
 variables!(model, ForwardSelection; included = [1, 12])
 ```
 
@@ -264,7 +264,7 @@ This is presented in @fig-resp-pdp-surface. Note that this accounts for the vari
 ```julia
 #| label: "fig-resp-pdp-surface"
 #| fig-device-format: "png"
-#| fig-caption: "Ceteris paribus plot for the first training instance."
+#| fig-caption: "Partial dependence plot for two variables."
 f = Figure()
 ax = Axis(
     f[1, 1];

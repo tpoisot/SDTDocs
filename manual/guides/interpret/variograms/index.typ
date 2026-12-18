@@ -2,7 +2,7 @@
 #import "/assets/usecase.typ": usecase
 
 #set document(title: [Variograms])
-#show: usecase.with(related: "variogram", "fitvariogram")
+#show: usecase.with(related: ("variogram", "fitvariogram",))
 
 The package has limited functionalities to generate and fit empirical variograms. These are intended as companion functions to the tessellation feature, in order to approximate a relevant size for the tiling, but can also be used to measure some core spatial properties of objects with coordinates.
 

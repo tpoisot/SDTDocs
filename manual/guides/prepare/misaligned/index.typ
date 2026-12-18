@@ -1,7 +1,7 @@
 #import "/.calepin/calepin.typ" as calepin
 #import "/assets/usecase.typ": usecase
 
-#set document(title: [Dealing with mismatched layers])
+#set document(title: [Misaligned layers])
 #show: usecase.with(
   related: (
     "burnin",

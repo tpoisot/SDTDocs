@@ -64,7 +64,7 @@
 - [x] Variable selection
 
 ### Test models
-- [ ] Fauxcurrences
+- [x] Fauxcurrences
 - [x] Virtual species
 - [x] Neutral landscapes
 - [x] Shift and rotate

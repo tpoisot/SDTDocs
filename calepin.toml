@@ -176,6 +176,8 @@ target = "manual/guides/test/neutral-landscapes/index.typ"
 target = "manual/guides/test/shift-and-rotate/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/test/virtual-species/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/test/fauxcurrences/index.typ"
 
 [[sidebar.section.section]]
 title = "Interpret outputs"

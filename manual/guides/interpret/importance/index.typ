@@ -86,12 +86,13 @@ We can also derive a measure of feature importance from the partial dependence p
 
 ```julia
 #| fig-device-format: "png"
+import Statistics
 f = Figure()
 ax = Axis(f[1,1], xlabel="BIO1", ylabel="Effect")
 vlines!(ax, features(model, 1), ymax=0.03, color=:grey70)
 x, y = explainmodel(PartialDependence, model, 1, 50; threshold=false)
 lines!(ax, x, y, color=:black)
-hlines!(ax, mean(y), linestyle=:dash, color=:grey60)
+hlines!(ax, Statistics.mean(y), linestyle=:dash, color=:grey60)
 tightlimits!(ax)
 ylims!(ax, 0, 1)
 current_figure()

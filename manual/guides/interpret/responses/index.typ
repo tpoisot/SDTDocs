@@ -53,7 +53,7 @@ scatter!(ax, px, py; color = :black, marker = :rect)
 current_figure()
 ```
 
-Instead of the number of equally spaced sampled, we can simply pass a collection of numerical values, at which the partial response will be evaluated.
+Instead of the number of equally spaced samples, we can simply pass a collection of numerical values, at which the partial response will be evaluated.
 
 Response variables work over pairs of variables:
 

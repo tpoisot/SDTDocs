@@ -70,7 +70,7 @@
 - [x] Shift and rotate
 
 ### Interpret models
-- [ ] Feature importance
+- [x] Feature importance
 - [x] Spatial boundaries
 - [x] Variograms
 - [x] Conformal

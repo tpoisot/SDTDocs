@@ -180,6 +180,8 @@ target = "manual/guides/test/virtual-species/index.typ"
 [[sidebar.section.section]]
 title = "Interpret outputs"
 [[sidebar.section.section.item]]
+target = "manual/guides/interpret/importance/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/interpret/responses/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/interpret/counterfactuals/index.typ"

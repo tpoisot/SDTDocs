@@ -100,6 +100,7 @@ current_figure()
 It is usually more meaningful to represent this on a circular radius:
 
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = PolarAxis(f[1, 1]; theta_0 = -pi / 2, direction = -1)
 scatter!(ax, deg2rad.(W.direction), W.rate, color=:black, markersize=4)

@@ -32,7 +32,6 @@ If we want to turn off the interactions between variables while keeping the squa
 
 ```julia
 hyperparameters!(classifier(model), :interactions, :self)
-train!(model)
 ```
 
 #calepin.elements.callout(kind: "caution", title: [Accepted values])[

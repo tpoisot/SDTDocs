@@ -1,7 +1,7 @@
 <style>
     .site-menu .menu>li.menu-text.has-section-icon {
         position: relative;
-        padding-right: calc(var(--nav-pad) + 18px);
+        padding-right: calc(var(--nav-pad) + var(--nav-offset));
     }
 
     .site-menu .menu>li.menu-text .section-icon {
@@ -55,7 +55,7 @@
 
     #site-nav li.is-active a[aria-current="page"] {
         position: relative;
-        padding-right: calc(var(--nav-pad) + 18px);
+        padding-right: calc(var(--nav-pad) + var(--nav-offset));
     }
 
     #site-nav li.is-active a[aria-current="page"] .nav-active-indicator {
@@ -122,7 +122,7 @@
 
     #site-nav .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle)>a {
         position: relative;
-        padding-right: calc(var(--nav-pad) + 18px);
+        padding-right: calc(var(--nav-pad) + var(--nav-offset));
     }
 
     #site-nav .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle)>a::after {

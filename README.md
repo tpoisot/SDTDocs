@@ -16,11 +16,11 @@
 ## Guides
 
 ### Get data
-- [ ] GBIF API, GBIF downloads, local GBIF files
 - [ ] Getting layers now and in the future
-- [ ] List raster layers
 - [ ] List polygon information
+- [ ] List raster layers
 - [ ] Reading parts of a layer
+- [x] GBIF API, GBIF downloads, local GBIF files
 - [x] Reading own layers
 - [x] Reading own occurrences
 - [x] Reading own polygons

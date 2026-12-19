@@ -1,31 +1,35 @@
 <style>
     .calepin-figure-width {
-        width: 90% !important;
-    }
-
-    img.calepin-figure-width:not(figure > img.calepin-figure-width) {
-        margin: 2rem 0rem;
-    }
-
-    figure {
-        width: 90%;
-        display: block;
-        text-align: center;
-        margin: 2rem 0rem;
-    }
-
-    figure img {
-        max-width: 100%;
-        margin: 0px auto;
+        width: 100% !important;
     }
 
     figure figcaption {
         margin: 0px auto;
         margin-top: 1.25rem;
-        color: var(--color-semi);
+        color: var(--color-active);
         width: 80%;
         text-align: left;
         line-height: 1.1rem;
-        font-size: 0.9rem;
+        font-size: 0.95rem;
+    }
+
+    .sourceCode:has(+ .calepin-figure-width),
+    .sourceCode:has(+ div > img.calepin-figure-width) {
+        border-radius: var(--radius) var(--radius) 0 0;
+        border-color: var(--color-border) var(--color-border) transparent var(--color-border);
+        border-width: 1px 1px 0px 1px;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px dashed var(--color-border-muted);
+    }
+
+    .sourceCode+.calepin-figure-width,
+    .sourceCode+div>img.calepin-figure-width {
+        padding: 1rem;
+        border-style: solid;
+        border-radius: 0 0 var(--radius) var(--radius);
+        border-color: transparent var(--color-border) var(--color-border) var(--color-border);
+        border-width: 0px 1px 1px 1px;
+        margin-top: -1.25rem;
+        margin-bottom: 1.25rem;
     }
 </style>

@@ -47,6 +47,6 @@ hyperparameters!(classifier(model), :λ, 0.2)
 hyperparameters!(classifier(model), :epochs, 10_000)
 ```
 
-#calepin.elements.callout(kind: "important", title: [Model re-training])[
+#calepin.elements.callout(kind: "note", title: [Model re-training])[
   Changing the hyper-parameters does not train or re-train the model, but it will mark the model as untrained (which we can check with `istrained`).
 ]

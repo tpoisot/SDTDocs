@@ -223,16 +223,17 @@ Before training the model, it is generally advisable to inspect the hyper-parame
 hyperparameters(classifier(model))
 ```
 
-The `NeuralNetwork` classifier has more hyper-parameters than many others, and they are all documented in the _Reference_ section. For now, we will change the size and number of hidden layers:
+The `NeuralNetwork` classifier has more hyper-parameters than many others, and they are all documented in the _Reference_ section. For now, we will change the size and number of hidden layers, and decrease the learning rate a little:
 
 ```julia
 hyperparameters!(classifier(model), :hidden_layers, [16, 18, 12, 8])
+hyperparameters!(classifier(model), :η, 0.002)
 ```
 
-We will add a little bit of weight decay and dropout to prevent overfitting:
+We will add a little bit of weight decay, and a 5% dropout rate, which should also contribute to preventing overfitting:
 
 ```julia
-hyperparameters!(classifier(model), :weight_decay, 0.001)
+hyperparameters!(classifier(model), :weight_decay, 0.005)
 hyperparameters!(classifier(model), :dropout, 0.05)
 ```
 

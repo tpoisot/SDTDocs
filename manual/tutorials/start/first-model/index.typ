@@ -262,10 +262,10 @@ _c = round(ci(Ct0, mcc); digits=3)
 println("MCC (training) ≈ $(_p) ± $(_c)")
 ```
 
-This is great: these two values are high enough, and the validation dataset is not worse than the training dataset. We will attempt to improve this by applying a round of forward variable selection:
+This is great: these two values are high enough, and the validation dataset is not worse than the training dataset. We will attempt to improve this by applying a round of backward variable selection:
 
 ```julia
-variables!(model, ForwardSelection)
+variables!(model, BackwardSelection)
 ```
 
 It is a very good idea to check that our model did in fact improve (and ideally picked up a smaller set of variables):

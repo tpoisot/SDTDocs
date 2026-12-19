@@ -6,6 +6,12 @@
 
 SDT offers some ability to cross-hatch polygons, and to turn layers into polygons for cross-hatching.
 
+```julia
+regions = getpolygon(PolygonData(OneEarth, Bioregions))["Region" => "Central America"]
+landmass = getpolygon(PolygonData(NaturalEarth, Land))
+regions = intersect(regions, landmass)
+```
+
 = Cross-hatching
 
 The `crosshatch` function returns a polygon that has cross-hatches, the spacing and angle of which can be modified.

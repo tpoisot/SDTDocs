@@ -13,7 +13,7 @@
         [
           #text(size: 16pt, weight: 600, fill: rgb("#1b5998"))[Species Distribution Toolkit]
           #linebreak()
-          #text(size: 9pt, fill: rgb("#555555"))[A Julia package for biogeography]
+          #text(size: 9pt, fill: rgb("#555555"))[Work with species distribution in Julia]
         ],
       )
       #v(1.5cm)

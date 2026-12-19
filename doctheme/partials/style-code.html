@@ -14,23 +14,32 @@
 
     :not(pre)>code {
         font-variation-settings: var(--variant-code-inline);
+        font-weight: 400;
+    }
+
+    .sourceCode pre code {
+        font-weight: 500;
+    }
+    .cell-output pre code {
+        font-weight: 300;
     }
 
     .sourceCode pre,
     .cell-output pre {
         margin: 0;
         padding: 0;
-        line-height: 115%;
         overflow-x: auto;
         overflow-y: hidden;
     }
 
     .sourceCode pre {
         font-variation-settings: var(--variant-code-block);
+        line-height: 150%;
     }
 
     .cell-output pre {
         font-variation-settings: var(--variant-code-block-output);
+        line-height: 120%;
     }
 
     .sourceCode,

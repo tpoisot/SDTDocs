@@ -197,6 +197,10 @@ target = "manual/guides/interpret/boundaries/index.typ"
 [[sidebar.section.section]]
 title = "Visualize"
 [[sidebar.section.section.item]]
+target = "manual/guides/visualize/basic/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/visualize/crosshatch/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/visualize/graticules/index.typ"
 
 [[sidebar.section]]

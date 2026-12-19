@@ -79,10 +79,11 @@
 
 ### Visualize
 - [ ] Bivariate
-- [ ] Layers, occurrences, polygons, models (all in a single page)
 - [ ] Phylopic
 - [ ] VSUP
+- [x] Cross-hatching
 - [x] Graticules
+- [x] Layers, occurrences, polygons, models
 
 ## Explanations
 

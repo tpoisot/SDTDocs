@@ -22,12 +22,62 @@ using DataFrames
 
 = Downloading an existing dataset
 
-*TBA*
+The correct way to consume a large amount of GBIF data is to get them through the download mechanism, in particular to ensure that the data contributors can be cited. We will get a downloaded dataset by using its DOI:
 
+```julia
+occ = GBIF.download("10.15468/dl.ttnmj9");
+```
+
+We can get more information about a dataset from its DOI:
+
+```julia
+GBIF.download("10.15468/dl.ttnmj9")
+```
+
+Note that instead of the DOI, `GBIF.download` also accepts the unique identifier of the GBIF dataset (this actually is more efficient to use, as it removes the need to resolve the DOI in order to identify the dataset).
+
+#calepin.elements.callout(kind: "important", title: [GBIF data formats])[
+  The `download` function accepts both the "Simple" and "Darwin Core" formats of datasets.
+]
+
+The occurrences are returned as an `Occurrences` object from the `OccurrencesInterface` package. Note that the GBIF file is also downloaded to the directory from which the script is being called, so you can inspect the raw data.
 
 #calepin.elements.callout(kind: "tip", title: [Local files and downloads])[
   It is good practice to add the local downloads to `.gitignore` so they are not re-distributed alongside the code. As long as the data are loaded from your code, anyone can re-donwload them the first time the code runs.
 ]
+
+We will get the list of unique taxa contained within this data download:
+
+```julia
+tax = unique(entity(occ))
+```
+
+We will make a map with the number of observations for Procyon lotor:
+
+```julia
+#| fig-device-format: "png"
+coast = getpolygon(PolygonData(NaturalEarth, Land))
+bbox = SpeciesDistributionToolkit.boundingbox(occ; padding = 3.0)
+fig = Figure()
+ax = Axis(fig[1, 1]; aspect = DataAspect())
+poly!(ax, coast; color = :lightgrey)
+xlims!(ax, bbox.left, bbox.right)
+ylims!(ax, bbox.bottom, bbox.top)
+hexbin!(
+    ax,
+    filter(o -> startswith("Procyon lotor")(entity(o)), elements(occ));
+    bins = 300,
+    colormap = :linear_worb_100_25_c53_n256,
+    colorscale = log10,
+)
+lines!(ax, coast; color = :grey)
+hidedecorations!(ax)
+current_figure()
+```
+
+The path in which the dataset is stored can be set with the `path` keyword, and we can optionally force the dataset to be re-downloaded with `force=true` (`false` by default).
+
+
 
 = Using local data archives
 

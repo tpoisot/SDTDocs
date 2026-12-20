@@ -40,10 +40,11 @@
 - [x] Tiling
 
 ### Work with polygons
-- [x] Polygon operations
-- [x] Zonal statistics
-- [x] Tessellation
+- [ ] Lines and buffering
 - [x] Masking with polygons
+- [x] Polygon operations
+- [x] Tessellation
+- [x] Zonal statistics
 
 ### Prepare occurrence and training data
 - [x] Layers and occurrences

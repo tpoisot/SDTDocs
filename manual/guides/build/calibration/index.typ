@@ -15,12 +15,10 @@ model = SDM(PCATransform, NeuralNetwork, SDeMo.__demodata()...)
 variables!(model, ForwardSelection)
 ```
 
-The distribution of model scores is given in @fig-calibration-histogram.
+The distribution of model scores is given as follows:
 
 ```julia
-#| label: "fig-calibration-histogram"
 #| fig-device-format: "png"
-#| fig-caption: "Distribution of the scores from the model before calibration. Note that the scores are mostly concentrated around values close to 0 and close to 1."
 f = Figure()
 ax = Axis(f[1, 1])
 hist!(ax, predict(model; threshold = false))
@@ -30,9 +28,7 @@ current_figure()
 To figure out whether these are close to actual probabilities, we can look at the reliability curve, which we get through the `reliability` function.
 
 ```julia
-#| label: "fig-calibration-reliability"
 #| fig-device-format: "png"
-#| fig-caption: "Reliability of the un-calibrated model."
 f = Figure()
 ax = Axis(f[1, 1])
 lines!(ax, [0, 1], [0, 1]; color = :grey, linestyle = :dash)
@@ -40,7 +36,7 @@ scatter!(ax, reliability(model; bins = 15)...; color = :red)
 current_figure()
 ```
 
-The reliability curve in @fig-calibration-reliability is not too bad, but also not perfect. To be a little more quantitative, we can look at the Brier score:
+The reliability curve is not too bad, but also not perfect. To be a little more quantitative, we can look at the Brier score:
 
 ```julia
 brier(predict(model; threshold=false), labels(model))
@@ -52,12 +48,10 @@ This is a low value (lower Brier score is better), and we will see if we can bri
 C = calibrate(IsotonicCalibration, model);
 ```
 
-We can now look at the updated reliability curve in @fig-calibration-isotonic.
+We can now look at the updated reliability curve:
 
 ```julia
-#| label: "fig-calibration-isotonic"
 #| fig-device-format: "png"
-#| fig-caption: "Reliability of the un-calibrated model."
 f = Figure()
 x = LinRange(0.0, 1.0, 50)
 ax = Axis(f[1, 1])
@@ -82,12 +76,10 @@ brier(correct(C).(predict(model; threshold=false)), labels(model))
 
 This introduces as important nuance: the `correct` function can take a `Vector` of calibration results, in order to average out the predictions.
 
-The relationship between the model scores and the estimated probabilities is given in @fig-calibration-corrected.
+The relationship between the model scores and the estimated probabilities is now the following:
 
 ```julia
-#| label: "fig-calibration-corrected"
 #| fig-device-format: "png"
-#| fig-caption: "Relationship between model scores and probabilities."
 y_hat = sort(predict(model; threshold=false))
 f = Figure()
 ax = Axis(f[1, 1]; xlabel="Model score", ylabel="P(species)")

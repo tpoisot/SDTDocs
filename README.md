@@ -96,6 +96,7 @@
 - [ ] What an SDM is, and what it can and cannot say
 - [ ] Presence-only data, pseudo-absences, incl. chosing pseudo-absences
 - [ ] Spatial autocorrelation, data leakage, and spatial CV
+- [ ] Importance of learning curves, and why SDMs can easily overfit
 - [ ] Thresholds, calibration, and probabilities
 - [ ] Novelty and extrapolation
 - [ ] Uncertainty and conformal prediction

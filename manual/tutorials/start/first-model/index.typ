@@ -297,7 +297,7 @@ println("MCC (validation) ≈ $(_p) ± $(_c)")
 This does not seem to be the case. We may want to experiment with other variable selection techniques, or simply restore the model to using all the available variables:
 
 ```julia
-variables!(AllVariables, model)
+variables!(model, AllVariables)
 train!(model)
 ```
 

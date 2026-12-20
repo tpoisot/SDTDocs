@@ -227,7 +227,7 @@ The `NeuralNetwork` classifier has more hyper-parameters than many others, and t
 
 ```julia
 hyperparameters!(classifier(model), :hidden_layers, [16, 18, 12, 8])
-hyperparameters!(classifier(model), :η, 0.002)
+hyperparameters!(classifier(model), :η, 0.001)
 ```
 
 We will add a little bit of weight decay, and a 5% dropout rate, which should also contribute to preventing overfitting:
@@ -237,12 +237,15 @@ hyperparameters!(classifier(model), :weight_decay, 0.005)
 hyperparameters!(classifier(model), :dropout, 0.05)
 ```
 
+All of this is expected to result in a model that is longer to train, but ideally would generalize better.
+
 At this time, it is a good idea to run some cross-validation, as this will give us a clue of what the performance would be without any effort. The default approach is 10-folds cross-validation with a stratification ensuring that all folds keep the same class balance.
 
 Cross-validation will return confusion matrices for the training and validation sets. For example, we can look at the confusion matrix for the first validation fold:
 
 ```julia
-Cv0,Ct0 = crossvalidate(model)
+folds = kfold(model)
+Cv0,Ct0 = crossvalidate(model, folds)
 Cv0[1]
 ```
 
@@ -262,19 +265,40 @@ _c = round(ci(Ct0, mcc); digits=3)
 println("MCC (training) ≈ $(_p) ± $(_c)")
 ```
 
-This is great: these two values are high enough, and the validation dataset is not worse than the training dataset. We will attempt to improve this by applying a round of backward variable selection:
+This is great: these two values are high enough, and the validation dataset is not worse than the training dataset. We will attempt to improve this by applying a round of forward variable selection:
 
 ```julia
-variables!(model, BackwardSelection)
+variables!(model, ForwardSelection)
 ```
 
-It is a very good idea to check that our model did in fact improve (and ideally picked up a smaller set of variables):
+We can check that the model has selected a reduced set of variables:
 
 ```julia
-Cv1,Ct1 = crossvalidate(model)
+variables(model)
+```
+
+It is important to note that variable selection will also take care of training the model, so it is directly usable. We can confirm this:
+
+```julia
+istrained(model)
+```
+
+If the model is not trained, don't worry - the `predict` function will not work, and there will be an error message indicating that the model is not ready to predict, as it is untrained.
+
+Ideally, we would like the model performance to have improved a little (or a lot!) after variable selection, which we will check with more cross-validation:
+
+```julia
+Cv1,Ct1 = crossvalidate(model, folds)
 _p = round(mcc(Cv1); digits=2)
 _c = round(ci(Cv1, mcc); digits=3)
 println("MCC (validation) ≈ $(_p) ± $(_c)")
+```
+
+This does not seem to be the case. We may want to experiment with other variable selection techniques, or simply restore the model to using all the available variables:
+
+```julia
+variables!(AllVariables, model)
+train!(model)
 ```
 
 As all the raster data providers have documented metadata, we can inspect the variables that have been selected by the model:
@@ -284,13 +308,6 @@ featurenames = [
     layerdescriptions(rasterdata)[v]
     for v in layers(rasterdata)[variables(model)]
 ]
-```
-
-It is important to note that variable selection will also take care of training the model, so it is directly usable. We can confirm this:
-
-
-```julia
-istrained(model)
 ```
 
 = A digression on overfitting

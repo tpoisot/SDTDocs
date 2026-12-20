@@ -7,10 +7,10 @@
 - [x] Getting started
 
 ### Worked examples
-- [ ] Inventory of biodiversity data alongside a river
 - [ ] Predicting probabilities (AdaBoost)
-- [x] Conformal prediction
 - [x] Climate novelty and covariaye shift
+- [x] Conformal prediction
+- [x] Inventory of biodiversity data alongside a river
 - [x] Landcover consensus
 - [x] Stacking models
 

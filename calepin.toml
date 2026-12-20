@@ -84,6 +84,8 @@ target = "manual/tutorials/start/first-model/index.typ"
 [[sidebar.section.section]]
 title = "Worked examples"
 [[sidebar.section.section.item]]
+target = "manual/tutorials/worked-examples/data-trends/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/tutorials/worked-examples/landcover-consensus/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/tutorials/worked-examples/climate-novelty/index.typ"

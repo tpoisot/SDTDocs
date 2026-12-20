@@ -43,9 +43,13 @@ First, we will generate an area that is a little larger than the one we want to 
 ```julia
 search_geom = buffer(area, 0.02) |>
     a -> SpeciesDistributionToolkit.simplify(a; tolerance=1e-2) |>
-    a -> SimpleSDMPolygons.AG.toWKT(a.geometry)
+    a -> SimpleSDMPolygons.AG.toWKT(a.features[1].geometry.geometry)
 println(length(search_geom))
 ```
+
+#calepin.elements.callout(kind: "note", title: [This is temporary!])[
+  Eventually, this will all be doable with a dedicated function, but we are still working on the correct way to implement this.
+]
 
 At this point, we can retrieve our records (only from the _iNaturalist_ dataset):
 
@@ -68,7 +72,8 @@ end
 Not all of these records are actually in our area of interest, so we will mask everything that is not actually relevant:
 
 ```julia
-records_in_range = mask(records, area);
+records_in_range = mask(records, area)
+length(records_in_range)
 ```
 
 = Mapping the distribution of data

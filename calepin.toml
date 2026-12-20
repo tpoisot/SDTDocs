@@ -202,6 +202,8 @@ target = "manual/guides/visualize/basic/index.typ"
 target = "manual/guides/visualize/crosshatch/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/visualize/graticules/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/guides/visualize/phylopic/index.typ"
 
 [[sidebar.section]]
 title = "Explanations"

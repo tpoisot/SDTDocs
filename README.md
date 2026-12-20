@@ -80,11 +80,11 @@
 
 ### Visualize
 - [ ] Bivariate
-- [ ] Phylopic
 - [ ] VSUP
 - [x] Cross-hatching
 - [x] Graticules
 - [x] Layers, occurrences, polygons, models
+- [x] Phylopic
 
 ## Explanations
 

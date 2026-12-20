@@ -2,7 +2,7 @@
 #import "/assets/usecase.typ": usecase
 
 #set document(title: [Lines and buffers])
-#show: usecase
+#show: usecase.with(related: ("buffer", ))
 
 We can turn linear vector data (`Line` and `MultiLine`) into polygons using the `buffer` function.
 
@@ -51,6 +51,7 @@ river_poly = intersect(river_poly, landmass)
 This is useful to work on a layer in the vincinity of an object that is not itself a polygon:
 
 ```julia
+#| fig-device-format: "png"
 L = SDMLayer(RasterData(CHELSA2, AverageTemperature), river_poly)
 mask!(L, river_poly)
 f = Figure()
@@ -60,5 +61,24 @@ heatmap!(ax, L, colormap=:dense)
 lines!(ax, river, color=:blue, linewidth=2, linestyle=:dash)
 lines!(ax, river_poly, color=:blue, linewidth=1, linestyle=:dot)
 lines!(ax, landmass, color=:black)
+current_figure()
+```
+
+Note also that the `buffer` function can work on a non-linear object:
+
+```julia
+laurentides = getpolygon(PolygonData(OpenStreetMap, Places); place="Laurentides")
+laurentides_buffer = buffer(laurentides, 0.2)
+```
+
+This is useful when, for example, training a model on an area that is slightly larger than the area we want to make predictions on.
+
+
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1]; aspect=DataAspect())
+lines!(ax, laurentides, color=:black)
+lines!(ax, laurentides_buffer, color=:black, linestyle=:dash)
 current_figure()
 ```

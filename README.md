@@ -16,10 +16,10 @@
 ## Guides
 
 ### Get data
-- [ ] Getting layers now and in the future
 - [ ] List polygon information
 - [ ] List raster layers
 - [ ] Reading parts of a layer
+- [ ] Getting layers now and in the future
 - [x] GBIF API, GBIF downloads, local GBIF files
 - [x] Reading own layers
 - [x] Reading own occurrences
@@ -108,9 +108,10 @@
 
 ## Reference
 - [ ] Cheat sheets
-- [ ] Datasets and polygon provider pages (existing)
+- [ ] Raster data pages
+- [ ] Polygon data pages
+- [ ] Classifiers pages
+- [ ] Transformers pages
 - [x] Building a new classifier
 - [x] Building a new transformer
-- [x] Demo datasets
-- [x] Docstrings (by alphabetical order)
-- [x] Internals (existing but external)
+- [x] Packages library (public + internals)

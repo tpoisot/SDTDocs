@@ -41,7 +41,7 @@
 - [x] Tiling
 
 ### Work with polygons
-- [ ] Lines and buffering
+- [x] Lines and buffering
 - [x] Masking with polygons
 - [x] Polygon operations
 - [x] Tessellation

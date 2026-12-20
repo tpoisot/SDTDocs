@@ -1,0 +1,64 @@
+#import "/.calepin/calepin.typ" as calepin
+#import "/assets/usecase.typ": usecase
+
+#set document(title: [Lines and buffers])
+#show: usecase
+
+We can turn linear vector data (`Line` and `MultiLine`) into polygons using the `buffer` function.
+
+We will illustrate this by grabbing some data on the course of a river from `OpenStreetMap`:
+
+```julia
+river = getpolygon(PolygonData(OpenStreetMap, Places); place="Saint Lawrence River")
+landmass = clip(
+    getpolygon(PolygonData(NaturalEarth, Land)),
+    SDT.boundingbox(river; padding=0.5)
+)
+```
+
+We can check the content of this object:
+
+```julia
+uniqueproperties(river)
+```
+
+And more importantly, the type of the feature that we returned this way:
+
+```julia
+typeof(river.features[1])
+```
+
+Note that the `Line` and `MultiLine` objects can be plotted, but only support the `line`/`lines!` methods.
+
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1]; aspect=DataAspect())
+poly!(ax, landmass, color=:grey98)
+lines!(ax, river, color=:blue, linewidth=2, linestyle=:dash)
+lines!(ax, landmass, color=:black)
+tightlimits!(ax)
+current_figure()
+```
+
+Linear geometries can be turned into polygons with `buffer`, which takes an argument giving the size of the buffer _in degrees_. The `buffer` method can be applied to any `FeatureCollection` or `Feature` that contains a linear geometry.
+
+```julia
+river_poly = buffer(river, 0.5)
+river_poly = intersect(river_poly, landmass)
+```
+
+This is useful to work on a layer in the vincinity of an object that is not itself a polygon:
+
+```julia
+L = SDMLayer(RasterData(CHELSA2, AverageTemperature), river_poly)
+mask!(L, river_poly)
+f = Figure()
+ax = Axis(f[1,1]; aspect=DataAspect())
+poly!(ax, landmass, color=:grey98)
+heatmap!(ax, L, colormap=:dense)
+lines!(ax, river, color=:blue, linewidth=2, linestyle=:dash)
+lines!(ax, river_poly, color=:blue, linewidth=1, linestyle=:dot)
+lines!(ax, landmass, color=:black)
+current_figure()
+```

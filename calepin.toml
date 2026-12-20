@@ -138,6 +138,8 @@ target = "manual/guides/polygons/zonal/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/polygons/masking/index.typ"
 [[sidebar.section.section.item]]
+target = "manual/guides/polygons/buffer/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/polygons/tessellation/index.typ"
 
 [[sidebar.section.section]]

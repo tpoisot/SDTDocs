@@ -11,5 +11,3 @@
 = Pseudo-absences
 
 = Consequences for validation
-
-= Selection of pseudo-absences

@@ -96,7 +96,8 @@
 
 ### Concepts
 - [ ] What an SDM is, and what it can and cannot say
-- [ ] Presence-only data, pseudo-absences, incl. chosing pseudo-absences
+- [ ] Presence-only data, pseudo-absences
+- [ ] Choosing pseudo-absences
 - [ ] Coordinates, projections, and resolution trade-offs
 - [ ] Choosing data sources (rasters + polygons)
 - [ ] Choosing the right GCM and scenario + importance of comparing them

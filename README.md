@@ -95,15 +95,16 @@
 ### Concepts
 - [ ] What an SDM is, and what it can and cannot say
 - [ ] Presence-only data, pseudo-absences, incl. chosing pseudo-absences
+- [ ] Coordinates, projections, and resolution trade-offs
+- [ ] Choosing data sources (rasters + polygons)
+- [ ] Choosing the right GCM and scenario + importance of comparing them
+- [ ] Provenance, licensing, and citation of data
 - [ ] Spatial autocorrelation, data leakage, and spatial CV
 - [ ] Importance of learning curves, and why SDMs can easily overfit
 - [ ] Thresholds, calibration, and probabilities
 - [ ] Novelty and extrapolation
 - [ ] Uncertainty and conformal prediction
 - [ ] Interpretability versus explanation
-- [ ] Coordinates, projections, and resolution trade-offs
-- [ ] Choosing data sources (rasters + polygons + GCMs)
-- [ ] Provenance, licensing, and citation of data
 
 ## Reference
 - [ ] Cheat sheets

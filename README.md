@@ -7,7 +7,6 @@
 - [x] Getting started
 
 ### Worked examples
-- [ ] Predicting probabilities (AdaBoost)
 - [x] Climate novelty and covariaye shift
 - [x] Conformal prediction
 - [x] Inventory of biodiversity data alongside a river

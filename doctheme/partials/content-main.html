@@ -3,24 +3,51 @@
     <div class="grid-container">
         <div class="grid-x align-center">
             <div class="cell large-10 xlarge-9 xxlarge-8">
-
                 {{ doc.body }}
 
-                {% if site.page_pdf %}
+                {% if "manual" in site.page_url %}
                 <script>
-                    document.addEventListener('DOMContentLoaded', () => {
-                        const h1 = document.querySelector('main h1');
+                    document.addEventListener("DOMContentLoaded", () => {
+                        const h1 = document.querySelector("main h1");
                         if (h1) {
-                            const pdfLink = document.createElement('a');
-                            pdfLink.href = '{{ site.page_pdf }}';
-                            pdfLink.target = '_blank';
-                            pdfLink.rel = 'noopener noreferrer';
-                            pdfLink.className = 'pdf-download-link';
-                            pdfLink.setAttribute('title', 'Download this page as PDF');
-                            pdfLink.innerHTML = '<i data-lucide="download" aria-hidden="true"></i>';
-                            
-                            h1.appendChild(pdfLink);
-                            
+
+                            const srcLink = document.createElement("a");
+                            srcLink.href = "/source.jl";
+                            srcLink.target = "_blank";
+                            srcLink.rel = "noopener noreferrer";
+                            srcLink.className =
+                                "src-download-link extra-material";
+                            srcLink.setAttribute(
+                                "title",
+                                "Download the source code for this page",
+                            );
+                            srcLink.innerHTML =
+                                'Source';
+
+                            // Create a wrapper div and place both links inside it
+                            const linksDiv = document.createElement("div");
+                            linksDiv.className = "extra-material-box"; // Optional: add a class for styling
+
+                            {% if site.page_pdf %}
+                              const pdfLink = document.createElement("a");
+                              pdfLink.href = "{{ site.page_pdf }}";
+                              pdfLink.target = "_blank";
+                              pdfLink.rel = "noopener noreferrer";
+                              pdfLink.className =
+                                  "pdf-download-link extra-material";
+                              pdfLink.setAttribute(
+                                  "title",
+                                  "Download this page as PDF",
+                              );
+                              pdfLink.innerHTML =
+                                  'PDF';
+                              linksDiv.appendChild(pdfLink);
+                              {% endif %}
+                            linksDiv.appendChild(srcLink);
+
+                            // Insert the div immediately after the h1 element
+                            h1.appendChild(linksDiv);
+
                             // Create new lucide icon
                             lucide.createIcons();
                         }
@@ -29,16 +56,26 @@
                 {% endif %}
 
                 <script>
-                    document.addEventListener('DOMContentLoaded', () => {
+                    document.addEventListener("DOMContentLoaded", () => {
                         // Wrap tables in a scrollable container for mobile responsiveness
-                        document.querySelectorAll('main table').forEach(table => {
-                            if (!table.parentElement.classList.contains('table-wrapper')) {
-                                const wrapper = document.createElement('div');
-                                wrapper.className = 'table-wrapper';
-                                table.parentElement.insertBefore(wrapper, table);
-                                wrapper.appendChild(table);
-                            }
-                        });
+                        document
+                            .querySelectorAll("main table")
+                            .forEach((table) => {
+                                if (
+                                    !table.parentElement.classList.contains(
+                                        "table-wrapper",
+                                    )
+                                ) {
+                                    const wrapper =
+                                        document.createElement("div");
+                                    wrapper.className = "table-wrapper";
+                                    table.parentElement.insertBefore(
+                                        wrapper,
+                                        table,
+                                    );
+                                    wrapper.appendChild(table);
+                                }
+                            });
                     });
                 </script>
             </div>

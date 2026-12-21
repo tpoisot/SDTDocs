@@ -47,24 +47,29 @@
         position: relative;
     }
 
-    .pdf-download-link {
-        float: right;
-        margin-left: 1.5rem;
+    .extra-material-box {
+        display: box;
+        font-size: 14px;
+        font-family: var(--font-display);
+        padding-top: 1rem;
+    }
+
+    .extra-material {
+        margin-right: 0.5rem;
+        display: inline-block;
+        text-align: center;
+        width: 60px;
+        padding: 0.15em 0.15em;
+        border: 1px solid var(--color-border);
+        background: var(--surface-nav-controls);
+        border-radius: var(--radius);
         color: var(--color-muted);
         text-decoration: none;
         transition: color 0.2s;
     }
 
-    .pdf-download-link:hover {
+    .extra-material:hover {
         color: var(--color-semi);
-    }
-
-    .pdf-download-link i {
-        display: inline-block;
-        width: 1.2em;
-        height: 1.2em;
-        vertical-align: -0.25em;
-        stroke-width: 2;
     }
 
     main h2 {

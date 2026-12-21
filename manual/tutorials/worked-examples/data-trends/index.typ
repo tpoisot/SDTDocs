@@ -36,20 +36,13 @@ area = intersect(area, landmass)
 
 = Searching for occurrence data
 
-We would like to, ideally, not collect too much observations, and for this reason, we will turn our buffered area into a geometry for the GBIF API to use. But there is a problem: the GBIF API (rightfully) does not like geometries that are too complex. For this reason, we will do two things.
-
-First, we will generate an area that is a little larger than the one we want to actually use. Second, we will simplify this area quite considerably in order to pass a small number of points to the GBIF API. Finally, we will generate a well-known text representation, which is what GBIF actually expects.
+We would like to, ideally, not collect too much observations, and for this reason, we will turn our buffered area into a geometry for the GBIF API to use. But there is a problem: the GBIF API (rightfully) does not like geometries that are too complex. We can use the `tolerance` argument of the `buffer` function to generate a simplified polygon (internally, this actually calls the `simplify` function). Because GBIF expects the geometry to be given as a string representing the WKT, we will also generate it at this point:
 
 ```julia
-search_geom = buffer(area, 0.02) |>
-    a -> SpeciesDistributionToolkit.simplify(a; tolerance=1e-2) |>
-    a -> SimpleSDMPolygons.AG.toWKT(a.features[1].geometry.geometry)
+simplified_area = buffer(area, 0.02; tolerance=1e-2) |>
+search_geom = wkt(simplified_area)
 println(length(search_geom))
 ```
-
-#calepin.elements.callout(kind: "note", title: [This is temporary!])[
-  Eventually, this will all be doable with a dedicated function, but we are still working on the correct way to implement this.
-]
 
 At this point, we can retrieve our records (only from the _iNaturalist_ dataset):
 

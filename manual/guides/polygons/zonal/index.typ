@@ -41,7 +41,7 @@ L = interpolate(L, "EPSG:32631"; newsize=(250, 250))
 
 = Polygon-aware mosaic
 
-We can replace each pixel within a polygon by the application of the function within this polygon. For example, 
+We can replace each pixel within a polygon by the application of the function within this polygon. For example,
 
 ```julia
 zones = mosaic(Statistics.mean, L, ecoregions, "Name")
@@ -66,7 +66,7 @@ This information is visualized in @fig-zonal-mosaic.
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 hm = heatmap!(ax, zones, colormap=:Greens)
-lines!(ax, reproject(ecoregions, projection(L)), color=:black)
+lines!(ax, reproject(ecoregions, L), color=:black)
 Colorbar(f[1,2], hm)
 hidespines!(ax)
 hidedecorations!(ax)

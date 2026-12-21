@@ -48,20 +48,14 @@ In order to bring this to a locally relevant projection (#link("https://epsg.io/
 P = interpolate(L, "EPSG:2292")
 ```
 
-Instead of a string, we can also use the output of `projection` on a layer in the CRS we want to project to.
+Instead of a string, we can also use the output of `projection` on a layer in the CRS we want to project to, or we can directly use the layer itself (in which case, the `projection` method will be used to find the projection.)
 
 We can check that the layer has been projected:
 
-#calepin.chunk(
-  label: "fig-oregon-projection",
-  fig-device-format: "png",
-  fig-caption: [Reprojected environmental layer for Oregon.],
-  fig-alt-text: "Heat map showing environmental data layer reprojected to a local coordinate system",
-)[
-  ```julia
-  heatmap(P)
-  ```
-]
+```julia
+#| fig-device-format: "png"
+heatmap(P)
+```
 
 The `interpolate` method can be used with the initial layer projection but a different target size, which may be useful to ensure that two layers become compatible.
 
@@ -85,20 +79,14 @@ reproject(records, projection(P)) |> first
 
 All polygon objects are accepted by `reproject`:
 
-#calepin.chunk(
-  label: "fig-oregon-projection-full",
-  fig-device-format: "png",
-  fig-caption: [Reprojected environmental layer with occurrence points and landmass boundary.],
-  fig-alt-text: "Heat map showing reprojected environmental data with black dots for occurrence points and black lines for landmass",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1,1], aspect=DataAspect())
-  hm = heatmap!(ax, P)
-  scatter!(ax, reproject(records, "EPSG:2292"), color=:black)
-  lines!(ax, reproject(landmass, "EPSG:2292"), color=:black)
-  hidespines!(ax)
-  hidedecorations!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1], aspect=DataAspect())
+hm = heatmap!(ax, P)
+scatter!(ax, reproject(records, "EPSG:2292"), color=:black)
+lines!(ax, reproject(landmass, "EPSG:2292"), color=:black)
+hidespines!(ax)
+hidedecorations!(ax)
+current_figure()
+```

@@ -38,10 +38,15 @@ jobs:
             - name: Append executables block to the config file
               run: |
                 cat .github/workflows/config.toml >> calepin.toml
-            - name: Build
+            - name: Build the website
               id: build
               run: |
                 calepin compile . _public
+            - name: Build the sources
+              id: sources
+              run: |
+                chmod +x assets/sources.sh
+                ./assets/sources.sh
             - name: Index site with Pagefind
               run: npx -y pagefind --site _public
             - name: Check the directory structure after build

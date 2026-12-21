@@ -36,13 +36,37 @@ area = intersect(area, landmass)
 
 = Searching for occurrence data
 
-We would like to, ideally, not collect too much observations, and for this reason, we will turn our buffered area into a geometry for the GBIF API to use. But there is a problem: the GBIF API (rightfully) does not like geometries that are too complex. We can use the `tolerance` argument of the `buffer` function to generate a simplified polygon (internally, this actually calls the `simplify` function). Because GBIF expects the geometry to be given as a string representing the WKT, we will also generate it at this point:
+We would like to, ideally, not collect too much observations, and for this reason, we will turn our buffered area into a geometry for the GBIF API to use. But there is a problem: the GBIF API (rightfully) does not like geometries that are too complex. We can use the `tolerance` argument of the `buffer` function to generate a simplified polygon (internally, this actually calls the `simplify` function).
 
 ```julia
-simplified_area = buffer(area, 0.02; tolerance=1e-2)
-search_geom = wkt(simplified_area)
+simplified_area = buffer(area, 0.015; tolerance=1e-2)
+```
+
+It is a good idea to tweak the parameters until all of our search area is included in the simplified shape, and the simplified shape is not too complex:
+
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1]; aspect=DataAspect())
+lines!.(ax, river, color=:blue, linewidth=2)
+lines!(ax, area, color=:black)
+lines!(ax, simplified_area, color=:black, linestyle=:dash)
+tightlimits!(ax)
+hidedecorations!(ax)
+hidespines!(ax)
+current_figure()
+```
+
+GBIF expects the geometry to be given as a string representing the WKT, we will also generate it at this point. That being said -- the GBIF API is very particular about only accepting `POLYGON` and `MULTIPOLYGON` data, as #link("https://techdocs.gbif.org/en/openapi/v1/occurrence#/Searching%20occurrences/searchOccurrence")[described in their documentation]. Furthermore, GBIF only accepts a _single_ feature -- to make sure this is the case, we will pass the first feature of our simplified area to the `wkt` function:
+
+```julia
+search_geom = wkt(first(simplified_area.features))
 println(length(search_geom))
 ```
+
+#calepin.elements.callout(kind: "tip", title: [What if there are multiple areas?])[
+  There are a few solutions. You can make two queries, or figure out the boundingbox of the multiple areas, and then mask the occurrences using the actual area.
+]
 
 At this point, we can retrieve our records (only from the _iNaturalist_ dataset):
 

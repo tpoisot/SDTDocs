@@ -16,6 +16,7 @@ The first step in every analysis will be to load the package from the project wh
 
 ```julia
 #| eval: false
+#| script: false
 using SpeciesDistributionToolkit
 ```
 
@@ -23,6 +24,7 @@ Because some methods are not exported, and because the package has a long name, 
 
 ```julia
 #| eval: false
+#| script: false
 const SDT = SpeciesDistributionToolkit
 ```
 
@@ -32,6 +34,7 @@ The next step is to load a #link("https://makie.org/website/")[Makie] backend, a
 
 ```julia
 #| eval: false
+#| script: false
 using CairoMakie
 ```
 
@@ -44,6 +47,7 @@ import Dates
 Finally, as the analysis involves some random aspect (notably for model cross-validation), we will set a seed for our random number generator, in order to keep results reproducible.
 
 ```julia
+#| script: false
 import Random
 Random.seed!(1312)
 ```
@@ -52,6 +56,7 @@ Throughout this manual, we will assume that the environment is started with the 
 
 ```julia
 #| eval: false
+#| script: false
 import Random; Random.seed!(1312)
 using SpeciesDistributionToolkit
 const SDT = SpeciesDistributionToolkit
@@ -67,6 +72,7 @@ This concludes the setup of our environment, and we can now start the actual ana
 The first step is to establish our study area. This will be important in order to ensure that we are only making predictions where appropriate, and also to only load the data that we need for the analysis. Here, we want to retrieve the country of Mexico:
 
 ```julia
+#| label: Get the boundaries of Mexico from Natural Earth data
 mx = getpolygon(PolygonData(NaturalEarth, Countries))["Mexico"]
 ```
 
@@ -75,6 +81,7 @@ In order to make the map, we will also draw the coastline surrounding our study 
 We start by picking a boundingbox that is slightly larger than our study area:
 
 ```julia
+#| label: Generate a bounding box with 2 degrees of padding around the study area
 extent = SDT.boundingbox(mx, padding=2.0)
 ```
 
@@ -150,7 +157,7 @@ First, we will apply a more relevant form of spatial thinning, by considering th
 presencelayer = mask(first(climate), records)
 ```
 
-To generate pseudo-absences, we will borrow from the idea of #cite(<voll19bunch>, form: "prose"), and pick locations that are further away from known occurrences, but within a certain radius. The rule we end up with is that pseudo-absences are between 25 and 400km from known occurrences, and we additionally taper the effect of the distance to keep their distributio homogeneous.
+To generate pseudo-absences, we will borrow from the idea of #cite(<voll19bunch>, form: "prose"), and pick locations that are further away from known occurrences, but within a certain radius. The rule we end up with is that pseudo-absences are between 25 and 400km from known occurrences, and we additionally taper the effect of the distance to keep their distribution homogeneous.
 
 ```julia
 absencemask = pseudoabsencemask(DistanceToEvent, presencelayer)
@@ -220,15 +227,15 @@ hyperparameters(classifier(model))
 The `NeuralNetwork` classifier has more hyper-parameters than many others, and they are all documented in the _Reference_ section. For now, we will change the size and number of hidden layers, and decrease the learning rate by quite a lot:
 
 ```julia
-hyperparameters!(classifier(model), :hidden_layers, [16, 18, 12, 8])
-hyperparameters!(classifier(model), :η, 0.0005)
+hyperparameters!(classifier(model), :hidden_layers, [19, 12, 8, 4])
+hyperparameters!(classifier(model), :η, 0.0001)
 ```
 
 We will add a little bit of weight decay, and a 5% dropout rate, which should also contribute to preventing overfitting:
 
 ```julia
-hyperparameters!(classifier(model), :weight_decay, 0.005)
-hyperparameters!(classifier(model), :dropout, 0.05)
+hyperparameters!(classifier(model), :weight_decay, 0.01)
+hyperparameters!(classifier(model), :dropout, 0.1)
 ```
 
 All of this is expected to result in a model that is longer to train, but ideally would generalize better.
@@ -326,7 +333,7 @@ We can now check the outcome:
 f = Figure()
 ax = Axis(f[1,1]; xlabel="Epoch", ylabel="Loss")
 lines!(ax, classifier(model).history.training, color=:black, label="Training")
-scatter!(ax, classifier(model).history.validation, color=:red, label="Validation")
+lines!(ax, classifier(model).history.validation, color=:red, linestyle=:dash, label="Validation")
 axislegend(ax; position=:rt)
 current_figure()
 ```
@@ -442,7 +449,7 @@ We will now move on to the final step: looking at range contraction and expansio
 
 = Predicting range contraction
 
-Based on the predicted ranges, we can generate a layer of gain and loss with the `gainloss` function.
+Based on the predicted ranges, we can generate a layer of gain and loss with the `gainloss` function. Note here that, by default, the `predict` function will return a binary layer, where `true` is a predicted presence and `false` is a predicted absence. We used the `threshold=false` argument previously to get the model _score_.
 
 ```julia
 current_range = predict(model, climate)
@@ -507,17 +514,29 @@ lost_surface = byzone(sum, lost_area, bioregions, "Name")
 current_surface = byzone(sum, current_area, bioregions, "Name")
 ```
 
-All that is left to do is a little bit of dictionary creation, in order to btain the proportion of the habitat that is expected to be lost across the ecoregions in which the species was initially predicted to be present:
+All that is left to do is a little bit of data massaging, in order to obtain the proportion of the habitat that is expected to be lost across the ecoregions in which the species was initially predicted to be present (and present them using the excellent `PrettyTable` package):
 
 ```julia
-fraction_lost = Dict{String,Float64}()
+#| results: "typst"
+import PrettyTables
+rows = []
 for region in keys(current_surface)
     is_lost = lost_surface[region] / current_surface[region]
     if !isnan(is_lost)
-        fraction_lost[region] = is_lost
+        push!(rows, [region, current_surface[region]/1000, round(Int, is_lost*100)])
     end
 end
-fraction_lost
+rows = sort(rows, by=(x)->x[3])
+PrettyTables.pretty_table(
+    permutedims(vcat(hcat(rows...))),
+    alignment = [:l, :c, :c],
+    backend = :typst,
+    column_labels = ["Region", "Current area (10³ km²)", "Proportion lost"],
+    formatters = [
+        PrettyTables.fmt__printf("%3.3f", [2]),
+        (v, i, j) -> (j == 3 ? "$v%" : v)
+    ],
+)
 ```
 
 And so ends our tutorial!

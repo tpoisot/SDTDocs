@@ -35,6 +35,7 @@ To help with dependency management, we suggest that the `compat` entry in the `P
 
 ```toml
 #| eval: false
+#| script: false
 [compat]
 SpeciesDistributionToolkit = "1"
 ```
@@ -44,7 +45,7 @@ This will ensure that all releases of the `v1.x.x` series will be compatible wit
 ```julia
 #| eval: false
 import Pkg
-Pkg.update() 
+Pkg.update()
 ```
 
 All version of the package that share a major version number (1 for now) will always be fully interoperable, and maintain backwards compatibility.

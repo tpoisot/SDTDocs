@@ -2,7 +2,7 @@
 #import "/assets/usecase.typ": usecase
 
 #set document(title: [Lines and buffers])
-#show: usecase.with(related: ("buffer", ))
+#show: usecase.with(related: ("buffer", "simplify",))
 
 We can turn linear vector data (`Line` and `MultiLine`) into polygons using the `buffer` function.
 
@@ -73,12 +73,29 @@ laurentides_buffer = buffer(laurentides, 0.2)
 
 This is useful when, for example, training a model on an area that is slightly larger than the area we want to make predictions on.
 
-
 ```julia
 #| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1]; aspect=DataAspect())
 lines!(ax, laurentides, color=:black)
 lines!(ax, laurentides_buffer, color=:black, linestyle=:dash)
+current_figure()
+```
+
+The `buffer` methods all accept a `tolerance` argument, which is `0.0` by default. When a tolerance is given, the buffered polygon will be passed to `simplify`:
+
+```julia
+river_poly_raw = buffer(river, 1.2; tolerance=0.0)
+river_poly_simplified = buffer(river, 1.2; tolerance=1e-3)
+```
+
+This is _almost always required_ when generating polygons for GBIF queries, and the tolerance argument can be fine-tuned.
+
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1]; aspect=DataAspect())
+lines!(ax, river_poly_raw, color=:black)
+lines!(ax, river_poly_simplified, color=:red, linestyle=:dash)
 current_figure()
 ```

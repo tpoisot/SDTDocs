@@ -55,6 +55,7 @@
 
 ### Build and validate models
 - [ ] Ensembles
+- [ ] Boosting
 - [ ] Spatial cross-validation
 - [x] Bagging
 - [x] Calibration

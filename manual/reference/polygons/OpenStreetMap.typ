@@ -11,6 +11,7 @@ Polygons can be retrieved through the #link("https://nominatim.openstreetmap.org
 We will also grab the `NaturalEarth` landmass data to provide additional information on the figures.
 
 ```julia
+#| label: Get the data from Natural Earth
 lnd = getpolygon(PolygonData(NaturalEarth, Land))
 ```
 

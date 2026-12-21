@@ -2,7 +2,7 @@
 #import "/assets/usecase.typ": usecase
 
 #set document(title: [Trends in biodiversity data])
-#show: usecase
+#show: usecase.with(related: ("buffer", "simplify", "wkt"))
 
 In this vignette, we will look at the integration between polygon data types and the retrieval of information from GBIF, in order to produce a map of observations alongisde the banks of a river, and describe some temporal trends.
 

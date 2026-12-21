@@ -2,6 +2,7 @@
 details.docstring {
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+    font-family: var(--font-display);
     padding: 1rem;
     font-size: 0.9rem;
     margin-bottom: 1.25rem;
@@ -89,6 +90,7 @@ details.docstring[open] summary::before {
     background-color: color-mix(in oklab, var(--color-border) 5%, var(--surface-background) 90%);
     border-top: 1px solid var(--color-border);
     border-radius: 0 0 var(--radius) var(--radius);
+    font-family: var(--font-display);
 }
 
 .without-docstring .docstring-meta {
@@ -139,8 +141,8 @@ details.docstring[open] summary::before {
 }
 
 .docstring-package {
-    font-family: var(--font-mono);
-    font-variation-settings: var(--variant-code-inline);
+    font-family: var(--font-mono) !important;
+    font-weight: 400;
     color: var(--color-active);
 }
 

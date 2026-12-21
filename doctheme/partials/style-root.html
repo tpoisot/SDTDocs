@@ -1,55 +1,27 @@
 <style>
-
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5.3.1/index.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.1/index.css');
+    @import url("https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.1/index.css");
+    @import url("https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.3.1/index.css");
+    @import url("https://cdn.jsdelivr.net/npm/@fontsource/juliamono@5.2.2/index.css");
 
     :root {
-
         /* fonts */
-        --font-main: "Figtree Variable", sans-serif;
-        --font-display: "Figtree Variable", sans-serif;
-        --font-mono: "Maple Mono", monospace;
-
-        /* Font Variants using font-variation-settings */
-        --variant-body: "wght" 430;
-
-        --variant-table-heading: "wght" 600;
-
-        --variant-callout-type: "wght" 500;
-        --variant-callout-title: "wght" 600;
-        --variant-callout-content: "wght" 400;
-
-        --variant-body-bold: "wght" 620;
-        --variant-body-italic: "ital" 1, "wght" 410;
-
-        --variant-heading-h1: "wght" 450;
-        --variant-heading-h2: "wght" 550;
-        --variant-heading-h3: "wght" 450;
-        --variant-heading-h4: "wght" 400;
-
-        --variant-heading-navbar: "wght" 400;
-        --variant-heading-menu: "wght" 450;
-
-        --variant-brand-title: "wght" 600;
-        --variant-brand-tagline: "wght" 550;
-
-        --variant-navbar-section-title: "wght" 500;
-        --variant-navbar-subsection-title: "wght" 450;
-
-        --variant-code-inline: "wght" 410;
-        --variant-code-block: "wght" 400;
-        --variant-code-block-output: "wght" 350;
+        --font-main: "Inter", sans-serif;
+        --font-display: "Inter Tight", sans-serif;
+        --font-mono: "JuliaMono", monospace;
 
         /* dimensions */
-        --nav-width: 18.5rem;
+        --nav-width: 18.25rem;
         --nav-pad: 1.3rem;
         --nav-offset: 12px;
         --site-shell-width: 72rem;
-        --site-shell-offset: max(0px, calc((100vw - var(--site-shell-width)) / 2));
+        --site-shell-offset: max(
+            0px,
+            calc((100vw - var(--site-shell-width)) / 2)
+        );
         --article-width: 90ch;
 
-        --nav-vert-pad: .55rem;
-        --radius: .35rem;
+        --nav-vert-pad: 0.55rem;
+        --radius: 0.35rem;
 
         /* single left/right padding used by everything in the navbar */
         --logo-size: 2rem;

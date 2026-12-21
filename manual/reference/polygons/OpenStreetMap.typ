@@ -33,13 +33,8 @@ The returned object is a `FeatureCollection` with its OSM metadata:
 uniqueproperties(osmpol)
 ```
 
-#calepin.chunk(
-  label: "fig-osm-alps",
-  fig-device-format: "png",
-  fig-caption: [Mountain range boundaries retrieved from `OpenStreetMap` polygon data for the Alps region. The polygon boundary is shown in red overlaid on the landmass background (grey).],
-  fig-alt-text: "Map showing the Alps region boundary in red with landmass in grey retrieved from OpenStreetMap data",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1]; aspect=DataAspect())
 poly!(ax, clip(lnd, SDT.boundingbox(osmpol; padding=1.0)), color=:grey90)
@@ -48,7 +43,6 @@ lines!(ax, osmpol, color=:red)
 tightlimits!(ax)
 current_figure()
 ```
-]
 
 = Country-level data
 
@@ -66,15 +60,10 @@ Because OSM is not a static provider, but instead returns the polygon based on a
 osmpol = getpolygon(PolygonData(OpenStreetMap, Countries); country="Malaysia")
 ```
 
-It is _very important_ to note that the polygons are returned _including territorial waters_ at the national level (though not consistently at the infra-national level), as should be obvious from @fig-osm-malaysia-raw.
+It is _very important_ to note that the polygons are returned _including territorial waters_ at the national level (though not consistently at the infra-national level), as should be obvious from the following figure:
 
-#calepin.chunk(
-  label: "fig-osm-malaysia-raw",
-  fig-device-format: "png",
-  fig-caption: [Political boundary of Malaysia as obtained directly from `OpenStreetMap`, showing that territorial waters and maritime claims are included in the polygon geometry.],
-  fig-alt-text: "Map showing Malaysia's polygon boundary in red from OpenStreetMap including both land and territorial waters",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1]; aspect=DataAspect())
 poly!(ax, clip(lnd, SDT.boundingbox(osmpol; padding=1.0)), color=:grey90)
@@ -83,17 +72,11 @@ lines!(ax, osmpol, color=:red)
 tightlimits!(ax)
 current_figure()
 ```
-]
 
-As usual, we can intersect these polygons with other sources of information (here, the `NaturalEarth` landmass) to clip them. We illustrate this in @fig-osm-malaysia-clipped.
+As usual, we can intersect these polygons with other sources of information (here, the `NaturalEarth` landmass) to clip them:
 
-#calepin.chunk(
-  label: "fig-osm-malaysia-clipped",
-  fig-device-format: "png",
-  fig-caption: [Malaysia's political boundary after clipping to the natural landmass derived from the Natural Earth dataset. The red solid line shows the resulting terrestrial boundary, while the dashed line indicates the original extent of territorial waters that were removed.],
-  fig-alt-text: "Map showing Malaysia's polygon clipped to only landmass with red solid boundary and dashed outline showing territorial waters removed",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1]; aspect=DataAspect())
 poly!(ax, clip(lnd, SDT.boundingbox(osmpol; padding=1.0)), color=:grey90)
@@ -103,4 +86,7 @@ lines!(ax, osmpol, color=:red, linestyle=:dash)
 tightlimits!(ax)
 current_figure()
 ```
-]
+
+= Lines and polylines
+
+The `OpenStreetMap` provider can also return linear features (roads, waterways, etc). This is useful when applying a `buffer` around features.

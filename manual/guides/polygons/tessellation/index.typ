@@ -52,56 +52,46 @@ In cases where it is easier to think about the surface that we want each tile to
 
 ```julia
 area = 300.0
-r = sqrt(area / π) 
+r = sqrt(area / π)
 T = tessellate(pol, r)
 ```
 
-Note here that the tesselation is returned as a `FeatureCollection`, so plotting it is easy. In @fig-tessellation-first, we can get a few fundamental insights about the tesselations. First, they cover _all_ of the object given as an input. Second, the default is polygons laying on their flat side. Finally, the projection is WGS84 by default.
+Note here that the tesselation is returned as a `FeatureCollection`, so plotting it is easy. In the following figure, we can get a few fundamental insights about the tesselations. First, they cover _all_ of the object given as an input. Second, the default is polygons laying on their flat side. Finally, the projection is WGS84 by default.
 
-#calepin.chunk(
-  label: "fig-tessellation-first",
-  fig-device-format: "png",
-  fig-caption: [Tessellation of Switzerland using hexagonal tiles with a radius of approximately 17.5 km (equivalent to 300 km#super[2] area per hexagon).],
-  fig-alt-text: "Map showing a polygon tessellated into tiles with green overlay and boundaries",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  lines!(ax, EUR; color = :grey40)
-  poly!(ax, pol; color = :grey85)
-  lines!(ax, pol; color = :black)
-  poly!(ax, T; color = (:green, 0.2))
-  lines!(ax, T; color = :green)
-  tightlimits!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+lines!(ax, EUR; color = :grey40)
+poly!(ax, pol; color = :grey85)
+lines!(ax, pol; color = :black)
+poly!(ax, T; color = (:green, 0.2))
+lines!(ax, T; color = :green)
+tightlimits!(ax)
+current_figure()
+```
 
 = Types of tiling
 
-The `tile` argument determines which type of tiling is created, and the different options are `:hexagons` (@fig-tessellation-first), `:squares` (@fig-tessellation-squares), and `:triangles`. When using `:hexagons` or `:triangles`, the `pointy` (boolean) keyword can be used to have the pointy side up.
+The `tile` argument determines which type of tiling is created, and the different options are `:hexagons`, `:squares`, and `:triangles`. When using `:hexagons` or `:triangles`, the `pointy` (boolean) keyword can be used to have the pointy side up.
+
+```julia
+#| fig-device-format: "png"
+T = tessellate(pol, r; tile = :squares)
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+lines!(ax, EUR; color = :grey40)
+poly!(ax, pol; color = :grey85)
+lines!(ax, pol; color = :black)
+poly!(ax, T; color = (:green, 0.2))
+lines!(ax, T; color = :green)
+tightlimits!(ax)
+current_figure()
+```
+
 
 The distance given as the second argument to `tessellate` is handled in the same way for all type of tiles. First, the function calculates the area that would be covered by a circle with this radius. Second, the function generates the characteristic length of each tiling shape (side for a square, circumradius for an hexagons, altitude for a triangle) that gives it the same surface as this circle.
 
-#calepin.chunk(
-  label: "fig-tessellation-squares",
-  fig-device-format: "png",
-  fig-caption: [Square tessellation of Switzerland using the same 300 km#super[2] area per tile as the hexagonal example.],
-  fig-alt-text: "Map showing a polygon tessellated into square tiles with green overlay",
-)[
-  ```julia
-  T = tessellate(pol, r; tile = :squares)
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  lines!(ax, EUR; color = :grey40)
-  poly!(ax, pol; color = :grey85)
-  lines!(ax, pol; color = :black)
-  poly!(ax, T; color = (:green, 0.2))
-  lines!(ax, T; color = :green)
-  tightlimits!(ax)
-  current_figure()
-  ```
-]
 
 = Projections
 
@@ -111,26 +101,20 @@ The tiling will by default be generated using long./lat., but it is possible to 
 T = tessellate(pol, r; tile = :squares, proj = proj)
 ```
 
-The output is now given in @fig-tessellation-proj. Note that the coordinates are in lat./lon. even after the projection (but use `reproject` as needed).
+The output is now given below. Note that the coordinates are in lat./lon. even after the projection (but use `reproject` as needed).
 
-#calepin.chunk(
-  label: "fig-tessellation-proj",
-  fig-device-format: "png",
-  fig-caption: [Square tessellation of Switzerland generated using an equal-area projection (`EPSG:2056`, Swiss LV95). Using a projection appropriate to the region ensures that tile sizes maintain consistent actual ground area. This approach is particularly important for analyses requiring accurate spatial representation in regions where distortion at standard projections becomes problematic.],
-  fig-alt-text: "Map showing tessellated polygon tiles with green coloring on projected geometry",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  lines!(ax, EUR; color = :grey40)
-  poly!(ax, pol; color = :grey85)
-  lines!(ax, pol; color = :black)
-  poly!(ax, T; color = (:green, 0.2))
-  lines!(ax, T; color = :green)
-  tightlimits!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+lines!(ax, EUR; color = :grey40)
+poly!(ax, pol; color = :grey85)
+lines!(ax, pol; color = :black)
+poly!(ax, T; color = (:green, 0.2))
+lines!(ax, T; color = :green)
+tightlimits!(ax)
+current_figure()
+```
 
 #calepin.elements.callout(kind: "tip", title: [Preventing shapes from being distorted])[
   In cases where the projection distorts the geometry of the tiles a lot, it is advised to use the `densify` keyword argument to specify a number of additional points to draw on each side of the tile. This will mostly be useful at very high (in absolute values) latitudes.
@@ -138,26 +122,20 @@ The output is now given in @fig-tessellation-proj. Note that the coordinates are
 
 = Properties of tessellations
 
-All tessellations are returned as a `FeatureCollection` with different properties. By default, they will only get a `"__centroid"` property giving the center of mass of each polygon in the tiling. We can see where the centroids are in @fig-tessellation-centroids. The position of the centroids will depend on the geometry of the tile.
+All tessellations are returned as a `FeatureCollection` with different properties. By default, they will only get a `"__centroid"` property giving the center of mass of each polygon in the tiling. We can see where the centroids are below. The position of the centroids will depend on the geometry of the tile.
 
-#calepin.chunk(
-  label: "fig-tessellation-centroids",
-  fig-device-format: "png",
-  fig-caption: [Tessellation of Switzerland showing the centroid location (green dots) for each hexagonal tile. The centroid position is automatically calculated as the geometric center of mass for each polygon.],
-  fig-alt-text: "Map showing tessellated polygon with green dots marking the centroid of each tile",
-)[
-  ```julia
-  centroids = uniqueproperties(T)["__centroid"]
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  lines!(ax, EUR; color = :grey40)
-  poly!(ax, pol; color = :grey85)
-  lines!(ax, pol; color = :black)
-  scatter!(ax, centroids; color = :green)
-  tightlimits!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+centroids = uniqueproperties(T)["__centroid"]
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+lines!(ax, EUR; color = :grey40)
+poly!(ax, pol; color = :grey85)
+lines!(ax, pol; color = :black)
+scatter!(ax, centroids; color = :green)
+tightlimits!(ax)
+current_figure()
+```
 
 When the tiling is generated from a layer, each polygon will get the number of cells within it:
 
@@ -165,34 +143,28 @@ When the tiling is generated from a layer, each polygon will get the number of c
 T = tessellate(layer, r; tile = :hexagons, pointy = true, proj = proj)
 ```
 
-This value is stored in the `"__cells"` property. This information is extremely relevant, as the polygons will be larger than the layer in order to ensure that every cell is within a tile. This is illustrated in @fig-tessellation-cells.
+This value is stored in the `"__cells"` property. This information is extremely relevant, as the polygons will be larger than the layer in order to ensure that every cell is within a tile. This is illustrated below:
 
-#calepin.chunk(
-  label: "fig-tessellation-cells",
-  fig-device-format: "png",
-  fig-caption: [Tessellation of Switzerland based on temperature layer data, with each hexagonal tile colored according to the number of raster cells it contains. Tiles generated from layer data automatically include a cell count property, as tiles extend beyond the layer boundary to ensure complete coverage.],
-  fig-alt-text: "Map showing tessellated polygon with individual cells outlined",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  lines!(ax, EUR; color = :grey40)
-  poly!(ax, pol; color = :grey85)
-  lines!(ax, pol; color = :black)
-  for f in T.features
-      poly!(
-          ax,
-          f;
-          color = f.properties["__cells"],
-          colorrange = extrema(uniqueproperties(T)["__cells"]),
-          colormap = :Greens,
-      )
-  end
-  lines!(ax, T; color = :green)
-  tightlimits!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+lines!(ax, EUR; color = :grey40)
+poly!(ax, pol; color = :grey85)
+lines!(ax, pol; color = :black)
+for f in T.features
+    poly!(
+        ax,
+        f;
+        color = f.properties["__cells"],
+        colorrange = extrema(uniqueproperties(T)["__cells"]),
+        colormap = :Greens,
+    )
+end
+lines!(ax, T; color = :green)
+tightlimits!(ax)
+current_figure()
+```
 
 We can also generate a tesselation from a collection of occurrences.
 
@@ -201,34 +173,28 @@ records = GBIF.download("10.15468/dl.wye52h")
 T = tessellate(records, r; tile = :hexagons, proj = proj)
 ```
 
-When generated from a collection of occurrences, the tiles wil get a `"__presences"` and `"__absences"` property, with the number of presences and absences. Note that this also works with `AbstractSDM` models, as they support the occurrences interface. We use this in @fig-tessellation-presences to show the number of presences.
+When generated from a collection of occurrences, the tiles wil get a `"__presences"` and `"__absences"` property, with the number of presences and absences. Note that this also works with `AbstractSDM` models, as they support the occurrences interface. We use this below to show the number of presences.
 
-#calepin.chunk(
-  label: "fig-tessellation-presences",
-  fig-device-format: "png",
-  fig-caption: [Hexagonal tessellation of Switzerland colored by species occurrence counts in each tile. The spatial variation in green coloring reflects both sampling intensity and species distribution across the study area.],
-  fig-alt-text: "Map showing tessellated hexagons with color representing presence counts in each tile",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  lines!(ax, EUR; color = :grey40)
-  poly!(ax, pol; color = :grey85)
-  lines!(ax, pol; color = :black)
-  for f in T.features
-      poly!(
-          ax,
-          f;
-          color = f.properties["__presences"],
-          colorrange = extrema(uniqueproperties(T)["__presences"]),
-          colormap = :Greens,
-      )
-  end
-  lines!(ax, T; color = :green)
-  tightlimits!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+lines!(ax, EUR; color = :grey40)
+poly!(ax, pol; color = :grey85)
+lines!(ax, pol; color = :black)
+for f in T.features
+    poly!(
+        ax,
+        f;
+        color = f.properties["__presences"],
+        colorrange = extrema(uniqueproperties(T)["__presences"]),
+        colormap = :Greens,
+    )
+end
+lines!(ax, T; color = :green)
+tightlimits!(ax)
+current_figure()
+```
 
 Note a very important feature of tessellations here – they are sparse, and will only return polygons that are relevant to the object we are interested in.
 
@@ -238,7 +204,7 @@ The (unexported) `keeprelevant` and `keeprelevant!` methods can be used to filte
 
 ```julia
 T = tessellate(layer, r; tile = :squares, proj = proj)
-P = SDT.keeprelevant(T, records) 
+P = SDT.keeprelevant(T, records)
 ```
 
 Note that this will result in a tessellation with the properties gained from the layer and the occurrences:
@@ -247,34 +213,28 @@ Note that this will result in a tessellation with the properties gained from the
 keys(uniqueproperties(P))
 ```
 
-In @fig-tessellation-keeprelevant, we overlay the original tessellation with the selected cells, which have at least one occurrence.
+Below, we overlay the original tessellation with the selected cells, which have at least one occurrence.
 
-#calepin.chunk(
-  label: "fig-tessellation-keeprelevant",
-  fig-device-format: "png",
-  fig-caption: [Filtered tessellation showing only tiles that contain at least one occurrence record, displayed with a green color gradient representing presence counts. The green outline shows the original complete tessellation, while the colored hexagons represent tiles retained by the `keeprelevant` operation.],
-  fig-alt-text: "Map showing original tessellation overlay with selected tiles containing at least one occurrence highlighted",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  lines!(ax, EUR; color = :grey40)
-  poly!(ax, pol; color = :grey85)
-  lines!(ax, pol; color = :black)
-  for f in P.features
-      poly!(
-          ax,
-          f;
-          color = f.properties["__presences"],
-          colorrange = extrema(uniqueproperties(P)["__presences"]),
-          colormap = :Greens,
-      )
-  end
-  lines!(ax, T; color = :green)
-  tightlimits!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+lines!(ax, EUR; color = :grey40)
+poly!(ax, pol; color = :grey85)
+lines!(ax, pol; color = :black)
+for f in P.features
+    poly!(
+        ax,
+        f;
+        color = f.properties["__presences"],
+        colorrange = extrema(uniqueproperties(P)["__presences"]),
+        colormap = :Greens,
+    )
+end
+lines!(ax, T; color = :green)
+tightlimits!(ax)
+current_figure()
+```
 
 = Zonal statistics
 
@@ -286,22 +246,16 @@ T = tessellate(layer, r; tile = :squares, proj = proj)
 M = mosaic(mean, layer, T, "__centroid")
 ```
 
-In @fig-tessellation-zonal, we show the average temperature within each tile.
+Below, we show the average temperature within each tile.
 
-#calepin.chunk(
-  label: "fig-tessellation-zonal",
-  fig-device-format: "png",
-  fig-caption: [Zonal statistics summary of mean temperature values aggregated to each square tile across Switzerland. The heatmap displays temperature estimates for each tessellation unit, computed using the `mosaic` function.],
-  fig-alt-text: "Heat map showing tessellated squares with color representing average temperature values in each tile",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  lines!(ax, EUR; color = :grey40)
-  poly!(ax, pol; color = :grey85)
-  heatmap!(ax, M; colormap = :Greens)
-  lines!(ax, pol; color = :black)
-  tightlimits!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+lines!(ax, EUR; color = :grey40)
+poly!(ax, pol; color = :grey85)
+heatmap!(ax, M; colormap = :Greens)
+lines!(ax, pol; color = :black)
+tightlimits!(ax)
+current_figure()
+```

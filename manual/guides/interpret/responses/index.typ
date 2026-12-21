@@ -140,7 +140,7 @@ Like `PartialResponse`, we can generate the CP plot for several variables at onc
 px, py, pz = explainmodel(CeterisParibus, model, vars, 1, 20; threshold = false);
 ```
 
-Note that this is _very_ different from @fig-resp-partial-surface, which is the model-level partial response, whereas @fig-resp-cp-surface shows how the prediction for a single instance would change.
+Note that this is _very_ different from the surface of the partial response, which is the model-level partial response, whereas the CP surface plot shows how the prediction for a single instance would change.
 
 ```julia
 #| label: "fig-resp-cp-surface"
@@ -181,7 +181,7 @@ tightlimits!(ax)
 current_figure()
 ```
 
-ICE plots are usually a mess, because they compare training instances that differ, very fundamentally, in both the value of the feature _and_ the model score. In @fig-resp-ice-partial, we show the same information, but only in a 1 degree window around each value.
+ICE plots are usually a mess, because they compare training instances that differ, very fundamentally, in both the value of the feature _and_ the model score. In the next figure we show the same information, but only in a 1 degree window around each value.
 
 
 ```julia
@@ -215,7 +215,7 @@ The partial dependence plot is the average of all CP plots, and can also be used
 px, py = explainmodel(PartialDependence, model, 1, 100; threshold = false);
 ```
 
-This is presented in @fig-resp-pdp.
+This gives the following figure:
 
 ```julia
 #| label: "fig-resp-pdp"
@@ -239,7 +239,7 @@ px, py = explainmodel(
 );
 ```
 
-This is presented in @fig-resp-pdp-presences.
+This is presented in:
 
 ```julia
 #| label: "fig-resp-pdp-presences"
@@ -259,7 +259,7 @@ PDP can also be generated for two variables:
 px, py, pz = explainmodel(PartialDependence, model, vars, 100; threshold = false);
 ```
 
-This is presented in @fig-resp-pdp-surface. Note that this accounts for the variability across instances, and therefore is very different from @fig-resp-partial-surface and @fig-resp-cp-surface.
+This is presented in the figure below. Note that this accounts for the variability across instances, and therefore is very different from the previous surfaces (partial response and CP plot).
 
 ```julia
 #| label: "fig-resp-pdp-surface"
@@ -297,7 +297,7 @@ scatter!(ax, explainmodel(ShapleyMC, model, 1; threshold = false)...; color = :b
 current_figure()
 ```
 
-By contrast to the other methods, Shapley values are extremely local, and account for all other features for a point. To facilitate the comparison with other approaches, it may be useful to add the average prediction of the model (on the training dataset). In @fig-resp-shapley-curve, we overlap the Shapley values on top of the partial dependence curve, and also show the prediction made for each point.
+By contrast to the other methods, Shapley values are extremely local, and account for all other features for a point. To facilitate the comparison with other approaches, it may be useful to add the average prediction of the model (on the training dataset). In the next figure, we overlap the Shapley values on top of the partial dependence curve, and also show the prediction made for each point.
 
 ```julia
 #| label: "fig-resp-shapley-curve"

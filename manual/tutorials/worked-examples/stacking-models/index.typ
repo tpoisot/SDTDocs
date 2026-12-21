@@ -11,7 +11,7 @@ Our workflow for this vignette is as follows:
 #raw(
   read("/manual/tutorials/worked-examples/stacking-models/flowchart.d2"),
   block: true,
-  lang: "d2"
+  lang: "d2",
 )
 
 = Loading the data
@@ -37,15 +37,10 @@ landmass = clip(
 aoi = intersect(aoi, landmass)
 ```
 
-The dataset that we start from is visualized in @fig-stack-occ.
+The dataset that we start from is visualized below:
 
-#calepin.chunk(
-  label: "fig-stack-occ",
-  fig-device-format: "png",
-  fig-caption: [Distribution of the thinned occurrences for the two species.],
-  fig-alt-text: "Distribution of the thinned occurrences for the two species",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 poly!(ax, landmass, color=:grey95)
@@ -58,7 +53,6 @@ silhouetteplot!(ax, -103., 27.5, Phylopic.imagesof("Juniperus"); markersize = 60
 tightlimits!(ax)
 current_figure()
 ```
-]
 
 We can now retrieve the layers.
 
@@ -93,15 +87,10 @@ We can now generate the layer of predicted tree presence:
 treeprediction = predict(model_tree, L; threshold=false)
 ```
 
-This prediction is visualized in @fig-stack-tree -- we are now going to use this layer as an input for the bird model.
+This prediction is visualized in below -- we are now going to use this layer as an input for the bird model.
 
-#calepin.chunk(
-  label: "fig-stack-tree",
-  fig-device-format: "png",
-  fig-caption: [Predicted tree presence based on the selected bioclimatic variables.],
-  fig-alt-text: "Predicted tree presence based on the selected bioclimatic variables.",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 poly!(ax, landmass, color=:grey95)
@@ -111,7 +100,6 @@ lines!(ax, aoi, color=:black)
 Colorbar(f[1,2], hm)
 current_figure()
 ```
-]
 
 #calepin.elements.callout(kind: "note", title: [Model performance])[
   The model for the tree is not particularly strong -- the purpose of this vignette is not model improvement, so this is fine, but this is not a particularly good prediction.
@@ -147,15 +135,10 @@ And we can make the prediction for the bird distribution:
 birdprediction = predict(model_bird, B; threshold=false)
 ```
 
-This is presented in @fig-stack-bird.
+This is presented in the following figure:
 
-#calepin.chunk(
-  label: "fig-stack-bird",
-  fig-device-format: "png",
-  fig-caption: [Predicted bird presence based on the selected bioclimatic variables.],
-  fig-alt-text: "Predicted bird presence based on the selected bioclimatic variables.",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 poly!(ax, landmass, color=:grey95)
@@ -165,7 +148,6 @@ lines!(ax, aoi, color=:black)
 Colorbar(f[1,2], hm)
 current_figure()
 ```
-]
 
 = Model interpretation
 
@@ -188,15 +170,10 @@ import Statistics
 Q = mapslices(x -> Statistics.quantile(x, [0.05, 0.5, 0.95]), Y, dims=2);
 ```
 
-This result is presented in @fig-stack-partialresponse. The message is quite clear: an increase in the predicted tree score results in a higher prediction for the bird, _but_ there are areas of high tree suitability that can be associated to low bird suitability.
+This result is presented in the following figure. The message is quite clear: an increase in the predicted tree score results in a higher prediction for the bird, _but_ there are areas of high tree suitability that can be associated to low bird suitability.
 
-#calepin.chunk(
-  label: "fig-stack-partialresponse",
-  fig-device-format: "png",
-  fig-caption: [Effect on increasing the tree prediction on the bird prediction.],
-  fig-alt-text: "Effect on increasing the tree prediction on the bird prediction.",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect(), xlabel="P(tree)", ylabel="P(bird)")
 band!(ax, X, Q[:,1], Q[:,3], color=:grey95, strokewidth=1, strokecolor=:grey50)
@@ -205,7 +182,6 @@ xlims!(ax, (0, 1))
 ylims!(ax, (0, 1))
 current_figure()
 ```
-]
 
 We can start by measuring the normalized difference between the bird prediction and the tree prediction, to identify areas that are more suitable to the tree than they are to the bird:
 
@@ -213,15 +189,10 @@ We can start by measuring the normalized difference between the bird prediction 
 ndi = (treeprediction - birdprediction)/(birdprediction + treeprediction)
 ```
 
-We present this information in @fig-stack-ndi.
+We present this information in the next figure:
 
-#calepin.chunk(
-  label: "fig-stack-ndi",
-  fig-device-format: "png",
-  fig-caption: [Predicted bird presence based on the selected bioclimatic variables.],
-  fig-alt-text: "Predicted bird presence based on the selected bioclimatic variables.",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 poly!(ax, landmass, color=:grey95)
@@ -231,17 +202,11 @@ lines!(ax, aoi, color=:black)
 Colorbar(f[1,2], hm)
 current_figure()
 ```
-]
 
-We can also represent the effect of tree prediction on bird predictions, using visualisations for Shapley values #cite(<wado23shapl>), where positive values indicate that the local tree prediction makes the local bird prediction more likely. This is presented in @fig-stack-shap.
+We can also represent the effect of tree prediction on bird predictions, using visualisations for Shapley values #cite(<wado23shapl>), where positive values indicate that the local tree prediction makes the local bird prediction more likely. This is presented below:
 
-#calepin.chunk(
-  label: "fig-stack-shap",
-  fig-device-format: "png",
-  fig-caption: [Spatial effect of the predicted tree presence on the predicted bird presence.],
-  fig-alt-text: "Spatial effect of the predicted tree presence on the predicted bird presence.",
-)[
 ```julia
+#| fig-device-format: "png"
 v20 = explainmodel(ShapleyMC, model_bird, 20, B; threshold=false)
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
@@ -252,7 +217,6 @@ lines!(ax, aoi, color=:black)
 Colorbar(f[1,2], hm)
 current_figure()
 ```
-]
 
 Finally, we can look at which variable is the most important (has the largest absolute Shapley value) across space:
 
@@ -273,16 +237,10 @@ c = Makie.categorical_colors(:tab20, n)
 m = mosaic(argmax, S)
 ```
 
-This is presented in @fig-stack-mostimp.
+This is presented below:
 
-#calepin.chunk(
-  label: "fig-stack-mostimp",
-  fig-device-format: "png",
-  fig-caption: [Spatial effect of the predicted tree presence on the predicted bird presence.],
-  fig-alt-text: "Spatial effect of the predicted tree presence on the predicted bird presence.",
-)[
 ```julia
-
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1, 1], aspect=DataAspect())
 poly!(ax, landmass, color=:grey95)
@@ -301,4 +259,3 @@ Legend(
 )
 current_figure()
 ```
-]

@@ -2,7 +2,7 @@
 #import "/assets/usecase.typ": usecase
 
 #set document(title: [Zonal operations])
-#show: usecase.with(related: ("byzone", "mosaic",))
+#show: usecase.with(related: ("byzone", "mosaic"))
 
 Polygons (and other geometries) can be used to perform zonal operations.
 
@@ -54,15 +54,10 @@ The last argument to `mosaic` is the property that is used for the aggregation, 
 keys(uniqueproperties(ecoregions))
 ```
 
-This information is visualized in @fig-zonal-mosaic.
+This information is visualized below:
 
-#calepin.chunk(
-  label: "fig-zonal-mosaic",
-  fig-device-format: "png",
-  fig-caption: [Mosaic of mean cultivated vegetation coverage aggregated by ecoregion across Namibia and Botswana. Each ecoregion polygon is colored according to the average proportion of cultivated and managed vegetation within its boundaries (green color gradient). The black polygon boundaries delineate individual ecoregions from the `Resolve` dataset, allowing visualization of vegetation patterns across distinct ecological zones.],
-  fig-alt-text: "Heat map showing zones with green color gradient and black ecoregion boundary lines.",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())
 hm = heatmap!(ax, zones, colormap=:Greens)
@@ -72,7 +67,6 @@ hidespines!(ax)
 hidedecorations!(ax)
 current_figure()
 ```
-]
 
 = Zonal statistics
 

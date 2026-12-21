@@ -61,36 +61,32 @@ Training MCC:   $(mcc(cv.training)) ± $(ci(cv.training))
 """)
 ```
 
-We will now generate our initial prediction (in space), which is shown in @fig-conformal-prediction.
+We will now generate our initial prediction (in space).
 
 ```julia
 Y = predict(model, L; threshold = false)
 ```
 
-#calepin.chunk(
-  label: "fig-conformal-prediction",
-  fig-device-format: "png",
-  fig-caption: [Initial prediction with the regular model.],
-  fig-alt-text: "Initial prediction with the regular model.",
-)[
-  ```julia
-  f = Figure(; size = (500, 350))
-  ax = Axis(f[2, 1]; aspect = DataAspect())
-  hm = heatmap!(ax, Y; colormap = Reverse(:navia))
-  lines!(ax, landmass; color = :black)
-  scatter!(
-      ax,
-      model;
-      color = labels(model),
-      marker = [l ? :cross : :hline for l in labels(model)],
-      colormap = [:red, :orange],
-  )
-  hidedecorations!(ax)
-  hidespines!(ax)
-  Colorbar(f[1, 1], hm; label = "Model score", vertical = false)
-  current_figure()
-  ```
-]
+Looking at the initial prediction is important, because we expect the uncertainty to be concentrated around areas where the model scores are intermediate. In other words, uncertainty is situated alongside the transition from in-range out out-of-range.
+
+```julia
+#| fig-device-format: "png"
+f = Figure(; size = (500, 350))
+ax = Axis(f[2, 1]; aspect = DataAspect())
+hm = heatmap!(ax, Y; colormap = Reverse(:navia))
+lines!(ax, landmass; color = :black)
+scatter!(
+    ax,
+    model;
+    color = labels(model),
+    marker = [l ? :cross : :hline for l in labels(model)],
+    colormap = [:red, :orange],
+)
+hidedecorations!(ax)
+hidespines!(ax)
+Colorbar(f[1, 1], hm; label = "Model score", vertical = false)
+current_figure()
+```
 
 = Conformal classification
 
@@ -123,39 +119,33 @@ uns = polygonize(unsure)
 
 We can now visualize the part of the landscape where the model is confident about presence (dark green), where the outcome is uncertain (shaded area), and the areas where the model is certain about absence (light grey):
 
-#calepin.chunk(
-  label: "fig-conformal-areas",
-  fig-device-format: "png",
-  fig-caption: [Identification of the uncertain and certain areas.],
-  fig-alt-text: "Identification of the uncertain and certain areas.",
-)[
-  ```julia
-  f = Figure(; size = (500, 350))
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  heatmap!(ax, nodata(present, false); colormap = [:darkgreen])
-  poly!(ax, uns; color = :darkgreen, alpha = 0.2)
-  lines!(
-      ax,
-      crosshatch(uns; spacing = 0.15, angle = 45);
-      color = :darkgreen,
-      alpha = 0.5,
-      linestyle = :dashdot,
-  )
-  lines!(ax, uns; color = :darkgreen, linewidth = 0.5)
-  lines!(ax, landmass; color = :black)
-  scatter!(
-      ax,
-      records;
-      color = :white,
-      strokecolor = :orange,
-      strokewidth = 1,
-      markersize = 9,
-  )
-  hidedecorations!(ax)
-  hidespines!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure(; size = (500, 350))
+ax = Axis(f[1, 1]; aspect = DataAspect())
+heatmap!(ax, nodata(present, false); colormap = [:darkgreen])
+poly!(ax, uns; color = :darkgreen, alpha = 0.2)
+lines!(
+    ax,
+    crosshatch(uns; spacing = 0.15, angle = 45);
+    color = :darkgreen,
+    alpha = 0.5,
+    linestyle = :dashdot,
+)
+lines!(ax, uns; color = :darkgreen, linewidth = 0.5)
+lines!(ax, landmass; color = :black)
+scatter!(
+    ax,
+    records;
+    color = :white,
+    strokecolor = :orange,
+    strokewidth = 1,
+    markersize = 9,
+)
+hidedecorations!(ax)
+hidespines!(ax)
+current_figure()
+```
 
 = Conformal boostrapping
 
@@ -191,22 +181,16 @@ With this function written, we can get the summary of how many models return the
 B = predict(bagged, L; threshold = false, consensus = isunsure)
 ```
 
-This layer is shown in @fig-conformal-bootstrap.
+This layer is show below:
 
-#calepin.chunk(
-  label: "fig-conformal-bootstrap",
-  fig-device-format: "png",
-  fig-caption: [Identification of the uncertain and certain areas. following non-parametric boostrap.],
-  fig-alt-text: "Identification of the uncertain and certain areas. following non-parametric boostrap.",
-)[
-  ```julia
-  f = Figure(; size = (500, 350))
-  ax = Axis(f[2, 1]; aspect = DataAspect())
-  hm = heatmap!(ax, B; colormap = Reverse(:batlowW))
-  lines!(ax, landmass; color = :black)
-  Colorbar(f[1, 1], hm; label = "Fraction of unsure samples", vertical = false)
-  hidedecorations!(ax)
-  hidespines!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure(; size = (500, 350))
+ax = Axis(f[2, 1]; aspect = DataAspect())
+hm = heatmap!(ax, B; colormap = Reverse(:batlowW))
+lines!(ax, landmass; color = :black)
+Colorbar(f[1, 1], hm; label = "Fraction of unsure samples", vertical = false)
+hidedecorations!(ax)
+hidespines!(ax)
+current_figure()
+```

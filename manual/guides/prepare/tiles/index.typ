@@ -19,12 +19,10 @@ The `tile` function simple takes an argument which is the number of tiles to gen
 t = tiles(L, (4, 5))
 ```
 
-We can look at the outcome of the tiling (each tile gets its own colormap) in @fig-tiles.
+We can look at the outcome of the tiling (each tile gets its own colormap):
 
 ```julia
-#| label: "fig-tiles"
 #| fig-device-format: "png"
-#| fig-caption: "Overview of the tiles, where each tile is given its own colorscheme in order to identify where the original layer was split."
 import Random
 c = Random.shuffle(Makie.categorical_colors(:tab20, length(t)))
 f = Figure()

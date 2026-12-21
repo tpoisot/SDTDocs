@@ -144,12 +144,10 @@ model = SDM(ZScore, NeuralNetwork, L, presencelayer, absencelayer)
 train!(model)
 ```
 
-The model is able to capture the association in this virtual species quite well, as we show in @fig-virtsp-map-model.
+The model is able to capture the association in this virtual species quite well, as we show in the next figure:
 
 ```julia
-#| label: "fig-virtsp-map-model"
 #| fig-device-format: "png"
-#| fig-caption: "Comparison between the model and the original dataset."
 f = Figure(; size = (700, 300))
 ax1 = Axis(f[1, 1]; aspect = DataAspect(), title = "Model prediction")
 ax2 = Axis(f[1, 2]; aspect = DataAspect(), title = "Virtual species")
@@ -179,9 +177,7 @@ first(ranges)
 We can sum these layers to obtain a measurement of the simulated species richness:
 
 ```julia
-#| label: "fig-virtsp-map-richness"
 #| fig-device-format: "png"
-#| fig-caption: "Map of simulated richness over 100 virtual species."
 f = Figure()
 richness = mosaic(sum, ranges)
 ax = Axis(f[1, 1]; aspect = DataAspect())
@@ -232,9 +228,7 @@ We can now apply this function to our simulated ranges. The first output is a la
 We can now plot the various elements, to identify areas in space that contribute most to ecological uniqueness #cite(<dans22evalu>):
 
 ```julia
-#| label: "fig-virtsp-map-lcbd"
 #| fig-device-format: "png"
-#| fig-caption: "Relative LCBD value for the simulated communities."
 f = Figure()
 ax = Axis(f[1, 1]; aspect = DataAspect())
 hm = heatmap!(

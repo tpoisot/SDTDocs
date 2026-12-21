@@ -34,17 +34,11 @@ L = SDMLayer(wild_assets, aoi)
 
 Note that the first argument is a STAC asset, but the usual keywords arguments to crop a layer apply here. The ability to crop is important, because the STAC layers can be very, very large. Information about the resolution and extent of the assets is provided by the STAC catalogue / API.
 
-#calepin.chunk(
-  label: "fig-gbif-hexbin",
-  fig-device-format: "png",
-  fig-caption: [Environmental layer from STAC catalogue with area of interest boundary.],
-  fig-alt-text: "Heat map showing environmental layer from STAC data with tempo color gradient and black boundary line",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1, 1], aspect=DataAspect())
 heatmap!(ax, L; colormap=:tempo)
 lines!(ax, aoi, color=:black)
 current_figure()
 ```
-]

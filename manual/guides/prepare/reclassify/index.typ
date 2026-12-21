@@ -44,12 +44,10 @@ classes = reclassify(
 )
 ```
 
-We can now come up with a map of slope categories, in @fig-reclassify-slope.
+We can now come up with a map of slope categories, as shown in the following figure:
 
 ```julia
-#| label: "fig-reclassify-slope"
 #| fig-device-format: "png"
-#| fig-caption: "Reclassified map of slope, where ranges of grade have been assigned a discrete category."
 colors = cgrad(:amp, 5, categorical = true)
 f = Figure()
 ax = Axis(f[1,1], aspect=DataAspect())

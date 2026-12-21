@@ -45,15 +45,10 @@ At this point, we can collect the actual area that we want to replace with shift
 C = SDT.trim(mask(P, aoi))
 ```
 
-The current state of our dataset is presented in @fig-snr-firstmap.
+The current state of our dataset is presented below:
 
-#calepin.chunk(
-  label: "fig-snr-firstmap",
-  fig-caption: [Area to shift and rotate (opaque colors), and the region in which we will look for suitable shifts and rotations (transparent).],
-  fig-alt-text: "Map of Belize showing the area to rotate amongst the pool of possible places in which the rotation will be calculated.",
-  fig-device-format: "png",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1, 1]; aspect = DataAspect())
 heatmap!(ax, P; colormap = Reverse(:batlowW), alpha = 0.5, colorrange = extrema(P))
@@ -63,7 +58,6 @@ lines!(ax, aoi; color = :black)
 Colorbar(f[1, 2], hm; label = "Average temperature")
 current_figure()
 ```
-]
 
 = Searching for a rotation
 
@@ -79,15 +73,10 @@ This output represents the rotation as a shift in latitude and longitude, and th
 R0 = rotator(θ...)
 ```
 
-The shift in latitude and longitude can be done in any order, but the rotation is done last. Internally, the functions will always perform these steps in the same order. @fig-snr-rotation shows the original layer, as well as the coordinates of the points from which its replacement values will be drawn.
+The shift in latitude and longitude can be done in any order, but the rotation is done last. Internally, the functions will always perform these steps in the same order. The next figure shows the original layer, as well as the coordinates of the points from which its replacement values will be drawn.
 
-#calepin.chunk(
-  label: "fig-snr-rotation",
-  fig-caption: [Data from @fig-snr-firstmap with the identified shift and rotation represented.],
-  fig-alt-text: "Map of Belize showing the area to rotate and the identified rotation.",
-  fig-device-format: "png",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1, 1]; aspect = DataAspect())
 hm = heatmap!(ax, P; colormap = Reverse(:batlowW), alpha = 0.4)
@@ -98,7 +87,6 @@ scatter!(ax, R0(lonlat(C)); color = :black, markersize = 4, alpha = 0.5)
 Colorbar(f[1, 2], hm; label = "Average temperature")
 current_figure()
 ```
-]
 
 = Shift and rotate
 
@@ -116,13 +104,8 @@ M = shiftandrotate(X, L, R0)
 
 We can check the version of the shifted and rotated layer in its full resolution:
 
-#calepin.chunk(
-  label: "fig-snr-replaced",
-  fig-caption: [Result of applying the rotation identified in @fig-snr-rotation.],
-  fig-alt-text: "Map of Belize showing the area after the rotation.",
-  fig-device-format: "png",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1, 1]; aspect = DataAspect())
 heatmap!(ax, P; colormap = Reverse(:batlowW), alpha = 0.5)
@@ -132,21 +115,15 @@ lines!(ax, aoi; color = :black)
 Colorbar(f[1, 2], hm; label = "Average temperature")
 current_figure()
 ```
-]
 
 = Dealing with changes in distributions
 
 In this section, we will compare the distributions of the values in the original layer (what was in the raw data) to the values we got in the shifted and roated layer. These are expected to differ for three reasons. First, the range of values (extrema) may not be the same. Second, the shape of the distribution may not be the same, even if we rescale values to have the same extrema. Finally, the spatial distribution of the values is different. Arguably, only this later difference is relevant, so we can go look for a way to align the distribution of values while retaining the spatial differences.
 
-Before we do this, let's compare the value distributions we are currently dealing with (@fig-snr-distrib-diagnostic).
+Before we do this, let's compare the value distributions we are currently dealing with:
 
-#calepin.chunk(
-  label: "fig-snr-distrib-diagnostic",
-  fig-caption: [Comparison of the original distribution of temperatures (actual data), as well as the values replaed using shift and rotate.],
-  fig-alt-text: "Comparison of the two distributions.",
-  fig-device-format: "png",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1, 1])
 density!(
@@ -171,7 +148,6 @@ axislegend(ax; position = :lt)
 ylims!(ax; low = 0)
 current_figure()
 ```
-]
 
 At this stage, we can ensure that although the spatial structure of this layer has changed, it will have the same distribution of values as the original layer. This can be done with the quantile transfer function:
 
@@ -187,13 +163,8 @@ This function will first calculate the quantiles of every cell in the first (tar
 
 We check that the updated layer has the correct distribution, which is to say, the same as the original layer.
 
-#calepin.chunk(
-  label: "fig-snr-distrib-confirmation",
-  fig-caption: [Comparison of the original distribution of temperatures (actual data), as well as the values replaed using shift and rotate.],
-  fig-alt-text: "Comparison of the two distributions.",
-  fig-device-format: "png",
-)[
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1, 1])
 density!(
@@ -226,4 +197,3 @@ axislegend(ax; position = :lt)
 ylims!(ax; low = 0)
 current_figure()
 ```
-]

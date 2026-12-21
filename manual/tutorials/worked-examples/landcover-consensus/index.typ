@@ -8,7 +8,7 @@
   ),
 )
 
-In this vignette, we will look at the different landcover classes in the Laurentides, Lanaudière, and Mauricie regions of Québec. This is an opportunity to see how we can edit, mask, and aggregate data for processing. 
+In this vignette, we will look at the different landcover classes in the Laurentides, Lanaudière, and Mauricie regions of Québec. This is an opportunity to see how we can edit, mask, and aggregate data for processing.
 
 The first step is to download a polygon that represents out study area. This is important not only for visualization, but because we will use this information to read only the relevant part of the data, as well as masking the rasters.
 
@@ -118,13 +118,8 @@ println(join(not_repr, "\n"))
 
 We can now create our plot:
 
-#calepin.chunk(
-  label: "fig-consensus-landcover",
-  fig-device-format: "png",
-  fig-caption: [Consensus landcover classification for the Laurentides region (as well as two other, mid regions) synthesized from the `EarthEnv` landcover dataset.],
-  fig-alt-text: "Heat map showing different landcover types across the Laurentides region (and two other less beautiful regions) with color gradient representing different categories of land-use.",
-)[
 ```julia
+#| fig-device-format: "png"
 fig = Figure(; size = (900, 700))
 panel = Axis(
     fig[1, 1];
@@ -154,4 +149,3 @@ Legend(
 )
 current_figure()
 ```
-]

@@ -54,24 +54,18 @@ Although we specificed a polygon, the entire layer has been downloaded, so if we
 
 We can have a little look at this dataset by checking the density of the values for the first layer (we can pass a layer to a `Makie` function directly):
 
-#calepin.chunk(
-  label: "fig-distribution-precipitation",
-  fig-device-format: "png",
-  fig-caption: [Distribution of historical annual precipitation values across the Laurentides region.],
-  fig-alt-text: "Histogram showing the distribution of precipitation values across the study area with grey colored bars",
-)[
-  ```julia
-  f, ax, plt = hist(
-      historical[1]; color = (:grey, 0.5),
-      figure = (; size = (800, 300)),
-      axis = (; xlabel = layerdescriptions(dataprovider)[layers_code[1]]),
-      bins = 100,
-  )
-  ylims!(ax; low = 0)
-  hideydecorations!(ax)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f, ax, plt = hist(
+    historical[1]; color = (:grey, 0.5),
+    figure = (; size = (800, 300)),
+    axis = (; xlabel = layerdescriptions(dataprovider)[layers_code[1]]),
+    bins = 100,
+)
+ylims!(ax; low = 0)
+hideydecorations!(ax)
+current_figure()
+```
 
 = Accessing future climate data
 
@@ -141,35 +135,28 @@ end
 
 Because we have stored the information about the smallest possible distance directly inside the raster, we can plot it. Large values on this map indicate that this area will experience more novel climatic conditions under the scenario/model we have specified.
 
-
-#calepin.chunk(
-  label: "fig-euclidean-novelty",
-  fig-device-format: "png",
-  fig-caption: [Climate novelty index across the Laurentides region, computed as Euclidean distance from historical climate conditions (1979–2010) to the nearest climate state in GFDL-ESM4 projections under SSP3-7.0 by 2081–2100. Larger values indicate areas where future climate conditions will be more dissimilar from the recent past.],
-  fig-alt-text: "Heat map showing climate novelty index for the Laurentides region with color gradient and black boundary line",
-)[
-  ```julia
-  fig, ax, hm = heatmap(
-      Δclim;
-      colormap = :tempo,
-      figure = (; size = (600, 400)),
-      axis = (; aspect = DataAspect()),
-  )
-  lines!(ax, aoi; color = :black)
-  hidespines!(ax)
-  hidedecorations!(ax)
-  Colorbar(
-      fig[1, 1],
-      hm;
-      label = "Climatic novelty",
-      alignmode = Inside(),
-      width = Relative(0.4),
-      valign = :bottom,
-      halign = :left,
-      tellheight = false,
-      tellwidth = false,
-      vertical = false,
-  )
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+fig, ax, hm = heatmap(
+    Δclim;
+    colormap = :tempo,
+    figure = (; size = (600, 400)),
+    axis = (; aspect = DataAspect()),
+)
+lines!(ax, aoi; color = :black)
+hidespines!(ax)
+hidedecorations!(ax)
+Colorbar(
+    fig[1, 1],
+    hm;
+    label = "Climatic novelty",
+    alignmode = Inside(),
+    width = Relative(0.4),
+    valign = :bottom,
+    halign = :left,
+    tellheight = false,
+    tellwidth = false,
+    vertical = false,
+)
+current_figure()
+```

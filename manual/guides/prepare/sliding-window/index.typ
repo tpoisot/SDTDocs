@@ -36,25 +36,21 @@ We will start by reporting the average temperature within a 12 km radius from an
 avg_12km = slidingwindow(Statistics.mean, temperature; radius = 12.0)
 ```
 
-Note that the size of the output layer is the same as the input layer, because every pixel has been replaced by the value within its sliding window. The output is presented in @fig-sliding-12km. Regardless of the projection of the input layer, the radius of the window is given in kilometers.
+Note that the size of the output layer is the same as the input layer, because every pixel has been replaced by the value within its sliding window. The output is presented below.
 
-#calepin.chunk(
-  label: "fig-sliding-12km",
-  fig-device-format: "png",
-  fig-caption: [Temperature layer smoothed using a 12km radius sliding window.],
-  fig-alt-text: "Heat map showing smoothed temperature data with magma color gradient and grey boundary lines",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  hm = heatmap!(ax, avg_12km; colormap = :magma, colorrange = extrema(temperature))
-  lines!(ax, region; color = :grey10)
-  hidedecorations!(ax)
-  hidespines!(ax)
-  Colorbar(f[1, 2], hm; label = "Average temperature in jan. (°C)")
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+hm = heatmap!(ax, avg_12km; colormap = :magma, colorrange = extrema(temperature))
+lines!(ax, region; color = :grey10)
+hidedecorations!(ax)
+hidespines!(ax)
+Colorbar(f[1, 2], hm; label = "Average temperature in jan. (°C)")
+current_figure()
+```
+
+Regardless of the projection of the input layer, the radius of the window is given in kilometers.
 
 = Sliding window with central value
 
@@ -72,23 +68,16 @@ We can now get the z-score of temperature around the point in a single call:
 z_12km = slidingwindow(zscore, temperature; radius = 12.0, centervalue = true)
 ```
 
-This layer can be plotted, in @fig-sliding-12km-z, to show which locations are colder/warmer than their surroundings.
+This layer can be plotted to show which locations are colder/warmer than their surroundings.
 
-
-#calepin.chunk(
-  label: "fig-sliding-12km-z",
-  fig-device-format: "png",
-  fig-caption: [Z-score normalized temperature based on sliding window statistics.],
-  fig-alt-text: "Heat map showing z-score normalized temperature with diverging color gradient and grey boundary lines",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1, 1]; aspect = DataAspect())
-  hm = heatmap!(ax, z_12km; colormap = Reverse(:RdYlBu), colorrange = (-1, 1))
-  lines!(ax, region; color = :grey10)
-  hidedecorations!(ax)
-  hidespines!(ax)
-  Colorbar(f[1, 2], hm; label = "Relative local temperature difference")  
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1, 1]; aspect = DataAspect())
+hm = heatmap!(ax, z_12km; colormap = Reverse(:RdYlBu), colorrange = (-1, 1))
+lines!(ax, region; color = :grey10)
+hidedecorations!(ax)
+hidespines!(ax)
+Colorbar(f[1, 2], hm; label = "Relative local temperature difference")
+current_figure()
+```

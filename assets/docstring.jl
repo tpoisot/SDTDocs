@@ -1,6 +1,7 @@
 #| echo: false
 #| results: "hidden"
 #| eval: true
+#| script: false
 
 using CommonMark
 using REPL

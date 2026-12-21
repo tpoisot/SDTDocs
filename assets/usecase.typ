@@ -49,7 +49,7 @@
       raw(
         "#| label: \"lst-docstring-"
           + ds
-          + "\"\n#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\ndocstring("
+          + "\"\n#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\n#| script: false\ndocstring("
           + ds
           + ")",
         lang: "julia",

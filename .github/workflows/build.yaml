@@ -5,6 +5,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  actions: write
+  contents: read
+
 env:
   JULIA_PROJECT: "@."
 
@@ -28,6 +32,8 @@ jobs:
               uses: julia-actions/setup-julia@v2
               with:
                 version: "1.12"
+            - name: Cache Julia install
+              uses: julia-actions/cache@v3
             - name: Install IJulia kernel and other dependencies
               run: |
                 julia -e 'using Pkg; Pkg.add("IJulia"); using IJulia; installkernel("Julia", "--project=@.")'

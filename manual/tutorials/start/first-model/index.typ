@@ -192,26 +192,20 @@ variables(model)
 
 When a model has georefenced information, we can plot it directly. This is very useful to inspect where the occurrences and pseudo-absences are located:
 
-#calepin.chunk(
-  label: "fig-first-model-scatter",
-  fig-caption: [Spatial distribution of model training instances for _Hypomyces lactifluorum_ (lobster mushroom) in Mexico.],
-  fig-alt-text: "Map of Mexico showing model training instances",
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1,1])
-  poly!(ax, boundaries, color=:grey98)
-  poly!(ax, mx, color=:grey95)
-  scatter!(ax, absences(model), color=:black, markersize=5, marker=:rect, label="Pseudo-absences")
-  scatter!(ax, presences(model), color=:orange, markersize=8, label="Observations")
-  lines!(ax, mx, linestyle=:dash, color=:black)
-  lines!(ax, boundaries, color=:grey20)
-  tightlimits!(ax)
-  axislegend(ax; position=:lb)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1])
+poly!(ax, boundaries, color=:grey98)
+poly!(ax, mx, color=:grey95)
+scatter!(ax, absences(model), color=:black, markersize=5, marker=:rect, label="Pseudo-absences")
+scatter!(ax, presences(model), color=:orange, markersize=8, label="Observations")
+lines!(ax, mx, linestyle=:dash, color=:black)
+lines!(ax, boundaries, color=:grey20)
+tightlimits!(ax)
+axislegend(ax; position=:lb)
+current_figure()
+```
 
 If we are unhappy with the pseudo-absences, we can change them, or keep going.
 
@@ -223,11 +217,11 @@ Before training the model, it is generally advisable to inspect the hyper-parame
 hyperparameters(classifier(model))
 ```
 
-The `NeuralNetwork` classifier has more hyper-parameters than many others, and they are all documented in the _Reference_ section. For now, we will change the size and number of hidden layers, and decrease the learning rate a little:
+The `NeuralNetwork` classifier has more hyper-parameters than many others, and they are all documented in the _Reference_ section. For now, we will change the size and number of hidden layers, and decrease the learning rate by quite a lot:
 
 ```julia
 hyperparameters!(classifier(model), :hidden_layers, [16, 18, 12, 8])
-hyperparameters!(classifier(model), :η, 0.001)
+hyperparameters!(classifier(model), :η, 0.0005)
 ```
 
 We will add a little bit of weight decay, and a 5% dropout rate, which should also contribute to preventing overfitting:
@@ -328,9 +322,7 @@ train!(model; training=trn)
 We can now check the outcome:
 
 ```julia
-#| label: "fig-first-model-overfitting"
 #| fig-device-format: "png"
-#| fig-caption: "Learning curve for the model with a neural network. In real life, this might call for a slightly lower learning rate."
 f = Figure()
 ax = Axis(f[1,1]; xlabel="Epoch", ylabel="Loss")
 lines!(ax, classifier(model).history.training, color=:black, label="Training")
@@ -368,24 +360,18 @@ Note that we use the `threshold=false` argument, to indicate that we care about 
 
 We can generate an explanation of the effect of this variable on the model, in order to generate the partial dependence plot.
 
-#calepin.chunk(
-  label: "fig-first-model-explanation",
-  fig-caption: [Partial dependence plot showing the marginal effect of the most influential environmental variable on model predictions. This visualization demonstrates how the model scores changes across the range of this variable. The full PDP is presented, as well as the ones for the observations and pseudo-absences only.],
-  fig-alt-text: "Line plot showing how the model's prediction varies with the most important environmental variable",
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1,1], xlabel=featurenames[mimp], ylabel = "Partial dependence")
-  lines!(ax, explainmodel(PartialDependence, model, variables(model)[mimp]; threshold=false)..., color=:black, label="All instances")
-  lines!(ax, explainmodel(PartialDependence, model, variables(model)[mimp]; instances=findall(labels(model)), threshold=false)..., color=:orange, label="Observations", linewidth=2)
-  lines!(ax, explainmodel(PartialDependence, model, variables(model)[mimp]; instances=findall(!, labels(model)), threshold=false)..., color=:black, linestyle=:dash, label="Pseudo-absences")
-  ylims!(ax, (0, 1))
-  tightlimits!(ax)
-  axislegend(ax; position=:rt)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1], xlabel=featurenames[mimp], ylabel = "Partial dependence")
+lines!(ax, explainmodel(PartialDependence, model, variables(model)[mimp]; threshold=false)..., color=:black, label="All instances")
+lines!(ax, explainmodel(PartialDependence, model, variables(model)[mimp]; instances=findall(labels(model)), threshold=false)..., color=:orange, label="Observations", linewidth=2)
+lines!(ax, explainmodel(PartialDependence, model, variables(model)[mimp]; instances=findall(!, labels(model)), threshold=false)..., color=:black, linestyle=:dash, label="Pseudo-absences")
+ylims!(ax, (0, 1))
+tightlimits!(ax)
+axislegend(ax; position=:rt)
+current_figure()
+```
 
 At this point, we have ensured that our model is performant, and looked at what variables are driving the predictions, and thus we know enough to start inspecting the predicted species range.
 
@@ -399,23 +385,17 @@ predict(model, climate)
 
 Without a `threshold` keyword, this will return the predicted range, but we can use `threshold=false` to get the model score. Because the output of this is a layer, we can plot it directly, in order to get the predicted distribution.
 
-#calepin.chunk(
-  label: "fig-first-model-spatial-prediction",
-  fig-caption: [Predicted species distribution for _Hypomyces lactifluorum_ in Mexico based on the trained neural network with selected environmental variables. Warmer colors indicate higher predicted suitability for species presence, while cooler colors indicate lower suitability. The species' known range is concentrated in central and southern Mexico, with high suitability in mountainous regions.],
-  fig-alt-text: "Heat map of Mexico showing model predictions with color gradient from low to high probability of species presence",
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1,1])
-  poly!(ax, boundaries, color=:grey90)
-  hm = heatmap!(ax, predict(model, climate; threshold=false), colormap=:linear_worb_100_25_c53_n256, colorrange=(0, 1))
-  lines!(ax, mx, linestyle=:dash, color=:black)
-  lines!(ax, boundaries, color=:grey20)
-  Colorbar(f[1,2], hm)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1])
+poly!(ax, boundaries, color=:grey90)
+hm = heatmap!(ax, predict(model, climate; threshold=false), colormap=:linear_worb_100_25_c53_n256, colorrange=(0, 1))
+lines!(ax, mx, linestyle=:dash, color=:black)
+lines!(ax, boundaries, color=:grey20)
+Colorbar(f[1,2], hm)
+current_figure()
+```
 
 There is quite a lot more information we could extract from this model. For now, we will move on to the prediction under a climate change scenario.
 
@@ -444,25 +424,19 @@ As our model is already trained, we can directly produce the future range predic
 predict(model, future)
 ```
 
-This will generate @fig-first-model-future-prediction, which uses the same colorscale as @fig-first-model-spatial-prediction.
+We can look at the _future_ predicted suitability score.
 
-#calepin.chunk(
-  label: "fig-first-model-future-prediction",
-  fig-caption: [Projected distribution of _Hypomyces lactifluorum_ under future climate conditions (2041-2070) using the SSP1-RCP2.6 emissions scenario and GFDL-ESM4 global climate model. The comparison with present-day predictions reveals shifts in suitable habitat distribution in response to anticipated climate change.],
-  fig-alt-text: "Heat map of Mexico showing projected future (2041-2070) model predictions with color gradient indicating species presence probability",
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1,1])
-  poly!(ax, boundaries, color=:grey90)
-  hm = heatmap!(ax, predict(model, future; threshold=false), colormap=:linear_worb_100_25_c53_n256, colorrange=(0, 1))
-  lines!(ax, mx, linestyle=:dash, color=:black)
-  lines!(ax, boundaries, color=:grey20)
-  Colorbar(f[1,2], hm)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1])
+poly!(ax, boundaries, color=:grey90)
+hm = heatmap!(ax, predict(model, future; threshold=false), colormap=:linear_worb_100_25_c53_n256, colorrange=(0, 1))
+lines!(ax, mx, linestyle=:dash, color=:black)
+lines!(ax, boundaries, color=:grey20)
+Colorbar(f[1,2], hm)
+current_figure()
+```
 
 We will now move on to the final step: looking at range contraction and expansion.
 
@@ -492,24 +466,18 @@ gl = gainloss(
 
 This returns a layer with three possible values: `-1` is range lost, `0` is range kept, and `1` is range gained. All other pixels are hidden, so we only see the area that was covered by the range at at least one of the timepoints.
 
-In @fig-first-model-gainloss, we look at the contraction in the habitat (in orange), when compared to what is kept (black), and gained (teal).
+We can examin the contraction in the habitat (in orange), when compared to what is kept (black), and gained (teal).
 
-#calepin.chunk(
-  label: "fig-first-model-gainloss",
-  fig-caption: [Range dynamics of _Hypomyces lactifluorum_ between current and projected future climate conditions. Black areas represent stable habitat where suitable conditions persist across both time periods. Orange areas indicate range contraction or loss of suitable habitat.],
-  fig-alt-text: "Map of Mexico showing habitat changes with orange areas for loss, black for maintained habitat, and teal for gained habitat",
-  fig-device-format: "png",
-)[
-  ```julia
-  f = Figure()
-  ax = Axis(f[1,1])
-  poly!(ax, boundaries, color=:grey90)
-  heatmap!(ax, gl, colorrange=(-1, 1), colormap=[:orange, :black, :teal])
-  lines!(ax, mx, linestyle=:dash, color=:black)
-  lines!(ax, boundaries, color=:grey20)
-  current_figure()
-  ```
-]
+```julia
+#| fig-device-format: "png"
+f = Figure()
+ax = Axis(f[1,1])
+poly!(ax, boundaries, color=:grey90)
+heatmap!(ax, gl, colorrange=(-1, 1), colormap=[:orange, :black, :teal])
+lines!(ax, mx, linestyle=:dash, color=:black)
+lines!(ax, boundaries, color=:grey20)
+current_figure()
+```
 
 = Quantifying range loss by bioregion
 

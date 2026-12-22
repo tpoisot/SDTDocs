@@ -22,7 +22,7 @@
                                 "Download the source code for this page",
                             );
                             srcLink.innerHTML =
-                                'Source';
+                                '<i data-lucide="code"></i> Source';
 
                             // Create a wrapper div and place both links inside it
                             const linksDiv = document.createElement("div");
@@ -40,7 +40,7 @@
                                   "Download this page as PDF",
                               );
                               pdfLink.innerHTML =
-                                  'PDF';
+                                  '<i data-lucide="file-text"></i> PDF';
                               linksDiv.appendChild(pdfLink);
                               {% endif %}
                             linksDiv.appendChild(srcLink);
@@ -48,7 +48,7 @@
                             // Insert the div immediately after the h1 element
                             h1.appendChild(linksDiv);
 
-                            // Create new lucide icon
+                            // Create lucide icons
                             lucide.createIcons();
                         }
                     });

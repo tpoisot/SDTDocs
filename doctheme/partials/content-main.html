@@ -15,10 +15,10 @@
                           {% set href = site.page_url | replace('index.html', 'source.jl') %}
                           {% else %}
                             {% if site.page_url is not endingwith("/") %}
-                            {% set href = site.page_url ~ "/source.jl"%}
+                            {% set href = site.page_url ~ "/source.jl" %}
                             {% else %}
-                          {% set href = site.page_url ~ "source.jl"%}
-                            {% endif $}
+                          {% set href = site.page_url ~ "source.jl" %}
+                            {% endif %}
                           {% endif %}
 
                             const srcLink = document.createElement("a");

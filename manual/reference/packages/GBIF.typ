@@ -21,6 +21,8 @@ exported_names = sort(names(GBIF, all=false))
 exported_names = filter(x -> x != :GBIF, exported_names)
 exported_names = filter(x -> x != :meta, exported_names)
 private_names = setdiff(all_names, exported_names)
+hidden = filter(n-> startswith("_")(string(n)), private_names)
+not_hidden = filter(n-> !startswith("_")(string(n)), private_names)
 
 println("= Public interface")
 
@@ -28,5 +30,9 @@ pkgdoc(exported_names)
 
 println("= Private interface")
 
-pkgdoc(private_names)
+pkgdoc(not_hidden)
+
+println("= Package internals")
+
+pkgdoc(hidden)
 ```

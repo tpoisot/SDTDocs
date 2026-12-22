@@ -26,9 +26,7 @@ px, py = explainmodel(PartialResponse, model, 1; threshold = false);
 The order of arguments is always the type of response, then the model, then the variable(s). Note that we use `threshold=false` to make sure that we look at the score that is returned by the classifier, and not the thresholded version (i.e. presence/absence). When called with no arguments, the `explainmodel` function will evaluate at each unique value of the predictor variable.
 
 ```julia
-#| label: "fig-resp-partial-1"
 #| fig-device-format: "png"
-#| fig-caption: "Partial response with all values in the feature."
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Partial response")
 lines!(ax, px, py; color = :black)
@@ -44,9 +42,7 @@ px, py = explainmodel(PartialResponse, model, 1, 15; threshold = false);
 This is often a lot more efficient than looking at all unique values, especially for very large datasets.
 
 ```julia
-#| label: "fig-resp-partial-2"
 #| fig-device-format: "png"
-#| fig-caption: "Partial response with equally spaced values over the range of the feature."
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Partial response")
 scatter!(ax, px, py; color = :black, marker = :rect)
@@ -88,9 +84,7 @@ px, py = explainmodel(PartialResponse, model, 1, 10; inflated = true, threshold 
 We do not expect that the inflated partial responses will be very smooth or nively behaved, as they can represent predictions over parts of the parameter space that do not exist.
 
 ```julia
-#| label: "fig-resp-partial-inflated"
 #| fig-device-format: "png"
-#| fig-caption: "Inflated partial responses."
 f = Figure()
 ax = Axis(f[1, 1])
 px, py = explainmodel(PartialResponse, model, 1, 25; inflated = false, threshold = false)
@@ -119,9 +113,7 @@ px, py = explainmodel(CeterisParibus, model, 1, 1, 30; threshold = false);
 This gives the following plot for the first training instance.
 
 ```julia
-#| label: "fig-resp-cp"
 #| fig-device-format: "png"
-#| fig-caption: "Ceteris paribus plot for the first training instance."
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Partial response")
 scatter!(
@@ -143,9 +135,7 @@ px, py, pz = explainmodel(CeterisParibus, model, vars, 1, 20; threshold = false)
 Note that this is _very_ different from the surface of the partial response, which is the model-level partial response, whereas the CP surface plot shows how the prediction for a single instance would change.
 
 ```julia
-#| label: "fig-resp-cp-surface"
 #| fig-device-format: "png"
-#| fig-caption: "Ceteris paribus plot for the first training instance."
 f = Figure()
 ax = Axis(
     f[1, 1];
@@ -162,9 +152,7 @@ current_figure()
 The ICE plot is quite simply all of the CP plots at the same time. Here, instances that are positive in the training data are in purple.
 
 ```julia
-#| label: "fig-resp-ice"
 #| fig-device-format: "png"
-#| fig-caption: "ICE plot for the entire dataset."
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Partial response")
 for (i, l) in enumerate(labels(model))
@@ -185,9 +173,7 @@ ICE plots are usually a mess, because they compare training instances that diffe
 
 
 ```julia
-#| label: "fig-resp-ice-partial"
 #| fig-device-format: "png"
-#| fig-caption: "ICE plot for the entire dataset."
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Partial response")
 for (i, l) in enumerate(labels(model))
@@ -218,9 +204,7 @@ px, py = explainmodel(PartialDependence, model, 1, 100; threshold = false);
 This gives the following figure:
 
 ```julia
-#| label: "fig-resp-pdp"
 #| fig-device-format: "png"
-#| fig-caption: "PDP for the entire dataset."
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Partial dependence")
 lines!(ax, px, py; color = :black)
@@ -242,9 +226,7 @@ px, py = explainmodel(
 This is presented in:
 
 ```julia
-#| label: "fig-resp-pdp-presences"
 #| fig-device-format: "png"
-#| fig-caption: "PDP for the presences only."
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Partial dependence")
 lines!(ax, px, py; color = :black)
@@ -262,9 +244,7 @@ px, py, pz = explainmodel(PartialDependence, model, vars, 100; threshold = false
 This is presented in the figure below. Note that this accounts for the variability across instances, and therefore is very different from the previous surfaces (partial response and CP plot).
 
 ```julia
-#| label: "fig-resp-pdp-surface"
 #| fig-device-format: "png"
-#| fig-caption: "Partial dependence plot for two variables."
 f = Figure()
 ax = Axis(
     f[1, 1];
@@ -288,9 +268,7 @@ explainmodel(ShapleyMC, model, feat, inst)
 The results are returned as a pair with the feature value and its effect relative to the average prediction. We can also produce a figure that looks like the partial response curve, by showing the effect of a variable on each training instance:
 
 ```julia
-#| label: "fig-resp-shapley"
 #| fig-device-format: "png"
-#| fig-caption: "Effect of the temperature on the prediction, expressed relatively to the average."
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Effect on the average prediction")
 scatter!(ax, explainmodel(ShapleyMC, model, 1; threshold = false)...; color = :black)
@@ -300,9 +278,7 @@ current_figure()
 By contrast to the other methods, Shapley values are extremely local, and account for all other features for a point. To facilitate the comparison with other approaches, it may be useful to add the average prediction of the model (on the training dataset). In the next figure, we overlap the Shapley values on top of the partial dependence curve, and also show the prediction made for each point.
 
 ```julia
-#| label: "fig-resp-shapley-curve"
 #| fig-device-format: "png"
-#| fig-caption: "Effect of the temperature on the prediction, expressed relatively to the average."
 import Statistics
 f = Figure()
 ax = Axis(f[1, 1]; xlabel = "BIO1", ylabel = "Response")

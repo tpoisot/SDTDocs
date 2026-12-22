@@ -27,7 +27,7 @@ The data are given in meters, which we can check by looking at the highest value
 maximum(elev)
 ```
 
-The `burnin` function (and its mutating equivalent `burnin!`) will take a vector of values, and put it back in the layer in the order at which these values would be collected from the matrix (_i.e._ the order in which `values(layer)` returns them, of the row order of `Matrix(layers)`).
+The `burnin` function (and its mutating equivalent `burnin!`) will take a vector of values, and put it back in the layer in the order at which these values would be collected from the matrix (_i.e._ the order in which `values(layer)` returns them, of the row order of `Matrix(layers)`). If you want to think about this in more spatial terms, the `lonlat` function will return the coordinates of points in the exact order where they should appear in `burnin`.
 
 In order to do the most baffling thing possible, transform metric elevation data in feet, we can do something like:
 

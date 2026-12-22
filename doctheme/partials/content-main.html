@@ -11,8 +11,18 @@
                         const h1 = document.querySelector("main h1");
                         if (h1) {
 
+                          {% if "index.html" in site.page_url %}
+                          {% set href = site.page_url | replace('index.html', 'source.jl') %}
+                          {% else %}
+                            {% if site.page_url is not endingwith("/") %}
+                            {% set href = site.page_url ~ "/source.jl"%}
+                            {% else %}
+                          {% set href = site.page_url ~ "source.jl"%}
+                            {% endif $}
+                          {% endif %}
+
                             const srcLink = document.createElement("a");
-                            srcLink.href = "{{ site.page_url | replace('index.html', 'source.jl') }}";
+                            srcLink.href = "{{ href }}";
                             srcLink.target = "_blank";
                             srcLink.rel = "noopener noreferrer";
                             srcLink.className =

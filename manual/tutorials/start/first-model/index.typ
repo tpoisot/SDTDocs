@@ -88,6 +88,7 @@ extent = SDT.boundingbox(mx, padding=2.0)
 The next step is to clip the datasets for coastlines and lakes, in order to only keep the relevant part.
 
 ```julia
+#| label: Get the lakes and the landmass, and clip them to the extent of our study area
 lakes = clip(getpolygon(PolygonData(NaturalEarth, Lakes)), extent)
 land = clip(getpolygon(PolygonData(NaturalEarth, Land)), extent)
 ```
@@ -95,12 +96,14 @@ land = clip(getpolygon(PolygonData(NaturalEarth, Land)), extent)
 As we seek to exclude the lakes area from the landmass, we can simply use the substraction operator:
 
 ```julia
+#| label: Get the landmass minus the lakes
 boundaries = land - lakes
 ```
 
 Finally, we will make sure that the lakes are also removed from the country surface.
 
 ```julia
+#| label: Get the country boundaries, minus territorial waters and lakes
 mx = intersect(mx, boundaries)
 ```
 
@@ -111,12 +114,14 @@ At this stage, we have all the polygon data we need in order to carry out our an
 We start by retrieving a DOI from GBIF. We could use the DOI directly in the download function, which we will introduce in a minute, but looking up all the metadata is quite important.
 
 ```julia
+#| label: Look at information for the GBIF dataset
 dataset_info = GBIF.doi("10.15468/dl.tpnqhh")
 ```
 
 In order to turn this dataset into a useful source of occurrence data, we will apply several steps. First, we will download it. Second, we will remove all occurrences that are not in the country we are making the prediction in. Finally, we will apply light spatial thinning, to ensure that no points are closer than 20 km. This can be expressed as a series of chained operations:
 
 ```julia
+#| label: Download the dataset, mask it to our polygon, and apply spatial thinning
 records = GBIF.download(dataset_info["key"]) |>
   r -> mask(r, mx) |>
   Occurrences |>
@@ -134,12 +139,14 @@ At this point, we have our occurrences data in hands, and are ready to start the
 Before we jump into modeling, we will collect information about the environment for our study area. We start by defining a raster data provider, here the CHELSA v. 2 BioClim variables #cite(<karg17clima>). Throughout this tutorial, we use the pre-packages datasets from the `SimpleSDMDatasets` component package, but `SDT` supports interacting with STAC catalogues, which is usually the right way to get access to a lot more data.
 
 ```julia
+#| label: Specify the raster dataset we use
 rasterdata = RasterData(CHELSA2, BioClim)
 ```
 
 Retrieving all of the layers is simple, and we also specify the spatial resolution, in minutes of arc. As the layers, when clipped, may have small mis-alignments in the boundingboxes, we will also reconcile them (there is a vignette on dealing with misaligned layers).
 
 ```julia
+#| label: Retrieve all the layers in this dataset, mask them to the polygon we use, and ensure that their boundingbox are correct
 climate = Vector{SDMLayer{Float32}}(rasterdata, mx)
 mask!(climate, mx)
 reconcile!(climate)

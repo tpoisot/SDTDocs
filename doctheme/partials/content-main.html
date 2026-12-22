@@ -12,7 +12,7 @@
                         if (h1) {
 
                             const srcLink = document.createElement("a");
-                            srcLink.href = "/source.jl";
+                            srcLink.href = "{{ site.page_url | replace('index.html', 'source.jl') }}";
                             srcLink.target = "_blank";
                             srcLink.rel = "noopener noreferrer";
                             srcLink.className =

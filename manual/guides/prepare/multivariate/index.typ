@@ -39,9 +39,7 @@ X = predict(M, L)
 We can look at the two principal components for this projection:
 
 ```julia
-#| label: "fig-mvar-projection"
 #| fig-device-format: "png"
-#| fig-caption: "Projection of the input layers after the PCA."
 f = Figure()
 pc1 = Axis(f[1,1], aspect=DataAspect())
 pc2 = Axis(f[2,1], aspect=DataAspect())

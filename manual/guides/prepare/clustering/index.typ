@@ -59,9 +59,7 @@ clustering_quality(L, K; quality_index = :davies_bouldin)
 We can take a look at this clustering:
 
 ```julia
-#| label: "fig-clustering-kmeans"
 #| fig-device-format: "png"
-#| fig-caption: "Output of the clustering with k-means, k=3."
 f = Figure()
 c = Makie.categorical_colors(:tab10, maximum(k))
 ax = Axis(f[1,1], aspect=DataAspect())
@@ -82,9 +80,7 @@ f = SDMLayer(F, L)
 Each layer represents the membership of a pixel to each of the fuzzy clusters. If required, these can be passed through `mosaic` with `argmax` to get the most likely cluster, or we can look at the membership of each pixel to the first fuzzy cluster:
 
 ```julia
-#| label: "fig-clustering-cmeans"
 #| fig-device-format: "png"
-#| fig-caption: "Membership of each pixel to the first of three fuzzy clusters, with a fuzzyness parameter of 2."
 fig = Figure()
 ax = Axis(fig[1,1], aspect=DataAspect())
 hm = heatmap!(ax, f[1], colormap=Reverse(:navia), colorrange=(0, 1))

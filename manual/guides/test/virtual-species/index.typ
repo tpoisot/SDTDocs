@@ -77,9 +77,7 @@ vsp, τ, vrng = virtualspecies(L; prevalence = 0.33)
 We can plot the output of this function to inspect what the generated range looks like:
 
 ```julia
-#| label: "fig-virtsp-map1"
 #| fig-device-format: "png"
-#| fig-caption: "Output of the generation of a single virtual species."
 f = Figure(; size = (700, 300))
 ax1 = Axis(f[1, 1]; aspect = DataAspect(), title = "Score")
 ax2 = Axis(f[1, 2]; aspect = DataAspect(), title = "Range")
@@ -106,9 +104,7 @@ presencelayer = backgroundpoints(mask(vsp, nodata(vrng, false)), 100)
 We can now plot the result:
 
 ```julia
-#| label: "fig-virtsp-map-occ"
 #| fig-device-format: "png"
-#| fig-caption: "Output of the generation of a single virtual species, with the randomly drawn observations on top."
 f = Figure()
 ax = Axis(f[1, 1]; aspect = DataAspect())
 heatmap!(ax, vrng; colormap = :Greens)

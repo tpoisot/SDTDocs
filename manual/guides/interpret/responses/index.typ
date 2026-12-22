@@ -61,9 +61,7 @@ px, py, pz = explainmodel(PartialResponse, model, vars, 40; threshold = false);
 This is particularly useful to evaluate the response of the model to two variables at once.
 
 ```julia
-#| label: "fig-resp-partial-surface"
 #| fig-device-format: "png"
-#| fig-caption: "Partial response over two variables."
 f = Figure()
 ax = Axis(
     f[1, 1];

@@ -14,13 +14,16 @@
 
 #let usecase(
   related: (),
-  document: false,
+  document: none,
   body,
 ) = {
-
   // This is loading the docstring generator, which is a code block we need in order to turn the markdown documentation into typst content. The script it stored in assets, and exports a single function called docstring.
-  if (related.len() > 0) or document [
+  if (related.len() > 0) or (document != none) [
     #raw(read("/assets/docstring.jl"), block: true, lang: "julia")
+  ]
+  // This is the function to load the package lib page
+  if (document != none) [
+    #raw(read("/assets/pkglib.jl"), block: true, lang: "julia")
   ]
 
   raw(read("/assets/setup.jl"), block: true, lang: "julia")
@@ -29,17 +32,32 @@
 
   body
 
-  // Bibliography BEFORE docstrings
+  // This renders the package library
+  if (document != none) {
+    raw(
+      "#| label: \"pkg-lib-"
+        + document
+        + "\"\n#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\n#| script: false\npkglib("
+        + document
+        + ")",
+      lang: "julia",
+      block: true,
+    )
+  }
+
+  // Bibliography BEFORE docstrings - only the title is conditional, otherwise this messes up the references because this is a template
   context {
-    if query(cite).len() > 0 {
-      bibliography("/references.bib", style: "frontiers")
-    }
+    bibliography(
+      "/references.bib",
+      style: "frontiers",
+      title: if query(cite).len() > 0 { auto } else { none },
+    )
   }
 
   // This block will render the related docstrings -- this is not the most
   // elegant solution, but this essentially get the docstring as markdown, and
   // then converts them to a typst output which is shown as is
-  if related.len() > 0 {
+  if (related.len() > 0) {
     [
       = Related documentation
     ]
@@ -57,5 +75,4 @@
       )
     }
   }
-
 }

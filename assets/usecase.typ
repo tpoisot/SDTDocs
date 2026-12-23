@@ -35,13 +35,18 @@
   // This renders the package library
   if (document != none) {
     raw(
-      "\"\n#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\n#| script: false\npkglib("
-        + document
-        + ")",
+      "#|results: \"typst\"\n#|echo: false\n#| script: false\n" +
+      "redirect_stdio(stdout=\"lib.typ\") do\n" +
+      "  pkglib(" + document + ")\n" +
+      "end\n" +
+      "relative = replace(pwd(), dirname(Base.active_project()) => \"\")\n" +
+      "println(\"#include \\\"$(relative)/lib.typ\\\"\")\n",
       lang: "julia",
       block: true,
     )
   }
+
+  //
 
   // Bibliography BEFORE docstrings - only the title is conditional, otherwise this messes up the references because this is a template
   context {
@@ -63,9 +68,7 @@
     // Now we loop through everything that is listed as a related documentation, and we turn it into a typst text
     for ds in related {
       raw(
-        "#| label: \"lst-docstring-"
-          + ds
-          + "\"\n#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\n#| script: false\ndocstring("
+        "#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\n#| script: false\ndocstring("
           + ds
           + ")",
         lang: "julia",

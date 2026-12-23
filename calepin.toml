@@ -234,7 +234,7 @@ title = "Reference"
 [[sidebar.section.section]]
 title = "Packages"
 [[sidebar.section.section.item]]
-glob = "manual/reference/packages/*.typ"
+glob = "manual/reference/packages/**/index.typ"
 
 [[sidebar.section.section]]
 title = "Transformers"

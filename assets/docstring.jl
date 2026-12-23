@@ -171,6 +171,7 @@ function _clean_prototype(prototype::AbstractString)
     prototype = replace(prototype, r"##([^\s]+)#\d+" => s"\1")
     prototype = replace(prototype, r"#([^\s]+)#\d+" => s"\1")
     prototype = replace(prototype, r"#([^\s]+)" => s"\1")
+    prototype = replace(prototype, r" -> \d+" => s"")
     # We need to check whether the prototype contains `var"#ctor-self#"`
     prototype = replace(prototype, "var\"#ctor-self#\"" => "")
     # We need to check whether the prototype contains `var"#\d\d"`
@@ -448,9 +449,9 @@ function pkgdoc(n; level=2)
     template = "#import \"/assets/docstring-template.typ\": docstring\n"
     for k in sort(collect(keys(cleaned)))
         v = cleaned[k]
-        template *= "\n"
+        template *= "\n\n"
         if level > 0
-            template *= "="^level * " $(k)\n\n"
+            template *= "="^level * " $(k)\n"
         end
         docstrings = format_docstring_typst.(v)
         template = template * "\n" * join(docstrings, "\n\n")

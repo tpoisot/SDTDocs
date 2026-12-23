@@ -35,9 +35,7 @@
   // This renders the package library
   if (document != none) {
     raw(
-      "#| label: \"pkg-lib-"
-        + document
-        + "\"\n#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\n#| script: false\npkglib("
+      "\"\n#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\n#| script: false\npkglib("
         + document
         + ")",
       lang: "julia",

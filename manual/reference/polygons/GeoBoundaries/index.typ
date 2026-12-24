@@ -6,9 +6,13 @@
   related: ("GeoBoundaries", "Countries"),
 )
 
-The `GeoBoundaries` provider #cite(<runf20geobo>) offers acces to country and lower-level administrative areas. This is a more reliable alternative to `GADM`, but with less metadata than `ESRI`.
+The `GeoBoundaries` provider #cite(<runf20geobo>) offers acces to country and
+lower-level administrative areas. This is a more reliable alternative to `GADM`,
+but with less metadata than `ESRI`.
 
-This provider takes a `level` keyword (from `0` to `5`, where `0` is the country-level data), a `country` keyword (three-letter ISO country code), and `simplified` (default to `false`) to retrieve a smaller file.
+This provider takes a `level` keyword (from `0` to `5`, where `0` is the
+country-level data), a `country` keyword (three-letter ISO country code), and
+`simplified` (default to `false`) to retrieve a smaller file.
 
 = Countries
 

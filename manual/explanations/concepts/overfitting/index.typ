@@ -47,7 +47,11 @@ importantly in the space of variables). If these outliers are many, and they all
 outly in different ways, this can create situations where the models will have
 enough free parameters that they will start overfitting.
 
-We can illustrate this risk by training a decision tree with much more nodes than is reasonable ($2^9$). This tree is deep enough to create nodes with very high purity, and so it should reach a very high performance on the training data; but because it over-fits the training data, the performance on validation data should be significantly lower.
+We can illustrate this risk by training a decision tree with much more nodes
+than is reasonable ($2^9$). This tree is deep enough to create nodes with very
+high purity, and so it should reach a very high performance on the training
+data; but because it over-fits the training data, the performance on validation
+data should be significantly lower.
 
 ```julia
 #| echo: false
@@ -73,7 +77,9 @@ PrettyTables.pretty_table(
 )
 ```
 
-A situation like this should be cause for grace concern, as the performance reached during training comes at a significant cost to the ability to generalize: such a model would make degraded predictions on novel data.
+A situation like this should be cause for grave concern, as the performance
+reached during training comes at a significant cost to the ability to
+generalize: such a model would make degraded predictions on novel data.
 
 = Why SDMs are prone to under-fitting
 

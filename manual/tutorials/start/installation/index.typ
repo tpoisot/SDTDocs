@@ -3,7 +3,7 @@
 
 #set document(title: [Installation and citation])
 #show: usecase
-
+#let jl = calepin.inline.with("julia")
 
 The package is published in the Julia general repository, and can be installed with:
 
@@ -60,8 +60,6 @@ This documentation is re-generated on every new release of the top-level package
 #| results: "hidden"
 using SpeciesDistributionToolkit
 ```
-
-#let jl = calepin.inline.with("julia")
 
 #table(
   columns: 3,

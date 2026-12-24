@@ -21,14 +21,9 @@
         font-weight: 600;
     }
 
-    .calepin-callout-title::before {
-        font-weight: 500;
+    .calepin-callout-title::after {
+        font-weight: 300;
         margin-right: 0.5rem;
-    }
-
-    .calepin-callout-title:after {
-        height: 1em;
-        vertical-align: -0.25em;
         display: inline-block !important;
         flex-shrink: 0;
         margin-left: auto;
@@ -44,9 +39,9 @@
         background-color: color-mix(in oklab, var(--callout-note) 5%, var(--surface-background) 90%);
     }
 
-    .calepin-callout-note .calepin-callout-title::before {
+    .calepin-callout-note .calepin-callout-title::after {
         color: var(--callout-note);
-        content: "Note: ";
+        content: "Note";
     }
 
     /* WARNING */
@@ -59,9 +54,9 @@
         background-color: color-mix(in oklab, var(--callout-warning) 5%, var(--surface-background) 90%);
     }
 
-    .calepin-callout-warning .calepin-callout-title::before {
+    .calepin-callout-warning .calepin-callout-title::after {
         color: var(--callout-warning);
-        content: "Warning: ";
+        content: "Warning";
     }
 
     /* CAUTION */
@@ -74,9 +69,9 @@
         background-color: color-mix(in oklab, var(--callout-caution) 5%, var(--surface-background) 90%);
     }
 
-    .calepin-callout-caution .calepin-callout-title::before {
+    .calepin-callout-caution .calepin-callout-title::after {
         color: var(--callout-caution);
-        content: "Caution: ";
+        content: "Caution";
     }
 
     /* TIP */
@@ -89,9 +84,9 @@
         background-color: color-mix(in oklab, var(--callout-tip) 5%, var(--surface-background) 90%);
     }
 
-    .calepin-callout-tip .calepin-callout-title::before {
+    .calepin-callout-tip .calepin-callout-title::after {
         color: var(--callout-tip);
-        content: "Tip: ";
+        content: "Tip";
     }
 
     /* IMPORTANT */
@@ -104,9 +99,9 @@
         background-color: color-mix(in oklab, var(--callout-important) 5%, var(--surface-background) 90%);
     }
 
-    .calepin-callout-important .calepin-callout-title::before {
+    .calepin-callout-important .calepin-callout-title::after {
         color: var(--callout-important);
-        content: "Important: ";
+        content: "Important";
     }
 
 </style>

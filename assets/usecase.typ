@@ -17,9 +17,7 @@
   document: none,
   body,
 ) = {
-  // This is loading the docstring generator, which is a code block we need in
-  // order to turn the markdown documentation into typst content. The script it
-  // stored in assets, and exports a single function called docstring.
+  // This is loading the docstring generator, which is a code block we need in order to turn the markdown documentation into typst content. The script it stored in assets, and exports a single function called docstring.
   if (related.len() > 0) or (document != none) [
     #raw(read("/assets/docstring.jl"), block: true, lang: "julia")
   ]
@@ -50,8 +48,7 @@
 
   //
 
-  // Bibliography BEFORE docstrings - only the title is conditional, otherwise
-  // this messes up the references because this is a template
+  // Bibliography BEFORE docstrings - only the title is conditional, otherwise this messes up the references because this is a template
   context {
     bibliography(
       "/references.bib",
@@ -68,8 +65,7 @@
       = Related documentation
     ]
 
-    // Now we loop through everything that is listed as a related documentation,
-    // and we turn it into a typst text
+    // Now we loop through everything that is listed as a related documentation, and we turn it into a typst text
     for ds in related {
       raw(
         "#|results-location: \"chunk\"\n#|results: \"typst\"\n#|echo: false\n#| script: false\ndocstring("

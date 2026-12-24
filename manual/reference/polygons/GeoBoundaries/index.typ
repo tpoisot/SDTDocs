@@ -24,7 +24,12 @@ simplified shape to have a light file, but the default is to return the full
 polygon.
 
 ```julia
-pol = getpolygon(PolygonData(GeoBoundaries, Countries); country="CHE", level=0, simplified=true)
+pol = getpolygon(
+    PolygonData(GeoBoundaries, Countries);
+    country="CHE",
+    level=0,
+    simplified=true
+)
 ```
 
 ```julia
@@ -40,7 +45,12 @@ current_figure()
 When querying at a finer administative level, all the sub-divisions are returned.
 
 ```julia
-pol1 = getpolygon(PolygonData(GeoBoundaries, Countries); country="CHE", level=1, simplified=true)
+pol1 = getpolygon(
+    PolygonData(GeoBoundaries, Countries);
+    country="CHE",
+    level=1,
+    simplified=true
+)
 ```
 
 The name of the division in the original database is mapped to the name property

@@ -162,6 +162,8 @@ target = "manual/guides/build/spatial/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/build/cross-validation/index.typ"
 [[sidebar.section.section.item]]
+target = "manual/guides/build/null/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/build/feature-selection/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/build/calibration/index.typ"

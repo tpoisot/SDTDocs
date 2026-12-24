@@ -67,8 +67,9 @@
   - [x] NeuralNetwork
   - [x] Logistic
   - [x] NaiveBayes
-  - [ ] DecisionTree
+  - [x] DecisionTree
   - [x] BIOCLIM
+  - [ ] Maxent
 - [ ] Transformers pages
   - [ ] RawData
   - [ ] ZScore

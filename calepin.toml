@@ -251,6 +251,8 @@ target = "manual/reference/classifiers/NeuralNetwork/index.typ"
 target = "manual/reference/classifiers/Logistic/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/reference/classifiers/NaiveBayes/index.typ"
+[[sidebar.section.section.item]]
+target = "manual/reference/classifiers/DecisionTree/index.typ"
 
 [[sidebar.section.section]]
 title = "Polygon datasets"

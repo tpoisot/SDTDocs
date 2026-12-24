@@ -6,7 +6,7 @@
   related: ("NaturalEarth", "Lakes", "Land", "Countries", "Oceans", "ParksAndProtected"),
 )
 
-The `NaturalEarth` provider offers acces to many of the #link("https://www.naturalearthdata.com/")[Natural Earth data] polygon datasets.
+The `NaturalEarth` provider #cite(<kels10intro>) offers acces to many of the #link("https://www.naturalearthdata.com/")[Natural Earth data] polygon datasets.
 
 Most of the `NaturalEarth` datasets take a `resolution` argument which can be `10`, `50`, or `110`, and represents the resolution of the shapes in meters.
 

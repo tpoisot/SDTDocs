@@ -44,8 +44,9 @@ axes: all information extracted by the models rely on correlations. Second, the
 spatial distribution of organisms are limited by processes that are entirely
 unrelated to the niche, notably dispersal ability, historical legacies, and
 biotic interactions #cite(<dam18disen>): as these are extremely difficult to
-measure, and more difficult yet to include in models, the reconstruction of the
-niche from distribution data is, if possible, outside the purview of SDMs.
+measure, and more difficult yet to include in models #cite(<boul12accou>), the
+reconstruction of the niche from distribution data is, if possible, outside the
+purview of SDMs.
 
 = What are SDMs?
 

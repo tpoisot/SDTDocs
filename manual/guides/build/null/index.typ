@@ -18,7 +18,7 @@ pre-specified behaviors. The most informative is the no-skill classifier, which
 predicts based on the prevalence of the positive class:
 
 ```julia
-model = SDM(RawData, NaivesBayes, SDeMo.__demodata()...)
+model = SDM(RawData, NaiveBayes, SDeMo.__demodata()...)
 noskill(model)
 ```
 

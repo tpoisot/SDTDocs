@@ -26,7 +26,11 @@ across multiple cross-validation folds, the generalization gap is consistent.
 
 For models with many training epochs (_e.g._ `NeuralNetwork`), it is also
 important to look at the training history, although we implement early stopping
-as much as possible.
+as much as possible. Even models without many training epochs have built-in
+mechanisms to protect against over-fitting as much as possible. They may not
+always succeed, and in particular it may be possible to pick hyper-parameters
+that lead to overfitting, but the defaults for all classifiers have been picked
+to limit the risks of egregious overfitting.
 
 #calepin.elements.callout(kind: "tip", title: [Code for this page])[
   In order to keep the focus on the concepts, this page is presented _without_
@@ -218,5 +222,11 @@ but the gap between the training and performance data has not increased. This
 suggests that, _for this hypothetical problem_, boosting is one way to turn a
 weak learner into a comparatively stronger learner without resulting in
 over-fitting.
+
+There is no hierarchy of problems when misfitting a model. Under-fitting is bad
+because the model is not learning enough; over-fitting is bad because the model
+is learning too much. The goal of cross-validation is to adjust our
+methodological until the model is _al dente_, which is to say that the
+performance for training and validation are high _and_ equivalent.
 
 = The importance of learning curves

@@ -59,6 +59,7 @@
 - [ ] Polygon data pages
   - [ ] ESRI
   - [x] NaturalEarth
+  - [x] GeoBoundaries
   - [ ] Resolve
   - [ ] OneEarth
   - [x] OpenStreetMap
@@ -71,7 +72,7 @@
   - [x] BIOCLIM
   - [ ] Maxent
 - [ ] Transformers pages
-  - [ ] RawData
-  - [ ] ZScore
+  - [x] RawData
+  - [x] ZScore
   - [ ] PCA
   - [ ] Whitening

@@ -101,6 +101,37 @@ dataset is low. What "low" means is left at the discretion of the modeller, but
 it may be a good idea to decide _a priori_ on a minimal threshold for, for
 example, the NPV and PPV that a model should reach on its training dataset.
 
+We can simulate this situation by setting up a model with a weak learner (more
+on this in a minute) and not enough information:
+
+```julia
+#| echo: false
+#| results: "hidden"
+model = SDM(RawData, BIOCLIM, SDeMo.__demodata()...)
+variables!(model, [1])
+folds = kfold(model)
+cv = crossvalidate(model, folds)
+```
+
+```julia
+#| echo: false
+#| results: "typst"
+perf = ["MCC" => mcc, "PPV" => ppv, "NPV" => npv, "F₁" => f1]
+M = [p.second(c) for c in (cv.training, cv.validation), p in perf]
+PrettyTables.pretty_table(
+    hcat(["Training", "Validation"], M);
+    alignment = [:l, :c, :c, :c, :c],
+    backend = :typst,
+    column_labels = ["Dataset", first.(perf)...],
+    formatters = [PrettyTables.fmt__printf("%4.2f", [2, 3, 4, 5])],
+)
+```
+
+The central piece of information here is not that the validation performance is
+different from the training performance, but rather that the model performance
+is low, and therefore presumably insufficient to draw any meaningful
+conclusions.
+
 Note that under-fitting may not be a bad thing on its own. An ensemble of
 mediocre models, when used with _e.g._ boosting, can reach a much better
 performance than we would think.

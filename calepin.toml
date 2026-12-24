@@ -257,7 +257,7 @@ target = "manual/reference/classifiers/DecisionTree/index.typ"
 [[sidebar.section.section]]
 title = "Polygon datasets"
 [[sidebar.section.section.item]]
-glob = "manual/reference/polygons/*.typ"
+glob = "manual/reference/polygons/**/index.typ"
 
 [[sidebar.section.section]]
 title = "Raster datasets"

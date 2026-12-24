@@ -172,6 +172,8 @@ target = "manual/guides/build/hyperparameters/index.typ"
 [[sidebar.section.section.item]]
 target = "manual/guides/build/bagging/index.typ"
 [[sidebar.section.section.item]]
+target = "manual/guides/build/adaboost/index.typ"
+[[sidebar.section.section.item]]
 target = "manual/guides/build/roc-pr/index.typ"
 
 [[sidebar.section.section]]

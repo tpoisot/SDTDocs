@@ -32,6 +32,32 @@ importantly in the space of variables). If these outliers are many, and they all
 outly in different ways, this can create situations where the models will have
 enough free parameters that they will start overfitting.
 
+We can illustrate this with a fairly extreme case, where we use a decision tree that can grow a lot more complex than it should:
+
+```julia
+#| results: "hidden"
+model = SDM(RawData, DecisionTree, SDeMo.__demodata()...)
+hyperparameters!(classifier(model), :maxdepth, 9)
+hyperparameters!(classifier(model), :maxnodes, 2^9)
+f = kfold(model)
+CV = crossvalidate(model, f)
+```
+
+We can check that the performance of this model is high on the training datasets:
+
+```julia
+mcc(CV.training)
+```
+
+But this model will also lose quite a lot of performance when predicting on the
+validation data, which suggests low ability to generalize:
+
+```julia
+extrema(mcc.(CV.validation) - mcc.(CV.training))
+```
+
+This is a good sign that our predictions will be less robust than they should. If we constrain the number of nodes to be a lot more reasonable, we would see a slight decrease in performance on the training data, but a more acceptable generalization gap.
+
 = Why are SDMs prone to under-fitting
 
 Data bad, ecology hard.

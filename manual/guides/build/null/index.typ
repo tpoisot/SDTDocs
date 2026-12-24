@@ -38,3 +38,7 @@ constantpositive(model)
 ```julia
 constantnegative(model)
 ```
+
+The null classifiers can all be constructed from any vector of `Bool` values as
+well, if you want to setup a baseline for training data before they are put in a
+model.

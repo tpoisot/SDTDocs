@@ -28,6 +28,7 @@ pol = getpolygon(PolygonData(GeoBoundaries, Countries); country="CHE", level=0, 
 ```
 
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1]; aspect=DataAspect())
 lines!(ax, pol, color=:black)
@@ -50,6 +51,7 @@ pol1["Aargau"]
 ```
 
 ```julia
+#| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1,1]; aspect=DataAspect())
 poly!(ax, pol1["Aargau"], color=:grey70)

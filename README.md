@@ -12,16 +12,10 @@
 
 ### Build and validate models
 - [ ] Ensembles
-- [ ] Boosting
 - [ ] Spatial cross-validation
-- [x] Bagging
-- [x] Calibration
-- [x] Cross-validation
-- [x] Hyper-parameters
-- [x] Pipeline
-- [x] PR and ROC curves
-- [x] Spatial prediction
-- [x] Variable selection
+
+### Test models
+- [ ] Presences and CBI measures
 
 ### Visualize
 - [ ] Bivariate

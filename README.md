@@ -14,9 +14,6 @@
 - [ ] Ensembles
 - [ ] Spatial cross-validation
 
-### Test models
-- [ ] Presences and CBI measures
-
 ### Visualize
 - [ ] Bivariate
 - [ ] VSUP

@@ -91,7 +91,11 @@
     }
 
     html.dark-mode tbody tr:hover {
-        background-color: color-mix(in srgb, var(--palette-clay) 20%, transparent);
+        background-color: color-mix(
+            in srgb,
+            var(--palette-clay) 20%,
+            transparent
+        );
     }
 
     /* Menu toggle icon visibility in dark mode */
@@ -105,7 +109,7 @@
     }
 
     html.dark-mode img.calepin-figure-width,
-    html.dark-mode .calepin-figure-width figure img {
+    html.dark-mode .calepin-figure-width img {
         filter: invert(100%);
     }
 
@@ -127,7 +131,11 @@
         }
 
         html:not(.light-mode) tbody tr:hover {
-            background-color: color-mix(in srgb, var(--palette-clay) 20%, transparent);
+            background-color: color-mix(
+                in srgb,
+                var(--palette-clay) 20%,
+                transparent
+            );
         }
 
         html:not(.light-mode) details.docstring summary::before {

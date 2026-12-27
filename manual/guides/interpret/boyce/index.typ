@@ -106,8 +106,8 @@ We can then look at the CBI for all of the component models. Specifically, we
 will look at the CBI for all the out-of-sample presence data:
 
 ```julia
-D = zeros(length(bagged.models))
-for (i,m) in enumerate(bagged.models)
+D = zeros(length(models(bagged)))
+for (i,m) in enumerate(models(bagged))
     occ = Occurrences(Occurrences(model)[bagged.bags[i][2]])
     D[i] = cbi(predict(m, L; threshold=false), occ).cbi
 end

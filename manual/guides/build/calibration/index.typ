@@ -5,6 +5,7 @@
 #show: usecase.with(
   related: (
     "calibrate",
+    "correct",
   ),
 )
 
@@ -25,7 +26,8 @@ hist!(ax, model(; threshold = false))
 current_figure()
 ```
 
-To figure out whether these are close to actual probabilities, we can look at the reliability curve, which we get through the `reliability` function.
+To figure out whether these are close to actual probabilities, we can look at
+the reliability curve, which we get through the `reliability` function.
 
 ```julia
 #| fig-device-format: "png"
@@ -36,16 +38,27 @@ scatter!(ax, reliability(model; bins = 15)...; color = :red)
 current_figure()
 ```
 
-The reliability curve is not too bad, but also not perfect. To be a little more quantitative, we can look at the Brier score:
+The reliability curve is not too bad, but also not perfect. To be a little more
+quantitative, we can look at the Brier score:
 
 ```julia
 brier(model(; threshold=false), labels(model))
 ```
 
-This is a low value (lower Brier score is better), and we will see if we can bring the model to a better approximation of probabilities. A very effective method is isotonic calibration, which we evaluate using the PAVA algorithm:
+This is a low value (lower Brier score is better), and we will see if we can
+bring the model to a better approximation of probabilities. A very effective
+method is isotonic calibration, which we evaluate using the PAVA algorithm:
 
 ```julia
 C = calibrate(IsotonicCalibration, model);
+```
+
+The output is a calibration object, which can be passed to `correct`, but also
+used directly, as it is also a function. For example, the probability associated
+to the predicted score of 0.3 is:
+
+```julia
+C(0.3)
 ```
 
 We can now look at the updated reliability curve:

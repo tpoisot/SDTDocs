@@ -21,7 +21,7 @@ The distribution of model scores is given as follows:
 #| fig-device-format: "png"
 f = Figure()
 ax = Axis(f[1, 1])
-hist!(ax, predict(model; threshold = false))
+hist!(ax, model(; threshold = false))
 current_figure()
 ```
 
@@ -39,7 +39,7 @@ current_figure()
 The reliability curve is not too bad, but also not perfect. To be a little more quantitative, we can look at the Brier score:
 
 ```julia
-brier(predict(model; threshold=false), labels(model))
+brier(model(; threshold=false), labels(model))
 ```
 
 This is a low value (lower Brier score is better), and we will see if we can bring the model to a better approximation of probabilities. A very effective method is isotonic calibration, which we evaluate using the PAVA algorithm:
@@ -56,14 +56,14 @@ f = Figure()
 x = LinRange(0.0, 1.0, 50)
 ax = Axis(f[1, 1])
 lines!(ax, [0, 1], [0, 1]; color = :grey, linestyle = :dash)
-scatter!(ax, reliability(model; bins = 15, link = correct(C))...; color = :red)
+scatter!(ax, reliability(model; bins = 15, link = C)...; color = :red)
 current_figure()
 ```
 
 This is the updated Brier score. Note that we can turn the calibration output (here `C`) into a function by passing it to `correct`:
 
 ```julia
-brier(correct(C).(predict(model; threshold=false)), labels(model))
+brier(C.(model(; threshold=false)), labels(model))
 ```
 
 Calibration can take any arbitrary instances, so we can use bootstrap to smooth out the isotonic calibration:
@@ -74,7 +74,8 @@ C = [calibrate(IsotonicCalibration, model; samples = s) for s in samples]
 brier(correct(C).(predict(model; threshold=false)), labels(model))
 ```
 
-This introduces as important nuance: the `correct` function can take a `Vector` of calibration results, in order to average out the predictions.
+This introduces as important nuance: the `correct` function can take a `Vector`
+of calibration results, in order to average out the predictions.
 
 The relationship between the model scores and the estimated probabilities is now the following:
 
@@ -89,4 +90,5 @@ tightlimits!(ax)
 current_figure()
 ```
 
-The `PlattCalibration` is also an option for calibration, when the relationship between probabilities and model scores is roughly logistic.
+The `PlattCalibration` is also an option for calibration, when the relationship
+between probabilities and model scores is roughly logistic.

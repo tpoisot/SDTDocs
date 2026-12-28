@@ -13,9 +13,9 @@ recommendations, and they do not need to be applied to every model.
 #| echo: false
 #| results: "hidden"
 import PrettyTables
-polygon = getpolygon(PolygonData(OpenStreetMap, Places); place = "Corsica")
-L = Vector{SDMLayer{Float32}}(RasterData(CHELSA2, BioClim), polygon)
-mask!(L, polygon)
+#polygon = getpolygon(PolygonData(OpenStreetMap, Places); place = "Corsica")
+#L = Vector{SDMLayer{Float32}}(RasterData(CHELSA2, BioClim), polygon)
+#mask!(L, polygon)
 ```
 
 The number one thing we want to check is that the generalization gap is not too

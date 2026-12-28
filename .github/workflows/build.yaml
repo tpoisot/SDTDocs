@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  SDMLAYERS_PATH: SDT
+  SDMLAYERS_PATH: /home/runner/SDT
   JULIA_PROJECT: "@."
   JUPYTER: jupyter
 
@@ -38,7 +38,7 @@ jobs:
               uses: julia-actions/cache@v3
             - name: Check the content of the .julia folder
               run: |
-                ls -lah .julia
+                ls -lah /home/runner/.julia
             - name: Instantiate and precompile
               run: |
                 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build("IJulia"); Pkg.precompile()'

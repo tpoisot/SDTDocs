@@ -11,6 +11,7 @@ permissions:
 
 env:
   JULIA_PROJECT: "@."
+  JUPYTER: jupyter
 
 jobs:
     build:
@@ -25,7 +26,7 @@ jobs:
             - name: Install pip
               run: |
                 python -m pip install --upgrade pip
-                pip install jupyter_client
+                pip install jupyter jupyter_client
             - name: Install D2
               uses: d2lang/setup-d2@v1
             - name: Install Julia
@@ -34,9 +35,9 @@ jobs:
                 version: "1"
             - name: Cache Julia install
               uses: julia-actions/cache@v3
-            - name: Instantiate
+            - name: Instantiate and precompile
               run: |
-                julia --project -e 'using Pkg; Pkg.instantiate()'
+                julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build("IJulia"); Pkg.precompile()'
             - name: Install IJulia kernell
               run: |
                 julia -e 'using IJulia; installkernel("Julia", "--project=@.")'

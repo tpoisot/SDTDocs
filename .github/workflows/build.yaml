@@ -34,9 +34,12 @@ jobs:
                 version: "1"
             - name: Cache Julia install
               uses: julia-actions/cache@v3
-            - name: Install IJulia kernel and other dependencies
+            - name: Instantiate
               run: |
-                julia -e 'using Pkg; Pkg.add("IJulia"); using IJulia; installkernel("Julia", "--project=@.")'
+                julia -e 'using Pkg; Pkg.instantiate(".")'
+            - name: Install IJulia kernell
+              run: |
+                julia -e 'using IJulia; installkernel("Julia", "--project=@.")'
             - name: Setup Typst
               uses: typst-community/setup-typst@v5
               with:

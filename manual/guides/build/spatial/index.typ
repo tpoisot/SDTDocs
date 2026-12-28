@@ -37,7 +37,7 @@ occ: "Occurrences"
 ```
 
 ```julia
-aoi = getpolygon(PolygonData(NaturalEarth, Countries); resolution = 10)["Switzerland"]
+aoi = getpolygon(PolygonData(GeoBoundaries, Countries); level=0, country="CHE")
 L = Vector{SDMLayer{Float32}}(RasterData(CHELSA2, BioClim), aoi)
 mask!(L, aoi)
 ```

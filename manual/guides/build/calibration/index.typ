@@ -73,13 +73,15 @@ scatter!(ax, reliability(model; bins = 15, link = C)...; color = :red)
 current_figure()
 ```
 
-This is the updated Brier score. Note that we can turn the calibration output (here `C`) into a function by passing it to `correct`:
+This is the updated Brier score. Note that we can turn the calibration output
+(here `C`) into a function by passing it to `correct`:
 
 ```julia
 brier(C.(model(; threshold=false)), labels(model))
 ```
 
-Calibration can take any arbitrary instances, so we can use bootstrap to smooth out the isotonic calibration:
+Calibration can take any arbitrary instances, so we can use bootstrap to smooth
+out the isotonic calibration:
 
 ```julia
 samples = first.(bootstrap(model))

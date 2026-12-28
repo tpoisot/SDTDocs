@@ -36,12 +36,12 @@ jobs:
                 version: "1"
             - name: Cache Julia install
               uses: julia-actions/cache@v3
-            - name: Check the content of the .julia folder
-              run: |
-                ls -lah /home/runner/.julia
             - name: Instantiate and precompile
               run: |
                 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build("IJulia"); Pkg.precompile()'
+            - name: Get the CHELSA2 dataset in advance
+              run: |
+                julia --project -e 'using SpeciesDistributionToolkit; Vector{SDMLayer{Float32}}(RasterData(CHELSA2, BioClim))'
             - name: Install IJulia kernell
               run: |
                 julia -e 'using IJulia; installkernel("Julia", "--project=@.")'

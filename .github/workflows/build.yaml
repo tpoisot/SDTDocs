@@ -36,7 +36,7 @@ jobs:
               uses: julia-actions/cache@v3
             - name: Instantiate
               run: |
-                julia -e 'using Pkg; Pkg.instantiate(".")'
+                julia --project -e 'using Pkg; Pkg.instantiate()'
             - name: Install IJulia kernell
               run: |
                 julia -e 'using IJulia; installkernel("Julia", "--project=@.")'

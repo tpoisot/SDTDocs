@@ -261,7 +261,12 @@ function _md_to_typst_body(md::Markdown.MD)
         "```k`" => "`k`",
     )
     ast = parser(raw_md)
-    return String(strip(CommonMark.typst(ast)))
+    as_str = String(strip(CommonMark.typst(ast)))
+    as_str = replace(
+        as_str,
+        " * " => " \\* ",
+    )
+    return as_str
 end
 
 """
@@ -283,7 +288,7 @@ function _clean_prototype(prototype::AbstractString)
     prototype = replace(prototype, r"##([^\s]+)#\d+" => s"\1")
     prototype = replace(prototype, r"#([^\s]+)#\d+" => s"\1")
     prototype = replace(prototype, r"#+([^\s#]+)" => s"\1")
-    prototype = replace(prototype, "@NamedTuple" => s"NamedTuple")
+    prototype = replace(prototype, "@NamedTuple" => "\\@NamedTuple")
     prototype = replace(prototype, r" -> \d+" => "")
     prototype = replace(prototype, "var\"#ctor-self#\"" => "")
 
@@ -336,6 +341,7 @@ function _entry_from_docstr(
     sig_from_doc, body_md = _extract_doc_parts(parsed)
     title = (sig_from_doc === nothing || isempty(sig_from_doc)) ? fallback_sig : sig_from_doc
     body = _md_to_typst_body(body_md)
+
 
     return (
         prototype = _clean_prototype(title),

@@ -63,6 +63,11 @@ jobs:
                 ./assets/sources.sh
             - name: Index site with Pagefind
               run: npx -y pagefind --site _public
+            - name: Save the _dist folder
+              uses: actions/upload-artifact@v4
+              with:
+                name: website
+                path: _public/
             - name: Upload the GitHub pages
               id: deployment
               uses: actions/upload-pages-artifact@v3

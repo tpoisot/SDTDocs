@@ -41,7 +41,7 @@ jobs:
                 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build("IJulia"); Pkg.precompile()'
             - name: Get the CHELSA2 dataset in advance
               run: |
-                julia --project -e 'using SpeciesDistributionToolkit; Vector{SDMLayer{Float32}}(RasterData(CHELSA2, BioClim))'
+                julia --project -e 'using SpeciesDistributionToolkit; Vector{SDMLayer{Float32}}(RasterData(CHELSA2, BioClim); left=0., right=1., bottom=0., top=1.)'
             - name: Install IJulia kernell
               run: |
                 julia -e 'using IJulia; installkernel("Julia", "--project=@.")'

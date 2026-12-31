@@ -283,6 +283,7 @@ function _clean_prototype(prototype::AbstractString)
     prototype = replace(prototype, r"##([^\s]+)#\d+" => s"\1")
     prototype = replace(prototype, r"#([^\s]+)#\d+" => s"\1")
     prototype = replace(prototype, r"#+([^\s#]+)" => s"\1")
+    prototype = replace(prototype, "@NamedTuple" => s"NamedTuple")
     prototype = replace(prototype, r" -> \d+" => "")
     prototype = replace(prototype, "var\"#ctor-self#\"" => "")
 

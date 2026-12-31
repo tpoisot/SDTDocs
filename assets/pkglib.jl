@@ -11,10 +11,10 @@ Return `true` if `name` is a defined, non-module, non-compiler-generated binding
 function _is_valid_binding(namespace::Module, name::Symbol)
     s = string(name)
     return isdefined(namespace, name) &&
-           !(getfield(namespace, name) isa Module) &&
-           (name !== nameof(namespace)) &&
-           !(name in (:include, :eval, :meta)) &&
-           !startswith(s, '#')
+        !(getfield(namespace, name) isa Module) &&
+        (name !== nameof(namespace)) &&
+        !(name in (:include, :eval, :meta)) &&
+        !startswith(s, '#')
 end
 
 """
@@ -30,16 +30,18 @@ function pkglib(namespace::Module)
     internals = filter(n -> startswith(string(n), '_'), unexported)
     private_interface = filter(n -> !startswith(string(n), '_'), unexported)
 
-    println("""
+    println(
+        """
 
-    The *Public interface* is functions you can use directly in the analysis,
-    which are re-exported by `SpeciesDistributionToolkit`. The *Private
-    interface* is all functions that are not exported, and must be prefixed by
-    the name of the package where they are declared. The *Package internals* are
-    usually not something that comes up during an analysis, and are intended to
-    be used for development of further package functionalities.
+        The *Public interface* is functions you can use directly in the analysis,
+        which are re-exported by `SpeciesDistributionToolkit`. The *Private
+        interface* is all functions that are not exported, and must be prefixed by
+        the name of the package where they are declared. The *Package internals* are
+        usually not something that comes up during an analysis, and are intended to
+        be used for development of further package functionalities.
 
-    """)
+        """
+    )
 
     println("\n= Public interface\n")
     pkgdoc(sort!(public_interface))

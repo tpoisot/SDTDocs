@@ -21,7 +21,7 @@ sdt_theme = Theme(;
     # The axis has been customized a little bit more, mostly to make the label size
     # a little more prominent. Some of the default alignment have also been changed
     # to make the plots nicer.
-    PolarAxis= (;
+    PolarAxis = (;
         backgroundcolor = :transparent,
         clip = false,
         titlealign = :left,

@@ -4,15 +4,28 @@
 #set document(title: [Building our first model])
 #show: usecase
 
-Welcome! In the first tutorial, we will work on a dataset of observations of the lobster mushroom, _Hypomyces lactifluorum_, in the country of Mexico.
+Welcome! In the first tutorial, we will work on a dataset of observations of the
+lobster mushroom, _Hypomyces lactifluorum_, in the country of Mexico.
 
-The purpose of this dataset is to illustrate the key steps in an analysis, and introduce some elements of how the package is organized. By the end of this tutorial, we will have retrieved occurrences, raster, and polygon data; generated pseudo-absences; defined, improved, and trained a species distribution model; understood the impact of the most important feature; extrapolated this model under climate change; concluded on the future range of this species; finally, measured the amout of range change across different eco-regions.
+The purpose of this dataset is to illustrate the key steps in an analysis, and
+introduce some elements of how the package is organized. By the end of this
+tutorial, we will have retrieved occurrences, raster, and polygon data;
+generated pseudo-absences; defined, improved, and trained a species distribution
+model; understood the impact of the most important feature; extrapolated this
+model under climate change; concluded on the future range of this species;
+finally, measured the amout of range change across different eco-regions.
 
-Each of these steps (and everything else not covered by this introduction) are documented in the _Guides_ section of the manual, and in some of the worked-out examples from the _Tutorials_ section as well. We are going for bradth over depth in this page!
+Each of these steps (and everything else not covered by this introduction) are
+documented in the _Guides_ section of the manual, and in some of the worked-out
+examples from the _Tutorials_ section as well. We are going for bradth over
+depth in this page!
 
 = Setting up the environment
 
-The first step in every analysis will be to load the package from the project where we work (see the page on #link("/manual/tutorials/start/installation.html")[Installation] for a refresher).
+The first step in every analysis will be to load the package from the project
+where we work (see the page on
+#link("/manual/tutorials/start/installation.html")[Installation] for a
+refresher).
 
 ```julia
 #| eval: false
@@ -20,7 +33,9 @@ The first step in every analysis will be to load the package from the project wh
 using SpeciesDistributionToolkit
 ```
 
-Because some methods are not exported, and because the package has a long name, we will define a shortcut. This will make our code a little more compact when needed.
+Because some methods are not exported, and because the package has a long name,
+we will define a shortcut. This will make our code a little more compact when
+needed.
 
 ```julia
 #| eval: false
@@ -28,9 +43,12 @@ Because some methods are not exported, and because the package has a long name, 
 const SDT = SpeciesDistributionToolkit
 ```
 
-This is not a required step, and we can safely ignore it if the code we are writing is not relying on unexported methods.
+This is not a required step, and we can safely ignore it if the code we are
+writing is not relying on unexported methods.
 
-The next step is to load a #link("https://makie.org/website/")[Makie] backend, as this is what we use for data visualization. `CairoMakie` works extremely well to produce static figures.
+The next step is to load a #link("https://makie.org/website/")[Makie] backend,
+as this is what we use for data visualization. `CairoMakie` works extremely well
+to produce static figures.
 
 ```julia
 #| eval: false
@@ -38,13 +56,16 @@ The next step is to load a #link("https://makie.org/website/")[Makie] backend, a
 using CairoMakie
 ```
 
-Intercting with future climate data requires to specify some time intervals, and we will import thet `Dates` standard library.
+Intercting with future climate data requires to specify some time intervals, and
+we will import thet `Dates` standard library.
 
 ```julia
 import Dates
 ```
 
-Finally, as the analysis involves some random aspect (notably for model cross-validation), we will set a seed for our random number generator, in order to keep results reproducible.
+Finally, as the analysis involves some random aspect (notably for model
+cross-validation), we will set a seed for our random number generator, in order
+to keep results reproducible.
 
 ```julia
 #| script: false
@@ -52,7 +73,8 @@ import Random
 Random.seed!(1312)
 ```
 
-Throughout this manual, we will assume that the environment is started with the following lines:
+Throughout this manual, we will assume that the environment is started with the
+following lines:
 
 ```julia
 #| eval: false
@@ -69,14 +91,19 @@ This concludes the setup of our environment, and we can now start the actual ana
 
 = Defining the study area
 
-The first step is to establish our study area. This will be important in order to ensure that we are only making predictions where appropriate, and also to only load the data that we need for the analysis. Here, we want to retrieve the country of Mexico:
+The first step is to establish our study area. This will be important in order
+to ensure that we are only making predictions where appropriate, and also to
+only load the data that we need for the analysis. Here, we want to retrieve the
+country of Mexico:
 
 ```julia
 #| label: Get the boundaries of Mexico from Natural Earth data
 mx = getpolygon(PolygonData(NaturalEarth, Countries))["Mexico"]
 ```
 
-In order to make the map, we will also draw the coastline surrounding our study area. As we are interested in a species that does not live in lakes, we will also grab a dataset of large lakes, to remove them from our data.
+In order to make the map, we will also draw the coastline surrounding our study
+area. As we are interested in a species that does not live in lakes, we will
+also grab a dataset of large lakes, to remove them from our data.
 
 We start by picking a boundingbox that is slightly larger than our study area:
 
@@ -85,7 +112,8 @@ We start by picking a boundingbox that is slightly larger than our study area:
 extent = SDT.boundingbox(mx, padding=2.0)
 ```
 
-The next step is to clip the datasets for coastlines and lakes, in order to only keep the relevant part.
+The next step is to clip the datasets for coastlines and lakes, in order to only
+keep the relevant part.
 
 ```julia
 #| label: Get the lakes and the landmass, and clip them to the extent of our study area
@@ -93,14 +121,16 @@ lakes = clip(getpolygon(PolygonData(NaturalEarth, Lakes)), extent)
 land = clip(getpolygon(PolygonData(NaturalEarth, Land)), extent)
 ```
 
-As we seek to exclude the lakes area from the landmass, we can simply use the substraction operator:
+As we seek to exclude the lakes area from the landmass, we can simply use the
+substraction operator:
 
 ```julia
 #| label: Get the landmass minus the lakes
 boundaries = land - lakes
 ```
 
-Finally, we will make sure that the lakes are also removed from the country surface.
+Finally, we will make sure that the lakes are also removed from the country
+surface.
 
 ```julia
 #| label: Get the country boundaries, minus territorial waters and lakes
@@ -111,14 +141,20 @@ At this stage, we have all the polygon data we need in order to carry out our an
 
 = Preparing occurrence data
 
-We start by retrieving a DOI from GBIF. We could use the DOI directly in the download function, which we will introduce in a minute, but looking up all the metadata is quite important.
+We start by retrieving a DOI from GBIF. We could use the DOI directly in the
+download function, which we will introduce in a minute, but looking up all the
+metadata is quite important.
 
 ```julia
 #| label: Look at information for the GBIF dataset
 dataset_info = GBIF.doi("10.15468/dl.tpnqhh")
 ```
 
-In order to turn this dataset into a useful source of occurrence data, we will apply several steps. First, we will download it. Second, we will remove all occurrences that are not in the country we are making the prediction in. Finally, we will apply light spatial thinning, to ensure that no points are closer than 20 km. This can be expressed as a series of chained operations:
+In order to turn this dataset into a useful source of occurrence data, we will
+apply several steps. First, we will download it. Second, we will remove all
+occurrences that are not in the country we are making the prediction in.
+Finally, we will apply light spatial thinning, to ensure that no points are
+closer than 20 km. This can be expressed as a series of chained operations:
 
 ```julia
 #| label: Download the dataset, mask it to our polygon, and apply spatial thinning
@@ -130,20 +166,31 @@ records = GBIF.download(dataset_info["key"]) |>
 length(records)
 ```
 
-Note that we are re-expressing the set of occurrences as an `Occurrences` object, which is required currently but will eventually be handled automatically by future versions of the package.
+Note that we are re-expressing the set of occurrences as an `Occurrences`
+object, which is required currently but will eventually be handled automatically
+by future versions of the package.
 
-At this point, we have our occurrences data in hands, and are ready to start the modeling steps proper.
+At this point, we have our occurrences data in hands, and are ready to start the
+modeling steps proper.
 
 = Preparing raster data
 
-Before we jump into modeling, we will collect information about the environment for our study area. We start by defining a raster data provider, here the CHELSA v. 2 BioClim variables #cite(<karg17clima>). Throughout this tutorial, we use the pre-packages datasets from the `SimpleSDMDatasets` component package, but `SDT` supports interacting with STAC catalogues, which is usually the right way to get access to a lot more data.
+Before we jump into modeling, we will collect information about the environment
+for our study area. We start by defining a raster data provider, here the CHELSA
+v. 2 BioClim variables #cite(<karg17clima>). Throughout this tutorial, we use
+the pre-packages datasets from the `SimpleSDMDatasets` component package, but
+`SDT` supports interacting with STAC catalogues, which is usually the right way
+to get access to a lot more data.
 
 ```julia
 #| label: Specify the raster dataset we use
 rasterdata = RasterData(CHELSA2, BioClim)
 ```
 
-Retrieving all of the layers is simple, and we also specify the spatial resolution, in minutes of arc. As the layers, when clipped, may have small mis-alignments in the boundingboxes, we will also reconcile them (there is a vignette on dealing with misaligned layers).
+Retrieving all of the layers is simple, and we also specify the spatial
+resolution, in minutes of arc. As the layers, when clipped, may have small
+mis-alignments in the boundingboxes, we will also reconcile them (there is a
+vignette on dealing with misaligned layers).
 
 ```julia
 #| label: Retrieve all the layers in this dataset, mask them to the polygon we use, and ensure that their boundingbox are correct
@@ -152,13 +199,17 @@ mask!(climate, mx)
 reconcile!(climate)
 ```
 
-Note that we call the `mask!` function to ensure that all pixels that are not within our study area are turned off.
+Note that we call the `mask!` function to ensure that all pixels that are not
+within our study area are turned off.
 
 = Generating pseudo-asbences
 
-The data we retrieved from GBIF are presence only data, so we will generate a series of pseudo-absences to go with them.
+The data we retrieved from GBIF are presence only data, so we will generate a
+series of pseudo-absences to go with them.
 
-First, we will apply a more relevant form of spatial thinning, by considering that all occurrences within a grid cell in the raster data only count for one observation:
+First, we will apply a more relevant form of spatial thinning, by considering
+that all occurrences within a grid cell in the raster data only count for one
+observation:
 
 ```julia
 presencelayer = mask(first(climate), records)
@@ -225,31 +276,41 @@ If we are unhappy with the pseudo-absences, we can change them, or keep going.
 
 = Training the model
 
-Before training the model, it is generally advisable to inspect the hyper-parameters that we can tweak in order to make the model better:
+Before training the model, it is generally advisable to inspect the
+hyper-parameters that we can tweak in order to make the model better:
 
 ```julia
 hyperparameters(classifier(model))
 ```
 
-The `NeuralNetwork` classifier has more hyper-parameters than many others, and they are all documented in the _Reference_ section. For now, we will change the size and number of hidden layers, and decrease the learning rate by quite a lot:
+The `NeuralNetwork` classifier has more hyper-parameters than many others, and
+they are all documented in the _Reference_ section. For now, we will change the
+size and number of hidden layers, and decrease the learning rate by quite a lot:
 
 ```julia
 hyperparameters!(classifier(model), :hidden_layers, [19, 12, 8, 4])
 hyperparameters!(classifier(model), :η, 0.0001)
 ```
 
-We will add a little bit of weight decay, and a 5% dropout rate, which should also contribute to preventing overfitting:
+We will add a little bit of weight decay, and a 5% dropout rate, which should
+also contribute to preventing overfitting:
 
 ```julia
 hyperparameters!(classifier(model), :weight_decay, 0.01)
 hyperparameters!(classifier(model), :dropout, 0.1)
 ```
 
-All of this is expected to result in a model that is longer to train, but ideally would generalize better.
+All of this is expected to result in a model that is longer to train, but
+ideally would generalize better.
 
-At this time, it is a good idea to run some cross-validation, as this will give us a clue of what the performance would be without any effort. The default approach is 10-folds cross-validation with a stratification ensuring that all folds keep the same class balance.
+At this time, it is a good idea to run some cross-validation, as this will give
+us a clue of what the performance would be without any effort. The default
+approach is 10-folds cross-validation with a stratification ensuring that all
+folds keep the same class balance.
 
-Cross-validation will return confusion matrices for the training and validation sets. For example, we can look at the confusion matrix for the first validation fold:
+Cross-validation will return confusion matrices for the training and validation
+sets. For example, we can look at the confusion matrix for the first validation
+fold:
 
 ```julia
 folds = kfold(model)
@@ -257,7 +318,10 @@ Cv0,Ct0 = crossvalidate(model, folds)
 Cv0[1]
 ```
 
-Confusion matrices keep track of the false positives, false negatives, true positives, and true negatives. Without going into the details of cross-validation too much, we will report the average performance for the validation folds:
+Confusion matrices keep track of the false positives, false negatives, true
+positives, and true negatives. Without going into the details of
+cross-validation too much, we will report the average performance for the
+validation folds:
 
 ```julia
 _p = round(mcc(Cv0); digits=2)
@@ -265,7 +329,8 @@ _c = round(ci(Cv0, mcc); digits=3)
 println("MCC (validation) ≈ $(_p) ± $(_c)")
 ```
 
-Of course, it is important to also check the same information for the training data:
+Of course, it is important to also check the same information for the training
+data:
 
 ```julia
 _p = round(mcc(Ct0); digits=2)
@@ -273,7 +338,9 @@ _c = round(ci(Ct0, mcc); digits=3)
 println("MCC (training) ≈ $(_p) ± $(_c)")
 ```
 
-This is great: these two values are high enough, and the validation dataset is not worse than the training dataset. We will attempt to improve this by applying a round of forward variable selection:
+This is great: these two values are high enough, and the validation dataset is
+not worse than the training dataset. We will attempt to improve this by applying
+a round of forward variable selection:
 
 ```julia
 variables!(model, ForwardSelection)
@@ -397,7 +464,25 @@ The predicted range can be obtained with the `predict` function, which requires 
 predict(model, climate)
 ```
 
-Without a `threshold` keyword, this will return the predicted range, but we can use `threshold=false` to get the model score. Because the output of this is a layer, we can plot it directly, in order to get the predicted distribution.
+Note that the models, once trained, become their own prediction functions, so we
+can also write the same thing as above with:
+
+```julia
+model(climate)
+```
+
+Without a `threshold` keyword, this will return the predicted range, but we can
+use `threshold=false` to get the model score. Because the output of this is a
+layer, we can plot it directly, in order to get the predicted distribution.
+
+We can get the output of the model without the threshold applied with:
+
+```julia
+model(climate; threshold=false)
+# alt. predict(model, climate; threshold=false)
+```
+
+The thresholded output is presented in the figure below.
 
 ```julia
 #| fig-device-format: "png"
@@ -411,7 +496,8 @@ Colorbar(f[1,2], hm)
 current_figure()
 ```
 
-There is quite a lot more information we could extract from this model. For now, we will move on to the prediction under a climate change scenario.
+There is quite a lot more information we could extract from this model. For now,
+we will move on to the prediction under a climate change scenario.
 
 = Retrieving future climate data
 
